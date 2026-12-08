@@ -1,5 +1,7 @@
 {
- "matrix": {},
+ "matrix": {
+  "accepted->accepted": 100
+ },
  "false_rejects": [],
  "skipped": [],
  "skipped_total": 0,
@@ -43,8 +45,21 @@
    "notes": [
     "capacity: OSError"
    ]
+  },
+  {
+   "when": "2026-12-08T21:56:58Z",
+   "run": "48170866458",
+   "oma_commit": "51c8e485ac8feeba3e54cdb67d79ccf0d900a8eb",
+   "new": 1274,
+   "answered": 100,
+   "backlog": 4162,
+   "skipped": 0,
+   "wall_s": 1656.6,
+   "notes": [
+    "server busy: 33 queued, 8 running, room 87"
+   ]
   }
  ],
  "since": "2026-12-07T16:29:40Z",
- "false_reject_rate": null
+ "false_reject_rate": 0.0
 }
