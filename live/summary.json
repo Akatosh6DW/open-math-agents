@@ -30,6 +30,19 @@
    "notes": [
     "capacity: OSError"
    ]
+  },
+  {
+   "when": "2026-12-08T11:49:27Z",
+   "run": "48053434159",
+   "oma_commit": "f0ad0b7fe6425a3284bd6d11d457e851b6c0e2fd",
+   "new": 1871,
+   "answered": 0,
+   "backlog": 2996,
+   "skipped": 0,
+   "wall_s": 4.8,
+   "notes": [
+    "capacity: OSError"
+   ]
   }
  ],
  "since": "2026-12-07T16:29:40Z",
