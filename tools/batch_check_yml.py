@@ -187,7 +187,7 @@ START = f"""\
           LEANFAST_SECRET: ${{{{ secrets.LEANFAST_BATCHCHECK_SECRET }}}}
         run: |
           if [ ! -f /mnt/oma/census/rejection-gaps.tsv ]; then unset GH_TOKEN; fi
-          if [ "${BATCH_REMOTE:-0}" != 1 ]; then unset LEANFAST_KEY_ID LEANFAST_SECRET; fi
+          if [ "${{BATCH_REMOTE:-0}}" != 1 ]; then unset LEANFAST_KEY_ID LEANFAST_SECRET; fi
           export WS="$GITHUB_WORKSPACE"
           export BATCH_DEADLINE=$(( $(date -u +%s) + {JOB_MINUTES} * 60 ))
           nohup setsid bash "$BC/batch_check.sh" worker > "$BC/worker.log" 2>&1 < /dev/null &

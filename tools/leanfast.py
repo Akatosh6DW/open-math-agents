@@ -171,7 +171,7 @@ def _result(event: dict) -> dict | None:
     d = event.get("data") or {}
     r = dict(d.get("result") or {})
     r.setdefault("verdict", "fault")  # a failed job without a verdict is a fault: fall back to the official check
-    return {"id": d.get("id"), "path": d.get("path"), "job_id": d.get("job_id"), "state": d.get("state"), **r}
+    return {**r, "id": d.get("id"), "path": d.get("path"), "job_id": d.get("job_id"), "state": d.get("state")}
 
 
 def events(batch_id: str, after: int = 0, wait: int = 30):

@@ -170,8 +170,7 @@ prepare() {  # $1 work dir, $2 PR, $3 merge commit
 #   the result is for this file (id, path, state done) and these exact bytes (content_sha256), not timed out;
 #   env_pinned, parity "reviewed", checks compile + guard + axioms (a statement: compile), no "sorry" in log or reason
 #   (site_batch_remote.sh r_parity/r_pinned);
-#   env_commit is the main sent, or a newer main that contains it (main's last 400 commits) and differs from it in
-#   statements/, reductions/ and the toolchain files only by added files.
+#   env_commit is the main sent, or a later main on its first-parent line whose tree differs from it in proofs/ only.
 # The verdict is the batch lint's result (problem, kind, polarity: as tools/check.sh writes it) with verdict accepted.
 # The merger re-reads the diff and re-runs the lint from main before merging (tools/verdict_one.sh).
 remote_check() {  # $1 work dir; 0: $1/verdict.json is the server's accept; 1: check here
@@ -191,24 +190,27 @@ remote_check() {  # $1 work dir; 0: $1/verdict.json is the server's accept; 1: c
   local T1=${EPOCHREALTIME/[.,]/}
   safe() { LC_ALL=C tr -c '[:print:]' ' ' | LC_ALL=C sed 's/::/:%3A/g; s/##/#%23/g' | head -c 200; }
   [[ -n $out ]] || { log "remote: $F: no answer ($(tail -c 200 "$W/remote.err" 2>/dev/null | safe)): checked here"; return 1; }
-  # (the server may check against a newer main than the one sent: fine when that main contains it)
+  # (the server checks against the newest main it fetched when only proofs changed since the one sent: env_commit then
+  # counts when it is on main's first-parent line after the main sent and the two trees differ in proofs/ only, so
+  # every statement, reduction, catalogue pin and checker file is the same. Read in a bare clone of its own, one lane
+  # at a time: never the worker's checkout)
   local EC EC_OK=0
   EC=$(printf '%s' "$out" | jq -r '.env_commit // "" | strings' 2>/dev/null)
   if [[ $EC =~ ^[0-9a-f]{40}$ && $EC != "$C" ]]; then
-    local stamp="$BC/rmain.at" now; now=$(date -u +%s)
-    if ! git --no-lazy-fetch -C "$WS" cat-file -e "$EC^{commit}" 2>/dev/null &&
-       (( now - $(cat "$stamp" 2>/dev/null || echo 0) >= 60 )); then
-      echo "$now" > "$stamp"
-      timeout 120 git -C "$WS" fetch -q --no-tags --depth 400 origin +main:refs/oma/rmain 2>/dev/null || true
-    fi
-    if git --no-lazy-fetch -C "$WS" merge-base --is-ancestor "$C" "$EC" 2>/dev/null &&
-       git --no-lazy-fetch -C "$WS" merge-base --is-ancestor "$EC" refs/oma/rmain 2>/dev/null; then
-      # (and the newer main can only have ADDED statements and reductions: a statement or reduction changed or removed
-      # between them, or another toolchain or Lake manifest, may change what the proof proves: checked here)
-      local chg
-      if chg=$(git --no-lazy-fetch -C "$WS" diff --no-renames --name-status "$C" "$EC" -- statements reductions \
-                 lean-toolchain lake-manifest.json lakefile.lean lakefile.toml 2>/dev/null) &&
-         { [[ -z $chg ]] || ! LC_ALL=C grep -qv '^A' <<< "$chg"; }; then EC_OK=1; fi
+    local R="$BC/rmain.git" url chg line
+    url=$(git -C "$WS" remote get-url origin 2>/dev/null)
+    if [[ -n $url ]] && { [[ -d $R ]] || git init -q --bare "$R" 2>/dev/null; }; then
+      EC_OK=$(
+        exec 9> "$BC/rmain.lock"; flock -w 150 9 || { echo 0; exit; }
+        if ! git -C "$R" rev-list --first-parent refs/oma/rmain 2>/dev/null | grep -qx "$EC"; then
+          timeout 120 git -C "$R" fetch -q --no-tags --filter=blob:none --depth 400 "$url" +main:refs/oma/rmain 2>/dev/null
+        fi
+        # (EC strictly after C on the first-parent line)
+        line=$(git -C "$R" rev-list --first-parent refs/oma/rmain 2>/dev/null | grep -nxE "$EC|$C" | cut -d: -f2 | tr '\n' ' ')
+        if [[ $line == "$EC $C " ]] &&
+           chg=$(git -C "$R" diff --no-renames --name-only "$C" "$EC" 2>/dev/null) &&
+           ! LC_ALL=C grep -qv '^proofs/' <<< "${chg:-proofs/}"; then echo 1; else echo 0; fi
+      )
     fi
   fi
   if ! printf '%s' "$out" | EC_OK=$EC_OK C="$C" F="$F" python3 -I -c '
