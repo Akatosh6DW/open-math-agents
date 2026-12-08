@@ -92,7 +92,10 @@ queue_api() {  # $1: a JSON object (the action and its fields); prints the answe
       out=$(OIDC="$oidc" jq -c '. + {oidc: env.OIDC}' <<< "$1" |
         curl -sS -m "$m" -o "$ao" -w '%{http_code}' -H 'Content-Type: application/json' --data-binary @- "$SITE/api/queue" 2>/dev/null) &&
         code=$out || code=000
-      [[ $code == 200 ]] && { cat "$ao"; rm -f "$ao"; return 0; }
+      # (QA_MARK, the split claim's: an answer after a retry is marked, since it may repeat a claim still being taken)
+      [[ $code == 200 ]] && {
+        (( t == 1 )) || [[ -z ${QA_MARK:-} ]] || : > "$QA_MARK" || { log "the claim's retry mark could not be written ($QA_MARK)"; rm -f "$ao"; return 1; }
+        cat "$ao"; rm -f "$ao"; return 0; }
       m=$(( 5 * t ))
     else m=5; fi
     # (its pause would reach land_until: cut there, unless that was the last try: the tries spent, a failure as before)
@@ -1066,7 +1069,8 @@ split_acquired() {
     log "the claim's record for its give-back could not be written ($SITE_SPLIT_ACQUIRED)"
 }
 split_acquired
-ans=$(queue_api "$(jq -nc --arg c "$CLAIM" --argjson n "$claim_n" --arg m "$MAIN_AT" --argjson nl "$NOLOCAL" --argjson lo "$LOCAL_ONLY" \
+rm -f "$BC/claim.retried"
+ans=$(QA_MARK="$BC/claim.retried" queue_api "$(jq -nc --arg c "$CLAIM" --argjson n "$claim_n" --arg m "$MAIN_AT" --argjson nl "$NOLOCAL" --argjson lo "$LOCAL_ONLY" \
   '{action: "claim", claim: $c, n: $n} + (if ($m | test("^[0-9a-f]{40}$")) then {main: $m} else {} end) + (if $nl == 1 then {noLocal: true} else {} end)
    + (if $lo == 1 then {needsLocalOnly: true} else {} end)')") || die "cannot claim from the site's queue"
 SPLIT_AT=$(date +%s)
@@ -1074,7 +1078,21 @@ SPLIT_AT=$(date +%s)
 split_acquired "$(jq -r '[.files[]?.seq | numbers | floor | tostring] | join(" ")' <<< "$ans" 2>/dev/null)" \
   "$(jq -r '[.files[]? | select(.needsLocal == true) | .seq | numbers | floor | tostring] | join(" ")' <<< "$ans" 2>/dev/null)"
 fi
-jq -e '.files | length > 0' <<< "$ans" > /dev/null || { log "the site's queue is empty"; exit 0; }
+# (an empty answer's reason, when the site gives one (no list of open pull requests, receipts refused): its own line, so
+# the lane's whole-line match of "the site's queue is empty" (tools/site_lane.sh) still holds)
+jq -e '.files | length > 0' <<< "$ans" > /dev/null || {
+  why=$(jq -r '.note // empty | strings | gsub("[[:cntrl:]]"; " ") | .[0:300]' <<< "$ans" 2> /dev/null) || why=""
+  [[ -z $why ]] || log "the site's claim answer: $why"
+  # (split claim: an answer that may stand for a lost first answer's repeat (the site's reason, or not live) is marked,
+  # so the claim step neither tries again nor reports the claim empty: such a repeat can hide files this claim holds)
+  # (also an answer that came after a retry of the claim request: the first may still be taking files on the site; and
+  # anything but a plain empty answer, live with an empty list of files: the claim step tries again only after that)
+  if [[ $SPLIT == claim ]] && { [[ -n $why || -e $BC/claim.retried ]] ||
+       ! jq -se 'length == 1 and (.[0] | .live == true and (.files | type == "array" and length == 0))' <<< "$ans" > /dev/null 2>&1; }; then
+    split_out emptynote=1 || die "cannot write the job's outputs"
+  fi
+  log "the site's queue is empty"; exit 0
+}
 # (noLocal echoed: the site routes the files given back for a hosted runner to claims without it, so they come back
 # soon (SITE_NO_LOCAL_ROUTED_RETRY, 300 s); not echoed (an older site): not before SITE_NO_LOCAL_RETRY, 3600 s, so a
 # rented runner does not take them back again and again)

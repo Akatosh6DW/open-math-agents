@@ -473,7 +473,7 @@ jobs:
   site_claim:
     if: ${{ inputs.lane && vars.SITE_LANE_SPLIT == '1' && vars.RENTED_RUNNER_LABEL }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75   # (the claim's tries for an empty answer, 300 s apart: below)
     permissions:
       contents: read        # main, for the rules
       pull-requests: read   # the open batches, for the filing order (GitHub's search)
@@ -494,6 +494,9 @@ jobs:
       SITE_ORDER_RETRY_SECONDS: "21600"
       BATCH_MAP_KEEP: /mnt/oma/open-map
     steps:
+      # (the job's start: the claim's tries stop while enough of its 75 minutes is left for a claim's work and give-back)
+      - name: The job's start
+        run: echo "CLAIM_T0=$(date +%s)" >> "$GITHUB_ENV"
       - name: The site lane asked for
         env:
           LANE: ${{ inputs.lane }}
@@ -540,18 +543,34 @@ jobs:
           set -o pipefail
           D=$RUNNER_TEMP/split
           export WS="$D/ws" BC="$D/bc" SITE_SPLIT=claim SITE_SPLIT_CLAIM="$D/claim.json" SITE_SPLIT_OUT="$D/out" SITE_SPLIT_ACQUIRED="$D/acquired"
-          SITE_DEADLINE=$(( $(date +%s) + 140 * 60 )); export SITE_DEADLINE   # (the work job's time limit, 150 minutes, less 10)
           # (the lane's rule, tools/site_lane.sh: a short queue is left to the shards; the batch loop's next run starts the
           # lane again)
           q=$(curl -sS -m 20 "${OMA_SITE:-https://lefttosolve.com}/api/queue" | jq -r '.counts.queued // empty | numbers') || q=""
           if [[ $q =~ ^[0-9]+$ ]] && (( q < 500 )); then echo "the site's queue is short ($q queued, under 500): no claim"; exit 0; fi
-          rc=0; bash tools/site_batch.sh || rc=$?
+          # (a claim that got nothing is tried again, 300 s apart, up to 4 tries, as a hosted lane claims again
+          # (tools/site_lane.sh): a plain empty answer holds no file, so each try is a fresh claim. Not after an empty answer
+          # with the site's reason (emptynote: no list of open pull requests, receipts refused), which a lost first answer's
+          # repeat can give while that claim holds files; and a try starts only with 55 minutes of the job's 75 left, about what the first try has (a
+          # claim's map build, its open batches' listing and the give-back's 780 s))
+          [[ $CLAIM_T0 =~ ^[0-9]{10}$ ]] || CLAIM_T0=$(date +%s)
+          for try in 1 2 3 4; do
+            SITE_DEADLINE=$(( $(date +%s) + 140 * 60 )); export SITE_DEADLINE   # (the work job's time limit, 150 minutes, less 10)
+            rc=0; : > "$SITE_SPLIT_OUT"; bash tools/site_batch.sh || rc=$?
+            if (( rc != 0 )) || grep -qE '^(work|emptynote)=' "$SITE_SPLIT_OUT"; then break; fi
+            (( try < 4 && $(date +%s) + 300 + 55 * 60 <= CLAIM_T0 + 75 * 60 )) || break
+            echo "the claim got nothing (try $try of 4): again in 300 s"; sleep 300
+          done
           if [[ -s $SITE_SPLIT_OUT ]]; then
-            grep -E '^(claimed|work|claim|sha256|claimed_at|receipts|needloc|landed)=[A-Za-z0-9 ]*$' "$SITE_SPLIT_OUT" >> "$GITHUB_OUTPUT"
+            # (grep's "no match", exit 1, only: an emptynote-only file; a failed write still fails the step)
+            { grep -E '^(claimed|work|claim|sha256|claimed_at|receipts|needloc|landed)=[A-Za-z0-9 ]*$' "$SITE_SPLIT_OUT" || (( $? == 1 )); } >> "$GITHUB_OUTPUT"
             # (the work run's correlation id, in its run-name: this run, this attempt, this claim)
             c=$(sed -n 's/^claim=//p' "$SITE_SPLIT_OUT" | tail -1)
             if [[ $c =~ ^c[0-9]{15,24}$ ]]; then echo "correlation=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$c" >> "$GITHUB_OUTPUT"; fi
           fi
+          # (a claim that got nothing (the site's queue empty for this claim, or nothing claimable): work=0, so site-land
+          # starts the lane's next run, as a hosted lane claims again; the empties count stops it after 3 in a row. Not
+          # after an emptynote answer: the loop's next run starts the lane, past any lease a lost answer left)
+          if (( rc == 0 )) && ! grep -qE '^(work|emptynote)=' "$SITE_SPLIT_OUT" 2> /dev/null; then printf 'claimed=0\nwork=0\n' >> "$GITHUB_OUTPUT"; fi
           case $rc in 0|6|7) ;; *) echo "::error title=Site lane split::the claim ended with exit $rc"; exit "$rc" ;; esac
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
         if: ${{ steps.claim.outputs.work == '1' }}
@@ -632,7 +651,8 @@ jobs:
   site_land:
     name: site-land
     needs: site_claim
-    if: ${{ !cancelled() && needs.site_claim.result == 'success' && needs.site_claim.outputs.claimed == '1' }}
+    # (also after a claim that got nothing, work=0 and claimed=0: only the lane's next run is started, Start this lane again)
+    if: ${{ !cancelled() && needs.site_claim.result == 'success' && (needs.site_claim.outputs.claimed == '1' || needs.site_claim.outputs.work == '0') }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     permissions:
