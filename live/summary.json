@@ -17,6 +17,19 @@
    "notes": [
     "no cursor yet: following main from bc3cb738e439 (nothing sent this run)"
    ]
+  },
+  {
+   "when": "2026-12-08T00:45:32Z",
+   "run": "47956581219",
+   "oma_commit": "1823a8afde294b38bdf37c8e28a2cbfed02c1160",
+   "new": 1136,
+   "answered": 0,
+   "backlog": 1136,
+   "skipped": 0,
+   "wall_s": 2.8,
+   "notes": [
+    "capacity: OSError"
+   ]
   }
  ],
  "since": "2026-12-07T16:29:40Z",
