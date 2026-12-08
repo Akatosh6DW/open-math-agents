@@ -1,0 +1,93 @@
+name: Ordinary merger checkout capacity
+on:
+  push:
+    branches: [bench/manolosake-ordinary-disk-20261208]
+    paths: [.github/workflows/ordinary-disk-measurement.yml]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2ef23f5dddbad9c6e97038bd566b747c0eb7f0cc
+          path: base
+          persist-credentials: false
+      - name: Compare two sparse review checkouts of the same main
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=$GITHUB_WORKSPACE
+          cd "$ROOT"
+          source base/tools/merger_workers.sh
+          [[ ! -e base/.github/merger-pack-slots ]]
+          read -r mode target expiry < base/.github/merger-workers
+          [[ $mode == use && $target =~ ^[0-9]+$ ]]
+          full_mb=$(( $(du -sm base | cut -f1) + 20 ))
+          free_mb=$(review_disk_free)
+          (( free_mb > 3 * full_mb + 3072 ))
+          MAX_TRIAL_SLOTS=56
+          baseline_budget=$(review_slot_budget "$ROOT/base" "$free_mb" "$full_mb")
+          start=$(date +%s)
+          copy_review_checkout 1
+          standard_s=$(( $(date +%s) - start ))
+          printf 'use 2 %s\n' "$(( $(date +%s) + 1800 ))" > base/.github/merger-pack-slots
+          start=$(date +%s)
+          copy_review_checkout 2
+          shared_s=$(( $(date +%s) - start ))
+          git -C base_2 fsck --connectivity-only --no-dangling
+          oid=$(git -C base rev-parse HEAD)
+          for slot in base_1 base_2; do
+            [[ $(git -C "$slot" rev-parse HEAD) == "$oid" ]]
+            [[ $(git -C "$slot" config --bool core.sparseCheckout) == true ]]
+            [[ ! "$slot/.git/index" -ef base/.git/index ]]
+          done
+          python3 - "$free_mb" "$full_mb" "$baseline_budget" "$target" "$standard_s" "$shared_s" "$oid" <<'PY'
+          import json
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          free, full, current, target, standard_time, shared_time = map(int, sys.argv[1:7])
+          mib = 1024 * 1024
+          def allocated(root):
+              nodes = {}
+              for folder, dirs, files in os.walk(root):
+                  for entry in [*dirs, *files]:
+                      path = Path(folder) / entry
+                      stat = path.lstat()
+                      nodes[stat.st_dev, stat.st_ino] = (stat.st_blocks * 512, str(path.relative_to(root)))
+              return nodes
+
+          source = allocated("base")
+          normal = allocated("base_1")
+          linked = allocated("base_2")
+          common = linked.keys() & source.keys()
+          assert not normal.keys() & source.keys()
+          assert common and all(re.fullmatch(r"\.git/objects/pack/pack-[0-9a-f]{40}\.pack", linked[k][1]) for k in common)
+          assert all(linked[k] == source[k] for k in common)
+          def size_mb(nodes):
+              return (sum(size for size, _ in nodes) + mib - 1) // mib
+
+          normal_mb = size_mb(normal.values())
+          private_mb = size_mb(linked[k] for k in linked.keys() - common)
+          shared_mb = size_mb(linked[k] for k in common)
+          assert normal_mb > private_mb and shared_mb > 0
+          # Keep one previous generation of packs plus the existing 3 GiB reserve,
+          # room for three full copies and 25% of a whole sparse slot for growth.
+          headroom = 3072 + 3 * full + shared_mb
+          per_slot = private_mb + 20 + (normal_mb + 23) // 4
+          capacity = min(target, max(0, (free - headroom) // per_slot))
+          result = dict(checkout=sys.argv[7],free_mib=free,full_reserved_mib=full,existing_budget=current,
+                        sparse_private_mib=normal_mb,linked_private_mib=private_mb,shared_packs_mib=shared_mb,
+                        shared_pack_count=len(common),standard_copy_s=standard_time,linked_copy_s=shared_time,
+                        target=target,estimated_linked_slots=capacity,estimated_slot_cost_mib=per_slot,
+                        extra_retired_pack_generation_mib=shared_mb,minimum_free_mib=3072)
+          print("OMA_SLOT_CAPACITY_JSON " + json.dumps(result, sort_keys=True))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print("### Ordinary review checkouts\n\n```json\n" + json.dumps(result, indent=2) + "\n```", file=summary)
+          PY
+
