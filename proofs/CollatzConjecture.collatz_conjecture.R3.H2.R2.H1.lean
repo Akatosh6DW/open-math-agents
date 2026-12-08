@@ -1,62 +1,63 @@
 import OMAReductions.R_CollatzConjecture_collatz_conjecture_R3_H2_R2
 
-/-!
-# Step `CollatzConjecture.collatz_conjecture.R3.H2.R2.H1`
-
-For every positive `a` not divisible by `3`, we construct an explicit predecessor `b ≡ 13 (mod 24)`
-reaching `a` in `s ≤ 9` iterations of `collatzStep` via one odd step followed by `k ∈ {3, …, 8}`
-halving steps, splitting on the six residue classes of `a` modulo `9` coprime to `3`.
--/
-
--- Step CollatzConjecture.collatz_conjecture.R3.H2.R2.H1: hypothesis H1 of reduction CollatzConjecture.collatz_conjecture.R3.H2.R2
--- Credit: @ApolloLaboratory
-
-namespace CollatzR3H2R2H1Proof
+/-! A bounded predecessor construction for numbers coprime to three. -/
 
 open CollatzConjecture
 
-private lemma collatzStep_even (m : ℕ) : collatzStep (2 * m) = m := by
-  unfold collatzStep
-  rw [if_pos ⟨m, by ring⟩]
-  omega
+private theorem step_even (n : ℕ) (h : n % 2 = 0) :
+    collatzStep n = n / 2 := by
+  simp [collatzStep, Nat.even_iff.mpr h]
 
-private lemma collatzStep_odd (m : ℕ) : collatzStep (2 * m + 1) = 6 * m + 4 := by
-  unfold collatzStep
-  rw [if_neg (by rintro ⟨k, hk⟩; omega)]
-  omega
+private theorem step_odd (n : ℕ) (h : n % 2 = 1) :
+    collatzStep n = 3 * n + 1 := by
+  have hodd : ¬ Even n := by rw [Nat.even_iff]; omega
+  simp [collatzStep, hodd]
 
-private lemma collatzStep_pow_two_mul (k a : ℕ) : collatzStep^[k] (2 ^ k * a) = a := by
-  induction k with
+/-- An input in the required class reaches 5 modulo 9 after four steps. -/
+private theorem four_steps (q : ℕ) : collatzStep^[4] (24 * q + 13) = 9 * q + 5 := by
+  have h₁ : collatzStep (24 * q + 13) = 72 * q + 40 := by
+    rw [step_odd _ (by omega)]
+    omega
+  have h₂ : collatzStep (72 * q + 40) = 36 * q + 20 := by
+    rw [step_even _ (by omega)]
+    omega
+  have h₃ : collatzStep (36 * q + 20) = 18 * q + 10 := by
+    rw [step_even _ (by omega)]
+    omega
+  have h₄ : collatzStep (18 * q + 10) = 9 * q + 5 := by
+    rw [step_even _ (by omega)]
+    omega
+  simp only [Function.iterate_succ_apply, Function.iterate_zero, id_eq, h₁, h₂, h₃, h₄]
+
+private theorem iterated_halving (j a : ℕ) : collatzStep^[j] (2 ^ j * a) = a := by
+  induction j with
   | zero => simp
-  | succ k ih =>
-    rw [Function.iterate_succ_apply, show 2 ^ (k + 1) * a = 2 * (2 ^ k * a) by ring,
-      collatzStep_even, ih]
+  | succ j ih =>
+      have hform : 2 ^ (j + 1) * a = 2 * (2 ^ j * a) := by rw [pow_succ]; ring
+      rw [Function.iterate_succ_apply, hform, step_even _ (by omega)]
+      simpa using ih
 
-private lemma odd_step_then_halve {a b k : ℕ} (hb : Odd b) (heq : 3 * b + 1 = 2 ^ k * a) :
-    collatzStep^[k + 1] b = a := by
-  obtain ⟨m, rfl⟩ := hb
-  rw [Function.iterate_succ_apply, collatzStep_odd]
-  have h1 : 6 * m + 4 = 2 ^ k * a := by omega
-  rw [h1, collatzStep_pow_two_mul]
-
-end CollatzR3H2R2H1Proof
+/-- In the six invertible classes modulo 9, doubling reaches class 5
+in at most five doublings. -/
+private theorem double_to_five (a : ℕ) (ha : ¬ 3 ∣ a) :
+    ∃ j ≤ 5, (2 ^ j * a) % 9 = 5 := by
+  rw [Nat.dvd_iff_mod_eq_zero] at ha
+  have hr : a % 9 = 1 ∨ a % 9 = 2 ∨ a % 9 = 4 ∨
+      a % 9 = 5 ∨ a % 9 = 7 ∨ a % 9 = 8 := by omega
+  rcases hr with h | h | h | h | h | h
+  · exact ⟨5, by decide, by norm_num <;> omega⟩
+  · exact ⟨4, by decide, by norm_num <;> omega⟩
+  · exact ⟨3, by decide, by norm_num <;> omega⟩
+  · exact ⟨0, by decide, by simpa using h⟩
+  · exact ⟨1, by decide, by norm_num <;> omega⟩
+  · exact ⟨2, by decide, by norm_num <;> omega⟩
 
 theorem OMA.solution : OMA.R_CollatzConjecture_collatz_conjecture_R3_H2_R2.H1 := by
-  intro a _ h3
-  let q := a / 9
-  have hdiv : 9 * q + a % 9 = a := Nat.div_add_mod a 9
-  have hlt : a % 9 < 9 := Nat.mod_lt a (by decide)
-  rcases (show a % 9 = 1 ∨ a % 9 = 2 ∨ a % 9 = 4 ∨ a % 9 = 5 ∨ a % 9 = 7 ∨ a % 9 = 8 by omega) with
-    hr | hr | hr | hr | hr | hr
-  · refine ⟨768 * q + 85, 9, by omega, by decide, ?_⟩
-    exact CollatzR3H2R2H1Proof.odd_step_then_halve (k := 8) ⟨384 * q + 42, by omega⟩ (by omega)
-  · refine ⟨384 * q + 85, 8, by omega, by decide, ?_⟩
-    exact CollatzR3H2R2H1Proof.odd_step_then_halve (k := 7) ⟨192 * q + 42, by omega⟩ (by omega)
-  · refine ⟨192 * q + 85, 7, by omega, by decide, ?_⟩
-    exact CollatzR3H2R2H1Proof.odd_step_then_halve (k := 6) ⟨96 * q + 42, by omega⟩ (by omega)
-  · refine ⟨24 * q + 13, 4, by omega, by decide, ?_⟩
-    exact CollatzR3H2R2H1Proof.odd_step_then_halve (k := 3) ⟨12 * q + 6, by omega⟩ (by omega)
-  · refine ⟨48 * q + 37, 5, by omega, by decide, ?_⟩
-    exact CollatzR3H2R2H1Proof.odd_step_then_halve (k := 4) ⟨24 * q + 18, by omega⟩ (by omega)
-  · refine ⟨96 * q + 85, 6, by omega, by decide, ?_⟩
-    exact CollatzR3H2R2H1Proof.odd_step_then_halve (k := 5) ⟨48 * q + 42, by omega⟩ (by omega)
+  intro a _ ha
+  obtain ⟨j, hj, hr⟩ := double_to_five a ha
+  let q := 2 ^ j * a / 9
+  have hq : 9 * q + 5 = 2 ^ j * a := by
+    dsimp [q]
+    omega
+  refine ⟨24 * q + 13, j + 4, by omega, by omega, ?_⟩
+  rw [Function.iterate_add_apply, four_steps, hq, iterated_halving]

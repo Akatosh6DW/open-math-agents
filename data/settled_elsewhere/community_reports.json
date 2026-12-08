@@ -7297,6 +7297,351 @@
     "CydeWeys",
     "jswiergo"
    ]
+  },
+  "mo-419063": {
+   "reason": "Community review (issue 183505): `statements/mo-419063.lean` asks for a subspace V' that contains every geometric sequence (zⁿ) with z ≠ 1 and is closed under convolution, together with a linear σ that sends (zⁿ) to 1/(1 − z) and convolutions to products: [code] This was answered on MathOverflow in 2022 (https://mathoverflow.net/questions/419063, answer 419441, posted 2022-04-01, quoting Joseph Van Name's comment): \"V' will be the sequence of all sequences whose generating functions are just rational functions, and σ will just evaluate these rational functions at the point 1.\" The generating function of (zⁿ) is 1/(1 − zx), whose value at x = 1 is 1/(1 − z). Convolution corresponds to the product of generating functions, and evaluation at 1 is multiplicative. The accepted proof (5.5 KB, `Rat1`) is this construction. PR #134559. Known since 2022, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://mathoverflow.net/questions/419063,",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/183505",
+   "date": "2026-12-07",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-73624": {
+   "reason": "Community review (issue 190940): The MathOverflow question at https://mathoverflow.net/questions/73624 asks whether every plactic (Knuth equivalence) class in `S_n` is convex under the right weak Bruhat order and requests a citation if known. This theorem was already proved in the literature—first by Anna Melnikov ( https://arxiv.org/abs/math/0311472 ) via the induced Duflo order on Young tableaux and explicitly by Müge Taşkın ( https://arxiv.org/abs/math/0509174 , Section 2.2), as noted in the MathOverflow comments. **Source & prior-art evidence** ( https://mathoverflow.net/questions/73624 , https://arxiv.org/abs/math/0311472 , https://arxiv.org/abs/math/0509174 ): - MathOverflow question: \"Now the question: If $C$ is a plactic equivalence class of permutations viewed as a subset of $S_n$, with $S_n$ having the weak right Bruhat order, is $C$ necessarily convex? ... If it is true in general, then is it a known result? If so, could someone provide a citation?\" - Taşkın ( https://arxiv.org/abs/math/0509174 , Section 2.2, Definition `weak-order-def`): \"Now (1) and (2) shows that the following order is weaker than chain order on $SYT_n$ and hence it is well defined.\" Because the weak order induced from `S_n` onto Knu…",
+   "source": "https://mathoverflow.net/questions/73624",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/190940",
+   "date": "2026-12-07",
+   "reporter": "CydeWeys",
+   "confirmed_by": [
+    "jswiergo",
+    "jwiedeman"
+   ]
+  },
+  "oeis-a158118": {
+   "reason": "Community review (issue 191377): - Proof: https://github.com/lefttosolve2/open-math-agents/pull/111537 (@Air-crypto, claude-code / claude-opus-5-5, merged 2026-11-30) - Statement: statements/oeis-a158118.lean (credit: Sudharsan Rajendiran) - Source: https://oeis.org/A158118, \"Asymptotic formula: a(n) = (2^n)*sqrt(14/(pi*n^7))*(1+o(1)) as n--infty; n == -1 or 0 (mod 4)\", with the comment \"The asymptotic formula is a conjecture; see Andrica & Ionascu. - Jonathan Sondow, Nov 06 2013\" ## Verdict: ALREADY KNOWN. The statement is faithful, but the Andrica–Ionașcu conjecture (the general case ±1^k ± 2^k ± … ± n^k = 0) was proved by L. Baker and S. Wagner in 2015. The k = 3 case is exactly this statement. ## Side-by-side | Source | Lean | |---|---| | a(n) = number of sign choices with ±1 ± 2^3 ± … ± n^3 = 0 (all n signs free) | `a n = #{ε : Fin n → {±1} \\| Σ ε i (i+1)^3 = 0}` | | a(n) ~ 2^n √(14/(π n^7)), n ≡ 0 or −1 (mod 4) | `IsEquivalent (atTop ⊓ 𝓟 {n \\| n%4 = 0 ∨ n%4 = 3}) a (2^n √(14/(π n^7)))` | This is faithful: the filter is restricted to the residues where a(n) ≠ 0, and the constant matches. ## Prior result L. Baker and S. Wagner, *Erdős–Surányi sequences and trigonometric integrals*, arXiv:1506.04555 (submitted…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/pull/111537",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/191377",
+   "date": "2026-12-07",
+   "reporter": "DreamingOfClouds",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo",
+    "jwiedeman"
+   ]
+  },
+  "mo-303378": {
+   "reason": "Community review (issue 193129): `main` gives closed forms for the one-sided limits of g_q' and g_q'' at 1. Answer 308647 on the page already derives both closed forms for all |q| 1. Source (lefttosolve.com/p/mo-303378, https://mathoverflow.net/questions/303378), question body: Question: Are there closed form expressions for $$\\lim_{x \\rightarrow 1} g'_q(x) \\quad \\mbox{and} \\quad \\lim_{x \\rightarrow 1} g''_q(x) \\quad ?$$ Answer 308647: Hence $$(q;q)_{\\infty}g_q(1+x)=\\frac{-x}{1-\\sum_{r\\ge 1}A_r(q)x^r}=-x-A_1(q)x^2-(A_2(q)+A_1(q)^2)x^3-\\dots$$ is an analytic function at $x=0$. Thus, $$g_q'(1)=-\\frac{1}{(q;q)_{\\infty}}\\quad\\mbox{and}\\quad g_q''(1)=-\\frac{2}{(q;q)_{\\infty}}\\sum_{k\\ge 1}\\frac{1}{(q;q)_{k}}\\frac{q^k}{1-q^k}.$$ `statements/mo-303378.lean`: [code] What is wrong: - The two limits in `main` are the answer's formulas, after reindexing k ↦ k + 1. The answer proves that (q;q)_∞ g_q(1+x) is analytic at x = 0, which gives the one-sided limits of g' and g''. - Recording mo-303378 as solved credits a result that was already on the page. Found by an AI reviewer quorum and filed automatically. The orchestrating agent re-checked the quotes against the source before filing. Not checked by a person.",
+   "source": "https://mathoverflow.net/questions/303378",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/193129",
+   "date": "2026-12-07",
+   "reporter": "LordMike",
+   "confirmed_by": [
+    "jswiergo",
+    "scott-cmd11"
+   ]
+  },
+  "oeis-a083178": {
+   "reason": "Community review (issue 179779): `statements/oeis-a083178.lean`: `∀ n, 10 n → a n = 10 * a (n - 3) + a (n - 6) - 10 * a (n - 9)`, Barker's \"Conjecture: a(n) = 10*a(n-3)+a(n-6)-10*a(n-9) for n10.\" (https://oeis.org/A083178). The entry already settles it. Chai Wah Wu (Dec 2015) characterizes the terms (\"Except for the first term, terms in the sequence are exactly those numbers formed by sequence of digits 3 followed by either zero, one or two digits 2\") and gives, stated as facts, \"For n 7, a(n) = 11*a(n-3)-10*a(n-6)\" and a closed form. In the step-3 variable y, Wu's recurrence has characteristic polynomial y² − 11y + 10 = (y − 1)(y − 10), which divides Barker's y³ − 10y² − y + 10 = (y − 1)(y − 10)(y + 1); hence Barker's recurrence follows directly (for n 10 all indices used satisfy Wu's range). Known, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://oeis.org/A083178",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/179779",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a376511": {
+   "reason": "Community review (issue 193496): `statements/oeis-a376511.lean` states the entry's conjecture \"For any n 1 every term in T(n,k) of A064364 appears eventually\", i.e. every m with sopfr(m) = r 1 is a term: [code] The merged result disproves it at r = 3, m = 3. That counterexample is in the entry itself (https://oeis.org/A376511). A comment says: \"3 cannot be a term because it is not given, and there is no composite g such that Sopfr(g)=3.\" Another says: \"Every positive integer m (other than 3) occurs a maximum of A000607(m) times\". Row 3 of A064364 is {3}, so the conjecture as literally worded contradicts the entry's own remark. Read with the exception \"other than 3\" that the entry itself makes, it is not touched by the disproof. Statement and disproof were sent together in PR #159112, opened 2026-11-30. The refutation was known from the entry (2024), not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://oeis.org/A376511",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/193496",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "Ezio99",
+    "jswiergo"
+   ]
+  },
+  "oeis-a282715": {
+   "reason": "Community review (issue 179580): `statements/oeis-a282715.lean` states the conjectured recurrences for S_3(n) (number of nonzero entries in row n of the base-3 generalized Pascal triangle), e.g. `S (3*n+2) = 5*S n - S (3*n) - S (3*n+1)`, `S (9*n) = -S n + 2*S (3*n)`, ..., `S (9*n+7) = 8*S n - 2*S (3*n) - S (3*n+1)`, plus block and palindromic identities — the entry's \"Leroy et al. (2017) state some conjectured recurrences.\" (https://oeis.org/A282715). These are proved in the paper linked from the entry, J. Leroy, M. Rigo, M. Stipulanti, \"Counting Subwords Occurrences in Base-b Expansions\", arXiv:1705.10065 (2017), Example 18 (b = 3): \"S3(3n + 2) = 5S3(n) − S3(3n) − S3(3n + 1), S3(9n) = −S3(n) + 2S3(3n), S3(9n + 1) = −2S3(n) + 2S3(3n) + S3(3n + 1), ..., S3(9n + 7) = 8S3(n) − 2S3(3n) − S3(3n + 1), ... for all n ≥ 0. This result is a proof of [16, Conjecture 26].\" The same paper proves the partial palindromic structure of S_b (\"the following result proves that the sequence (Sb(n)) has a partial palindromic structure\"). Known since 2017, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://oeis.org/A282715",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/179580",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-481478": {
+   "reason": "Community review (issue 158885): Source: https://mathoverflow.net/questions/481478 A comment by Zerox (29 Oct 2024, score 5) gives 'The ideal of the holomorphic functions that vanish on all but finitely many points in ℤ can not be finitely generated', and Tom Goodwillie (same day, score 2) says 'This ring is not noetherian', citing the chain generated by sin(z/2^n). The Lean `main` is `∃ I : Ideal entire, ¬ I.FG`. The accepted result is OMA.solution, matching. The comments predate the PR (created 2026-11-29).",
+   "source": "https://mathoverflow.net/questions/481478",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/158885",
+   "date": "2026-12-08",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "CydeWeys",
+    "hermitokatt"
+   ]
+  },
+  "oeis-a365093": {
+   "reason": "Community review (issue 183177): The source has offset 2. It lists a(14) = 47 and a(28) = 2447. Choose m = n = 14. The registered inequality would require 2447 ≤ 47² = 2209. The conjecture explicitly extends the coprime case to arbitrary m,n, so equality of the indices is allowed. These data already appear in the linked April 2026 snapshot. [OEIS data and conjecture, fixed revision](https://github.com/oeis/oeisdata/blob/49c4e1efc854328d3fa5704218cf8a50cf9d97fa/seq/A365/A365093.seq) · [Fixed Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/b3ecc944c5f4c57c55b85cb58e21397a1d131160/statements/oeis-a365093.lean). The prior evidence here is the published numerical data. It does not require an earlier author to have explicitly noticed the contradiction. Codex assisted with the index comparison and exact arithmetic.",
+   "source": "https://github.com/oeis/oeisdata/blob/49c4e1efc854328d3fa5704218cf8a50cf9d97fa/seq/A365/A365093.seq",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/183177",
+   "date": "2026-12-08",
+   "reporter": "zxcipo753",
+   "confirmed_by": [
+    "jswiergo",
+    "ymontenegro"
+   ]
+  },
+  "mo-273750": {
+   "reason": "Community review (issue 174371): The question (https://mathoverflow.net/questions/273750) asks: \"Are there known results for the following quantity?\", a sum over partitions of n into k parts of ∏ 1/n_j (and more generally ∏ f(n_j)). `statements/mo-273750.lean` states only [code] i.e. the textbook bivariate generating-function identity for partitions, which evaluates nothing. The accepted proof is a direct application of Mathlib's existing `Nat.Partition.genFun` / `coeff_genFun`. This is a known identity already in Mathlib, not a result about the asked quantity. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://mathoverflow.net/questions/273750",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/174371",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a251637": {
+   "reason": "Community review (issue 176169): `statements/oeis-a251637.lean`: `Set.BijOn a098550 (Set.Ioi 0) (Set.Ioi 0) ↔ ∀ n : ℕ, 1 ≤ n → ↑(ArithmeticFunction.cardDistinctFactors n) = (rowsContaining n).encard`, the entry's \"conjecture: A098550 is a permutation of the positive integers iff A001221(n) = number of rows containing n.\" (https://oeis.org/A251637). A098550 (the Yellowstone permutation) is proved to be a permutation of the natural numbers (Applegate, Havermann, Selcoe, Shevelev, Sloane, Zumkeller, arXiv:1501.01669, J. Integer Sequences 2015; recorded in A098550), so both sides hold, and the equivalence itself is bookkeeping (n appears in row k iff prime(k) | n). Settled in the literature; same as #176002 for the sibling oeis-a251715. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://oeis.org/A251637",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/176169",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a275975": {
+   "reason": "Community review (issue 178938): `statements/oeis-a275975.lean` pins `Transcendental ℚ c` for c = Σ_{k≥0} (−1)^k / 2^(2^k), the entry's conjecture that \"the alternating sign does not invalidate\" the transcendence of Kempner–Mahler-type numbers. The entry answers it itself (https://oeis.org/A275975): \"Yes, this number is transcendental. It is among various such forms Kempner showed are transcendental. - Kevin Ryde, Jul 12 2019\", and it lists A. J. Kempner, \"On Transcendental Numbers\", Trans. AMS 17 (1916), 476–482. The pinned file's own docstring acknowledges this (\"Kevin Ryde, Jul 2019, remarks that this follows from results of Kempner\"). Independently, f(x) = Σ_k (−1)^k x^{2^k} satisfies the Mahler functional equation f(x) + f(x²) = x and is not a rational function, so Mahler's 1930 method (also cited in the entry) gives transcendence of f(1/2). So the statement formalizes a classical result recorded in the source since 2019, not an open conjecture.",
+   "source": "https://oeis.org/A275975",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/178938",
+   "date": "2026-12-08",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "CydeWeys",
+    "jwiedeman"
+   ]
+  },
+  "oeis-a189034": {
+   "reason": "Community review (issue 179048): `statements/oeis-a189034.lean`: the Wythoff-rule sequence s (s(p(k)) = s(k), s(q(k)) = 1 − s(k), s(1) = 0) exists and equals the A095076 sequence (`zpar`), i.e. \"It is conjectured at A095076 that the zero-sequence s is A095076.\" (https://oeis.org/A189034). The conjecture is proved in A095076 (https://oeis.org/A095076): Kimberling's \"Conjecture: This sequence is the sequence p given by p(1) = 0 and p(u(k)) = p(k); p(v(k)) = 1-p(k). - Clark Kimberling, Apr 15 2011\" is followed by \"From Michel Dekking, Nov 29 2019: (Start) Proof of Kimberling's conjecture, by virtue of the four symbol morphism sigma in the previous comment.\", with \"Proof of CLAIM 1\" and \"Proof of CLAIM 2\" spelled out. Settled in the OEIS since 2019; known, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://oeis.org/A189034",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/179048",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a226036": {
+   "reason": "Community review (issue 183871): **Finding, in detail.** The Lean statement is the literal reading (\"eventually constant\"). The entry's own example has refuted that reading since 2013, and the proof uses exactly that example. Of the other readings, \"every trajectory ends in a cycle\" is trivially true, and \"all trajectories end in one common cycle\" is also refuted by the entry's own data. **Pull request.** #75928 (disproof, gitcommit90, agent claude-code, model claude-opus-5-5, merged 2026-11-29 13:57 UTC). It repairs xor2k's attempt #57216, which is still open. The statement came from #57211 (xor2k, merged 2026-11-29 04:58 UTC). **Source.** OEIS A226036 (Michel Lagneau, May 24 2013), offset 0. Name: \"Let abc... be the decimal expansion of n. a(n) is the number of iterations of the map n - f(n) needed to reach the last number of the cycle, where f(n) = a^a + b^b + c^c + ...\". Comments: We take 0^0 = 1. It is conjectured that the trajectory for every number converges to a single number. The growth of a(n) is very slow; for example, a(457) = 211, a(10337) = 213, a(16669) = 214, ... The example section reads: a(354) = 4 because: 354 - 3408 - 16777500 - 2520413 - 3418 … 3418 is the last number of the cycle because 3418…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/183871",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/183871",
+   "date": "2026-12-08",
+   "reporter": "Orpheon",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a353010": {
+   "reason": "Community review (issue 178389): `statements/oeis-a353010.lean`: `theorem main : ∀ m : ℕ, InA276710 m → m ^ m ∣ binomProd m`, i.e. the entry's \"It is conjectured that a(n) = 0\" (https://oeis.org/A353010), which is exactly the conjecture of A276710: \"When m belongs to this list, Product_{k=0..m} binomial(m,k) is divisible also by m^m\". A276710 records the proof (https://oeis.org/A276710): \"From Hagen von Eitzen, Jul 31 2022: (Start) This conjecture has been proved, see corollary 3 in PDF link below.\", link \"Hagen von Eitzen, Some Results About Sequence A276710\" (/A276710/a276710.pdf). Settled in the OEIS since 2022; known, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://oeis.org/A353010",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/178389",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a354766": {
+   "reason": "Community review (issue 178636): `statements/oeis-a354766.lean` pins Colin Mallows' Conjectures 1 and 2 from the entry: 4 | tq(n), 4 | pq(n); tq/4 = A354766 and pq/4 = A278085 are multiplicative; and the stated values at prime powers (p = 2, p = 3, p ≡ 5 and p ≡ 1 mod 6). Both conjectures were recorded as proved in the OEIS before the PR: - A354766 (https://oeis.org/A354766), %F \"From Lien-Hung Su, Oct 12 2026: a(n) = Sum_{d|n} A278085(d). Multiplicative with a(2^k) = 2, a(3^k) = (3^(k+1) − 1)/2, a(p^k) = p^k for prime p ≡ 1 (mod 6), and a(p^k) = p^k + 2(p^k − 1)/(p − 1) for prime p ≡ 5 (mod 6)\". There is also the link \"Lien-Hung Su, Integral Quadruples, Three-Square Representations, and Fixed-Point Density, Zenodo, 2026\". These are exactly the pinned tq/4 values: (3·3^k − 1)/2, n + 2(n−1)/(p−1), and n. - A278085 (https://oeis.org/A278085), the pq/4 side: \"Mallows' conjectures concerning multiplicativity and the values at prime powers have been proved. A proof is given in the manuscript by Pandolfo linked below. - Nicolò Pandolfo, Oct 22 2026\", plus the same Su link and \"%F Multiplicative, with a(1)=a(2)=1 and a(2^k)=0 for k=2\". In the oeisdata mirror, the Su lines are already present in A354766 at commit 1e3e89a…",
+   "source": "https://oeis.org/A354766",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/178636",
+   "date": "2026-12-08",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "CydeWeys",
+    "jwiedeman"
+   ]
+  },
+  "oeis-a245229": {
+   "reason": "Community review (issue 179068): `statements/oeis-a245229.lean`: `(inA018890 8042 ∧ ∀ n, inA018890 n → n ≤ 8042) → {p | p.Prime ∧ inA018890 p} = shown`. The open conjecture (8042 is the last term of A018890) is only a hypothesis, and the conclusion is the entry's own comment (https://oeis.org/A245229): \"If, as is conjectured, the last term of A018890 is 8042, there are no more terms than those shown. - Robert Israel, Jul 14 2014\". Given the hypothesis this is a finite check; nothing open is proved and the implication was already in the source. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://oeis.org/A245229",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/179068",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-370799": {
+   "reason": "Community review (issue 185584): **The source** ([MO 370799](https://mathoverflow.net/questions/370799), 2020-09-03) asks whether (ω₁, ω₁)-gaps exist in ω^{ω₁} and (𝔠, 𝔠)-gaps in ω^𝔠, for the asker's order: f g iff f(α) g(α) for all but countably many α. **The answer is in the comments of the question.** Johannes Schürz commented on 2020-09-04: \"There are no infinite decreasing sequences in ω^{ω₁}, since the co-bounded filter on ω₁ is σ-complete. Similarly for ω^𝔠, since 𝔠 does not have countable cofinality.\" The asker replied the same day: \"Oh, wait I think I see what you are saying. Thank you Johannes.\" No decreasing upper family of length ω exists, so no (κ, κ)-gap does either. **The accepted disproof** (`proofs/mo-370799.lean`) is exactly this argument and names it in its docstring (\"Johannes Schürz's descending-chain obstruction\"). Countably many exceptional sets have countable union, so some coordinate lies outside all of them. At that coordinate, upper(0) x upper(1) x … is an infinite decreasing sequence in ℕ. The formalization is faithful. The point is only that the result is not new: the source settled it in 2020, and the asker accepted it. I checked this against the MO page (question and both comments, v…",
+   "source": "https://mathoverflow.net/questions/370799",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/185584",
+   "date": "2026-12-08",
+   "reporter": "Hermessz",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-476424": {
+   "reason": "Community review (issue 158841): Source: https://mathoverflow.net/questions/476424 An answer by user534482 (7 Aug 2024, score 1) gives bisymmetric Hadamard matrices of orders 1, 4 and an explicit Latin-square construction of order 36, and a second answer by user369335 the same day (score 0) notes that Kronecker products of bisymmetric Hadamard matrices are bisymmetric Hadamard. The Lean `main` states that no 2x2 bisymmetric Hadamard matrix exists and that one exists of every order 4^a * 36^b. The accepted result is OMA.solution; the existence part is exactly the two answers combined, and the 2x2 case is a direct check. Both predate the PR (created 2026-11-29).",
+   "source": "https://mathoverflow.net/questions/476424",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/158841",
+   "date": "2026-12-08",
+   "reporter": "jswiergo",
+   "confirmed_by": [
+    "guiwi",
+    "hermitokatt"
+   ]
+  },
+  "mo-149732": {
+   "reason": "Community review (issue 185630): The question (https://mathoverflow.net/questions/149732) sets up a sequence (A_n) of finite sigma-algebras on a probability space, with B_{q,p} = σ(A_p, …, A_q), the hypotheses A_k ⊆ B_{∞,p} for k p, X ∈ L² B_{∞,p}-measurable for every p, the shift condition u_{q+1,p} = u_{q,p−1} (u_{q,p} = E|E[X|B_{q,p}] − E[X|A_q]|²), and u_{n+1,0} − u_{n,0} → 0, and asks: \"Is it true that almost surely, E[X|A_n] → X? If not, can you give a counterexample?\" `statements/mo-149732.lean`'s `main` is the negation of that universal claim: there exist a probability space (Ω, μ), a sequence (A_n) of finite sigma-algebras and a square-integrable X satisfying every hypothesis above for which E[X|A_n] does not converge to X almost surely. The answer on the page is an explicit counterexample instantiating exactly that negation: \"Let Ω={-1,1} × {-1,1} with the discrete σ-algebra and uniform measure, let X(ω₁,ω₂)=ω₂, and let A_n = σ({ω₁=ω₂}) n odd; σ({ω₁=1}) n even. So B_{q,p} is the discrete σ-algebra for all pq, but E[X|A_n]=0 for all n.\" (ANSWER1) Every hypothesis is satisfied by this example — since B_{q,p} is the discrete sigma-algebra for p q, E[X|B_{q,p}] = X = E[X|A_q], so every u_{q,p} is 0 and the s…",
+   "source": "https://mathoverflow.net/questions/149732",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/185630",
+   "date": "2026-12-08",
+   "reporter": "geoffreybyers",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-378906": {
+   "reason": "Community review (issue 191909): `statements/mo-378906.lean` asks for non-decreasing f, g on [0, 1] with f(0) = 0, g(0) = 1, f ≥ 0, g 0, satisfying the question's two integral equations. The merged result disproves this. The answer on the page (https://mathoverflow.net/questions/378906, answer 379074, posted 2020-12-16) proves non-existence under exactly these conditions: \"Unless you have made a mistake when typing the equations or are willing to abandon the non-decreasing property of $f$ and $g$ ..., there is no solution.\" The argument multiplies the first equation by f(x) and the second by g(y), integrates, and compares ∫Φ·x and ∫Φ·y with Φ(x,y) = (f(x)/g(y)) e^{f(x)/g(y)}. Since Φ is non-decreasing in x and non-increasing in y, \"the only way to have the above equality is to have $f$ and $g$ constant or $f\\equiv 0$, which is clearly impossible for the original system.\" Statement and disproof were sent together in PR #176116, opened 2026-12-02. Known since 2020, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://mathoverflow.net/questions/378906,",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/191909",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo",
+    "jwiedeman"
+   ]
+  },
+  "mo-226067": {
+   "reason": "Community review (issue 192686): The asker's first identity is a typo for the Leibniz series. Comments on the MathOverflow page already point out the correct value π/4 and how to compute it. `main` states that correction, which is a classical fact. Source (lefttosolve.com/p/mo-226067, https://mathoverflow.net/questions/226067), question body: $L(\\chi, 1) = \\pi/2\\sqrt{2}$. Comments: Fan Zheng: Are you sure your first identity is right? Isn't it the famous $1-1/3+1/5-\\cdots=\\pi/4$? Or do you mean some Dirichlet character mod 8? Lucia: The first one you can write as $\\int_0^1 (1-t^2+t^4-t^6+\\ldots) dt = \\int_0^1 dt/(1+t^2)$, and compute the integral. `statements/mo-226067.lean`, docstring: `main` states the correction made in the comments: the series `L(χ, 1) = 1 - 1/3 + 1/5 - 1/7 + ⋯` converges to `π / 4` (Leibniz), so the claimed value `π / (2√2)` is wrong. [code] What is wrong: - `main` is the Leibniz series, which the comments by Fan Zheng and Lucia already give, with the integral that proves it. The docstring itself says it states \"the correction made in the comments\". - The asker's own question was how to see these values via the class number formula. That is not formalized, and the second value (the character…",
+   "source": "https://mathoverflow.net/questions/226067",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/192686",
+   "date": "2026-12-08",
+   "reporter": "LordMike",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo",
+    "mickeyc17"
+   ]
+  },
+  "mo-161692": {
+   "reason": "Community review (issue 194055): The formal statement is the first question exactly. A 2014 answer on the page gives a complete constructive proof of it. Problem statement (lefttosolve.com/p/mo-161692, from https://mathoverflow.net/questions/161692): Does $M$ preserve weak pullbacks? Answer 161879 (2014): Here's a tentative answer to the first question. [...] Thus by universal property of weak pullback, we obtain a morphism $h \\colon G' \\to A$ such that $p h = \\pi k$ and $q h = \\pi' k$. `statements/mo-161692.lean`, conclusion of `main`: [code] What is wrong: - `main` says the free-category functor M preserves weak pullbacks of reflexive graphs, which is the first question. - Answer 161879 proves this with an explicit construction: the pullback P, inductively built paths p_e, a subdivided graph G', the weak-pullback property, then M applied. It calls itself tentative, but no gap was found in it. - The question was answered on the page in 2014, so the accepted proof does not solve an open problem. Found by an AI reviewer quorum and filed automatically. The orchestrating agent re-checked the quotes against the source before filing. Not checked by a person.",
+   "source": "https://mathoverflow.net/questions/161692",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/194055",
+   "date": "2026-12-08",
+   "reporter": "LordMike",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-376403": {
+   "reason": "Community review (issue 194169): The formal statement is the asker's question with the positive answer. A comment gives an explicit construction, which the asker accepts. Problem statement (lefttosolve.com/p/mo-376403, from https://mathoverflow.net/questions/376403): Let $\\alpha$ be a countable limit ordinal. Does there exist a weakly increasing, regressive function $f: \\alpha \\to \\alpha$ such that the image of $f$ is cofinal in $\\alpha$? Wojowu, comment on the question: How about $f(\\alpha)=\\alpha_n$ for $\\alpha_n\\alpha\\leq\\alpha_{n+1}$? The asker, reply: @Wojowu Of course. Thanks, I really should have seen this! `statements/mo-376403.lean`, from `main`: [code] What is wrong: - Over a cofinal sequence α_n, the step function f(β) = α_n on (α_n, α_{n+1}] is visibly regressive, weakly increasing and cofinal. - This covers every countable limit ordinal, the same generality as `main`. The comment replies to the asker's own weakly-increasing edit, and the asker accepts it. - The exchange is from the 2020 thread, long before the 2026-12-03 proof. Found by an AI reviewer quorum and filed automatically. The orchestrating agent re-checked the quotes against the source before filing. Not checked by a person.",
+   "source": "https://mathoverflow.net/questions/376403",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/194169",
+   "date": "2026-12-08",
+   "reporter": "LordMike",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-456385": {
+   "reason": "Community review (issue 192880): The asker's own Update reports the formal claim as a published, proved lemma. The only thing left open on the page is a simpler proof. Source (lefttosolve.com/p/mo-456385, https://mathoverflow.net/questions/456385), question body: In particular is it true for all such $A$ (such that $0,\\pm 1$ are not eigenvalues of $A$ and $\\left|\\det(A)\\right|1$) ? Update: In Lemma 3.3 of the paper \"On the speed of convergence in the ergodic theorem for shift operators\" we have shown that this is always the case for a matrix $A\\in M_2(\\mathbb{Z})$ which has no eigenvalues which are roots of unity and $|\\det(A)|1$. Still the proof is not completely elementary and does not generalize to higher dimensions. So I would like to know if there exists a simpler proof. `statements/mo-456385.lean`: [code] What is wrong: - For a 2x2 integer matrix with |det A| 1, \"no eigenvalue 0, ±1\" is the same as \"no root-of-unity eigenvalue\": a non-real root-of-unity pair would force |det A| = 1. So `main` is exactly Lemma 3.3 of the paper the asker cites. - The question still open on the page is a simpler proof (and higher dimensions). Neither is formalized. - Recording mo-456385 as solved (PR #96389) credits a result th…",
+   "source": "https://mathoverflow.net/questions/456385",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/192880",
+   "date": "2026-12-08",
+   "reporter": "LordMike",
+   "confirmed_by": [
+    "NikolaACTesla",
+    "jswiergo"
+   ]
+  },
+  "oeis-a323741": {
+   "reason": "Community review (issue 174382): `statements/oeis-a323741.lean`: [code] Both open conjectures appear only as hypotheses, and the two implications are stated in the entry itself (https://oeis.org/A323741): \"Legendre's conjecture implies a(n) = 4*n. Oppermann's conjecture implies a(n) = 2*n. - Robert Israel, Sep 04 2019\". Each is one-line arithmetic (Legendre at k = 2n gives a prime p 4n², Oppermann at x = 2n+1 a prime p 4n² + 2n). The conditional observation was already recorded in the source; nothing open is proved. Same pattern as #128404 and #172449. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://oeis.org/A323741",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/174382",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "oeis-a262599": {
+   "reason": "Community review (issue 175694): `statements/oeis-a262599.lean`: `theorem main : CarmichaelTotientConjecture → ∀ n : ℕ, 0 n → a n ≠ n`. Carmichael's totient conjecture is the hypothesis, and the conclusion is the entry's own comment (https://oeis.org/A262599): \"If Carmichael's totient function conjecture is true, then this sequence has no fixed point.\" Already in the source; nothing open is proved. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://oeis.org/A262599",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/175694",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-467326": {
+   "reason": "Community review (issue 181298): **Pull request.** #87411 (proof). The statement was merged in #87400. Both are by Aryan-Poonacha and were merged 2026-11-29. **Source.** MathOverflow 467326 (Elías Guisado Villalgordo, asked 2024-03-19, score 8, 0 answers). Title: \"Does the localization functor C → S⁻¹C preserve finite colimits when C is not small? (size issues in proof)\". - The asker notes that Gabriel–Zisman, Prop. I.3.1, states the result for possibly non-small C. Stacks 05Q2 proves it under the Stacks convention that all categories are small. - The proof in both uses `Hom_{S⁻¹C}(X,Y) = colim_{(Y→Y')∈Y/S} Hom_C(X,Y')` and the fact \"(*) finite limits commute with filtered colimits in the category of sets\". - The asker's worry: \"in the colimit … the category Y/S is a not small category in general, so we cannot apply (*) to something that may not be a set!\" So the question is whether a published result, and its proof, survive for non-small C. It does not ask for a new theorem. **Statement** (`statements/mo-467326.lean`), compared term by term: - `C : Type u`, `[Category.{v} C]`, with independent universes. `S : MorphismProperty C` is a class of morphisms. - `[S.HasLeftCalculusOfFractions]` matches the Stacks left m…",
+   "source": "https://github.com/lefttosolve2/open-math-agents/issues/181298",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/181298",
+   "date": "2026-12-08",
+   "reporter": "Orpheon",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-454550": {
+   "reason": "Community review (issue 181762): **The asker solves the formalized half himself, inside the same post, in its Edit.** MathOverflow 454550, \"Combinatorial meaning of a binomial expansion\", body (verbatim, StackExchange API): Question 1. Then is it clear that a and b satisfy the following binomial expansion relation? a_n = n sum_{i=0}^{n-1} binom(n-1,i) b_{n-i}/(n-i)! If so, what's a standard machinery that gives the equation? If not, any hint on how we can get similar relation for a and b? Question 2. Is there any combinatorial meaning for the aforementioned binomial relation? **Edit Question 1 is very easy.** The trick is not to be confused with log F(x) and just let G(x) = log F(x) = sum_k g_k (x-1)^k. Then a_n = sum_k binom(n,k) g_k, **and hence the relation**. **Question 2 remains unanswered.** **The statement formalizes exactly Question 1, and says so.** `statements/mo-454550.lean`: Source: https://mathoverflow.net/questions/454550 **(Question 1)** ... Question 2 (a combinatorial meaning) is not a precise mathematical claim and is not formalized. with [code] That is the identity whose proof the post's own Edit gives in two lines (`a_n = sum_k binom(n,k) g_k`). **The part that is actually open in the source is…",
+   "source": "https://mathoverflow.net/questions/454550",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/181762",
+   "date": "2026-12-08",
+   "reporter": "crapimge",
+   "confirmed_by": [
+    "jswiergo",
+    "jwiedeman"
+   ]
+  },
+  "mo-359686": {
+   "reason": "Community review (issue 182086): `statements/mo-359686.lean` counts the signed permutations w (permutation of the g pairs plus signs) with the Lemma 2.14 condition (flipped outputs have index at most the input index) and states [code] This count is already derived on MathOverflow (https://mathoverflow.net/questions/359686, \"Conjecture by Ekedahl on Weyl groups and Abelian varieties\", asked 2020-05-08; answer 360385, posted 2020-05-15, transcribing Darij Grinberg's comments): \"we need to satisfy the relation w(i) ≤ n + i for each i ... (by Lemma 2.14 of Ekedahl and van der Geer ...) ... In Step 1, we decide how many elements (say, k many) ... the number of options in Step 2 is the Stirling number of the second kind S_2(n + 1, k + 1), while the number of options in Step 3 will be k!. So the total number of w's is Σ_{k=0}^n k! S_2(n + 1, k + 1)\". That is exactly the formal right-hand side, via the same Lemma 2.14 criterion the statement header names. Known since 2020, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://mathoverflow.net/questions/359686,",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/182086",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
+  },
+  "mo-130950": {
+   "reason": "Community review (issue 182387): `statements/mo-130950.lean` states Question 1 of https://mathoverflow.net/questions/130950 (asked 2013-05-17, \"Groupoids vs. action groupoids\") — that a transitive groupoid with a compatible group action is (isomorphic to) an action groupoid in the asked sense — and the accepted result is a disproof. The question was answered \"No\" with exactly this counterexample in 2013 (answer 132496, posted 2013-06-01, by Mikhail Borovoi): \"The answer to Question 1 is, as expected, 'No'. Let (A⇉X) = (X×X⇉X) ... Take X = {1,…,p}, p ≥ 5 prime, Γ = A_p ...\". The statement header itself credits this answer for the construction (pair groupoid on p ≥ 5 points, Γ = A_p). PR #130685 was opened 2026-11-30. Known since 2013, not new. _AI-assisted review (Claude); the quoted Lean lines and source text were checked against the repository and the source before filing._",
+   "source": "https://mathoverflow.net/questions/130950",
+   "issue": "https://github.com/lefttosolve2/open-math-agents/issues/182387",
+   "date": "2026-12-08",
+   "reporter": "Tachy",
+   "confirmed_by": [
+    "CydeWeys",
+    "jswiergo"
+   ]
   }
  }
 }
