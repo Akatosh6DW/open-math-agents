@@ -2,7 +2,9 @@ name: Ordinary merger checkout capacity
 on:
   push:
     branches: [bench/manolosake-ordinary-disk-20261208]
-    paths: [.github/workflows/ordinary-disk-measurement.yml]
+concurrency:
+  group: ordinary-disk-measurement
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
