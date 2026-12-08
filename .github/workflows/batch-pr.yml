@@ -279,6 +279,9 @@ jobs:
           SITE_REMOTE_WAVES: ${{ vars.SITE_REMOTE_WAVES || '0' }}
           SITE_REMOTE_ACCEPT: ${{ vars.SITE_REMOTE_ACCEPT || 'check' }}
           SITE_REMOTE_FAULT: ${{ vars.SITE_REMOTE_FAULT || 'defer' }}
+          # the open-batch list shared between the jobs (tools/batch_lib.sh shared_open_batches): the repository variable
+          # BATCH_LIST_SHARE=0 turns it off (each job lists by itself, as before) if its tags stay unreadable
+          BATCH_LIST_SHARE: ${{ vars.BATCH_LIST_SHARE || '1' }}
         run: |
           set -o pipefail
           date +%s > "$RUNNER_TEMP/work-start"
@@ -528,6 +531,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          BATCH_LIST_SHARE: ${{ vars.BATCH_LIST_SHARE || '1' }}   # (as the batch job's)
           LEANFAST_URL: ${{ vars.LEANFAST_URL || '' }}
           LEANFAST_KEY_ID: ${{ secrets.LEANFAST_KEY_ID }}
           LEANFAST_SECRET: ${{ secrets.LEANFAST_SECRET }}
