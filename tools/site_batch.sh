@@ -97,7 +97,13 @@ queue_api() {  # $1: a JSON object (the action and its fields); prints the answe
         (( t == 1 )) || [[ -z ${QA_MARK:-} ]] || : > "$QA_MARK" || { log "the claim's retry mark could not be written ($QA_MARK)"; rm -f "$ao"; return 1; }
         cat "$ao"; rm -f "$ao"; return 0; }
       m=$(( 5 * t ))
-    else m=5; fi
+      # (401: the site refused a valid token while it had no GitHub keys (lib/ghoidc.ts, up to 60 s before its fix):
+      # tried again 30 s, then 60 s later, never at once)
+      [[ $code == 401 ]] && m=$(( 30 * t ))
+    else m=5; code="000 (no OIDC token)"; rm -f "$ao"; fi
+    # (every failed try logged: a claim whose first try failed and whose retry answers for the same claim id shows it)
+    (( t == 3 )) || log "the site's queue ($(jq -r '.action // "?" | tostring | .[0:20]' <<< "$1" 2> /dev/null)): try $t of 3 failed, HTTP $code$( [[ -s $ao ]] && printf ': %s' "$(head -c 120 "$ao" | tr -d '\n')"): again in ${m}s"
+    (( t == 3 )) || rm -f "$ao"
     # (its pause would reach land_until: cut there, unless that was the last try: the tries spent, a failure as before)
     if (( lu > 0 && $(date +%s) + m >= lu )); then
       (( t < 3 )) && { code="$code, then none (the time kept for the checks here)"; cut=1; }; break

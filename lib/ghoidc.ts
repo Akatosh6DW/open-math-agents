@@ -20,19 +20,37 @@ const WORKFLOW_FILES = ["verdict.yml", "backlog.yml", "batch-pr.yml"];
 
 const unb64u = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 const keys = new Map<string, CryptoKey>();
-let fetchedAt = 0;
+let fetchedAt = 0;   // the last fetch of GitHub's keys that succeeded
+let inflight: Promise<void> | null = null;   // the fetch under way: one per isolate, every caller waits for it
+// One shared fetch: before, the first request set fetchedAt and then awaited the fetch, so every request that came in
+// meanwhile (a fresh isolate, several jobs at once) found no key and was refused for 60 s, a valid token included (HTTP
+// 401); and a failed fetch refused every token for 60 s. A failure is never remembered: the next request fetches again.
+function refresh(): Promise<void> {
+  inflight ??= (async () => {
+    try {
+      const res = await fetch(`${ISS}/.well-known/jwks`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`jwks: HTTP ${res.status}`);
+      const { keys: list } = (await res.json()) as { keys: (JsonWebKey & { kid: string })[] };
+      for (const k of list) {
+        if (k.kty !== "RSA" || typeof k.kid !== "string") continue;
+        keys.set(k.kid, await crypto.subtle.importKey("jwk", { kty: "RSA", n: k.n, e: k.e, alg: "RS256", ext: true }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]));
+      }
+      fetchedAt = Date.now();
+    } finally {
+      inflight = null;
+    }
+  })();
+  return inflight;
+}
 
 async function key(kid: string): Promise<CryptoKey | null> {
   if (keys.has(kid)) return keys.get(kid)!;
-  if (Date.now() - fetchedAt < 60_000) return null; // unknown kid: refetch at most once a minute
-  fetchedAt = Date.now();
-  const res = await fetch(`${ISS}/.well-known/jwks`, { cache: "no-store" });
-  if (!res.ok) return null;
-  const { keys: list } = (await res.json()) as { keys: (JsonWebKey & { kid: string })[] };
-  for (const k of list) {
-    if (k.kty !== "RSA") continue;
-    keys.set(k.kid, await crypto.subtle.importKey("jwk", { kty: "RSA", n: k.n, e: k.e, alg: "RS256", ext: true }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]));
-  }
+  // a fetch under way (another request's): its keys first
+  if (inflight) { try { await inflight; } catch { /* fetched again below */ } if (keys.has(kid)) return keys.get(kid)!; }
+  // an unknown kid (GitHub rotated its keys, or a forged one): fetched again, at most once every 10 s after a fetch that
+  // succeeded, so forged kids cannot make every request fetch
+  if (keys.size > 0 && Date.now() - fetchedAt < 10_000) return null;
+  try { await refresh(); } catch { return null; }
   return keys.get(kid) ?? null;
 }
 
