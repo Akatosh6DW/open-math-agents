@@ -92,4 +92,44 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
               print("### Ordinary review checkouts\n\n```json\n" + json.dumps(result, indent=2) + "\n```", file=summary)
           PY
+      - name: Open and verify 54 independent review checkouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=$GITHUB_WORKSPACE
+          cd "$ROOT"
+          source base/tools/merger_workers.sh
+          read -r mode target expiry < base/.github/merger-workers
+          [[ $mode == use && $target == 54 ]]
+          printf 'use %s %s\n' "$target" "$(( $(date +%s) + 1800 ))" > base/.github/merger-pack-slots
+          full=$(( $(du -sm base | cut -f1) + 20 ))
+          start=$(date +%s)
+          floor=$(( 3072 + 4 * full ))
+          mv base_1 "$RUNNER_TEMP/independent-reference-checkout"
+          ref=$(git -C base rev-parse HEAD)
+          pack=$(find base/.git/objects/pack -type f -name 'pack-*.pack' -printf '%s %P\n' | sort -nr | sed -n '1s/^[0-9]* //p')
+          [[ $pack =~ ^pack-[0-9a-f]{40}\.pack$ ]]
+          mkdir -p "$RUNNER_TEMP/capacity-evidence"
+          for (( slot=1; slot<=target; slot++ )); do
+            available=$(review_disk_free)
+            (( available > floor ))
+            [[ $slot == 2 ]] || copy_review_checkout "$slot"
+            d="base_$slot"
+            [[ $(git -C "$d" rev-parse HEAD) == "$ref" && $(git -C "$d" config --bool core.sparseCheckout) == true ]]
+            [[ "$d/.git/objects/pack/$pack" -ef "base/.git/objects/pack/$pack" ]]
+            [[ ! "$d/.git/index" -ef base/.git/index && ! "$d/.git/config" -ef base/.git/config ]]
+            git -C "$d" update-ref "refs/oma/capacity-test/$slot" "$ref"
+            stat -c '%d:%i' "$d/.git/index" >> "$RUNNER_TEMP/capacity-evidence/index"
+            stat -c '%d:%i' "$d/.git/config" >> "$RUNNER_TEMP/capacity-evidence/config"
+            (( slot % 8 )) || echo "Verified $slot checkouts with $available MiB available"
+          done
+          for f in index config; do [[ $(sort -u "$RUNNER_TEMP/capacity-evidence/$f" | wc -l) -eq $target ]]; done
+          [[ -z $(git -C base for-each-ref --format='%(refname)' refs/oma/capacity-test/) ]]
+          for (( slot=1; slot<=target; slot++ )); do
+            [[ $(git -C "base_$slot" for-each-ref --format='%(refname)' refs/oma/capacity-test/) == "refs/oma/capacity-test/$slot" ]]
+          done
+          final=$(review_disk_free)
+          (( final > floor ))
+          elapsed=$(( $(date +%s) - start ))
+          printf 'OMA_SLOT_FANOUT_JSON {"checkouts":%d,"remaining_mib":%d,"reserve_mib":%d,"preparation_and_checks_s":%d,"private_indexes":%d,"private_configs":%d,"independent_ref_stores":%d}\n' "$target" "$final" "$floor" "$elapsed" "$target" "$target" "$target"
 
