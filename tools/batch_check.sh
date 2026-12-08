@@ -181,12 +181,27 @@ remote_check() {  # $1 work dir; 0: $1/verdict.json is the server's verdict; 1: 
   out=$(cd "$D" && timeout -k 5 "${BATCH_REMOTE_WAIT:-1500}" python3 -I "$WS/tools/leanfast.py" batch --commit "$C" "$F" 2> "$W/remote.err" | tail -n 1)
   local T1=${EPOCHREALTIME/[.,]/}
   [[ -n $out ]] || { log "remote: $F: no answer ($(tail -c 200 "$W/remote.err" 2>/dev/null | tr '\n' ' ')): checked here"; return 1; }
-  if ! printf '%s' "$out" | BATCH_REMOTE_REJECT="${BATCH_REMOTE_REJECT:-0}" C="$C" F="$F" python3 -I -c '
+  # (the server may check against a newer main than the one sent: fine when that main contains it, as the site lanes'
+  # r_env_ok; an env_commit this worker cannot see as a descendant of its main is checked here)
+  local EC EC_OK=0
+  EC=$(printf '%s' "$out" | jq -r '.env_commit // "" | strings' 2>/dev/null)
+  if [[ $EC =~ ^[0-9a-f]{40}$ && $EC != "$C" ]]; then
+    # (main's recent history, at most once a minute for all lanes: the worker's own checkout is one commit deep)
+    local stamp="$BC/rmain.at" now; now=$(date -u +%s)
+    if ! git --no-lazy-fetch -C "$WS" cat-file -e "$EC^{commit}" 2>/dev/null &&
+       (( now - $(cat "$stamp" 2>/dev/null || echo 0) >= 60 )); then
+      echo "$now" > "$stamp"
+      timeout 120 git -C "$WS" fetch -q --no-tags --depth 400 origin +main:refs/oma/rmain 2>/dev/null || true
+    fi
+    if git --no-lazy-fetch -C "$WS" merge-base --is-ancestor "$C" "$EC" 2>/dev/null &&
+       git --no-lazy-fetch -C "$WS" merge-base --is-ancestor "$EC" refs/oma/rmain 2>/dev/null; then EC_OK=1; fi
+  fi
+  if ! printf '%s' "$out" | EC_OK=$EC_OK BATCH_REMOTE_REJECT="${BATCH_REMOTE_REJECT:-0}" C="$C" F="$F" python3 -I -c '
 import json, os, re, sys
 r = json.loads(sys.stdin.read()); C, F = os.environ["C"], os.environ["F"]
 v, reason = r.get("verdict"), str(r.get("reason") or "")
 text = (str(r.get("log") or "") + " " + reason)
-if r.get("env_commit") != C: sys.exit(1)
+if r.get("env_commit") != C and os.environ.get("EC_OK") != "1": sys.exit(1)
 if r.get("timed_out") is True: sys.exit(1)
 if v == "accepted":
     checks = r.get("checks") if isinstance(r.get("checks"), list) else []
