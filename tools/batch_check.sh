@@ -157,11 +157,65 @@ prepare() {  # $1 work dir, $2 PR, $3 merge commit
   echo '{"verdict":"fault","reason":"could not prepare the trusted checker tree"}' > "$W/verdict.json"; return 0
 }
 
+# ---- the checking server (BATCH_REMOTE=1) ---------------------------------------------------------------------------
+# With BATCH_REMOTE=1 and LEANFAST_URL, LEANFAST_KEY_ID, LEANFAST_SECRET set, a check first goes to the checking server
+# (tools/leanfast.py, the server site lanes use in land mode), against this worker's main (HEAD of $WS). Only two
+# answers are taken; anything else (no answer, a fault, a timeout, a 429, another main, a shorter proof replacing one on
+# main, a missing prerequisite, no parity checks) is checked here as before, so the server can only make a check faster:
+#   accepted  a new file, env_commit == the main sent, env_pinned, parity "reviewed" with guard and axioms (a statement:
+#             compile), and no "sorry" in its log or reason (site_batch_remote.sh r_parity/r_pinned, same rules)
+#   rejected  env_commit == the main sent, a Lean error (not the shortest-proof, lint or prerequisite rules, not a
+#             timeout): the reason goes to the author with the first error line, as a lane gives it
+# The merger re-reads the diff and re-runs the lint from main before acting on either (tools/verdict_one.sh).
+remote_check() {  # $1 work dir; 0: $1/verdict.json is the server's verdict; 1: check here
+  [[ ${BATCH_REMOTE:-0} == 1 && -n ${LEANFAST_URL:-} && -n ${LEANFAST_KEY_ID:-} && -n ${LEANFAST_SECRET:-} ]] || return 1
+  local W="$1" F C D out
+  F=$(<"$W/file") || return 1
+  [[ -s $W/submission.lean ]] || return 1
+  C=$(git -C "$WS" rev-parse -q --verify HEAD 2>/dev/null) || return 1
+  # (a proof that replaces one on main: the shortest-proof rule stays here)
+  [[ -z $(git --no-lazy-fetch -C "$WS" ls-tree HEAD -- "$F" 2>/dev/null) ]] || return 1
+  D="$W/remote"; rm -rf "$D"; mkdir -p "$D/$(dirname "$F")" && cp "$W/submission.lean" "$D/$F" || return 1
+  local T0=${EPOCHREALTIME/[.,]/}
+  out=$(cd "$D" && timeout -k 5 "${BATCH_REMOTE_WAIT:-1500}" python3 -I "$WS/tools/leanfast.py" batch --commit "$C" "$F" 2> "$W/remote.err" | tail -n 1)
+  local T1=${EPOCHREALTIME/[.,]/}
+  [[ -n $out ]] || { log "remote: $F: no answer ($(tail -c 200 "$W/remote.err" 2>/dev/null | tr '\n' ' ')): checked here"; return 1; }
+  if ! printf '%s' "$out" | C="$C" F="$F" python3 -I -c '
+import json, os, re, sys
+r = json.loads(sys.stdin.read()); C, F = os.environ["C"], os.environ["F"]
+v, reason = r.get("verdict"), str(r.get("reason") or "")
+text = (str(r.get("log") or "") + " " + reason)
+if r.get("env_commit") != C: sys.exit(1)
+if r.get("timed_out") is True: sys.exit(1)
+if v == "accepted":
+    checks = r.get("checks") if isinstance(r.get("checks"), list) else []
+    need = ["compile"] if F.startswith("statements/") else ["guard", "axioms"]
+    if r.get("env_pinned") is not True or r.get("parity") != "reviewed" or any(c not in checks for c in need): sys.exit(1)
+    if not F.startswith("statements/") and re.search("sorry", text, re.I): sys.exit(1)
+    out = {"verdict": "accepted", "reason": "", "ok": True, "file": F, "checker": "remote"}
+elif v == "rejected":
+    if r.get("failed_check") in ("shortest", "lint", "statement", "prerequisite") or re.search("prerequisite|already proved|already on main|^(lint|parity|server|leanfast|timeout)", reason, re.I): sys.exit(1)
+    err = next((l for l in str(r.get("log") or "").splitlines() if re.search(r":\d+:\d+: error", l)), "")[:300]
+    out = {"verdict": "rejected", "reason": (reason or "Lean error") + (": " + err if err else ""), "checker": "remote"}
+else:
+    sys.exit(1)
+json.dump(out, open(sys.argv[1], "w"))
+' "$W/verdict.json.remote"; then
+    log "remote: $F: $(printf '%s' "$out" | jq -r '"\(.verdict // "?") \(.reason // "" | tostring | .[0:120])"' 2>/dev/null): checked here"
+    rm -f "$W/verdict.json.remote"; return 1
+  fi
+  mv "$W/verdict.json.remote" "$W/verdict.json" || return 1
+  printf 'wall=%s remote=1\n' "$(secs "$T0" "$T1")" > "$W/times"
+  return 0
+}
+
 # Sandbox lint, compilation and axiom audit. The checker copies the read-only
 # formal-conjectures template into its private project only after lint passes.
 # Mathlib and the toolchain are always read-only.
 sandbox() {  # $1 work dir
-  local W="$1" F FW RC; rm -f "$W/times" "$W/tail"; F=$(cat "$W/file"); FW="$W/up"; mkdir -p "$FW/.lake/packages"
+  local W="$1" F FW RC; rm -f "$W/times" "$W/tail"
+  if remote_check "$W"; then return 0; fi
+  F=$(cat "$W/file"); FW="$W/up"; mkdir -p "$FW/.lake/packages"
   local TEMPLATE_ARGS=() LINT_ARGS=() CHECK_ARGS=() source name
   if [[ -f "$W/lint.json" ]]; then
     LINT_ARGS=(--ro-bind "$W/lint.json" /work/lint.json)

@@ -179,6 +179,12 @@ START = f"""\
       - name: Start the worker
         env:
           GH_TOKEN: ${{{{ github.token }}}}
+          # BATCH_REMOTE=1 (repository variable): each check goes first to the checking server, and only its clear
+          # accept or Lean rejection is kept (tools/batch_check.sh remote_check); its own key, unset: checked here
+          BATCH_REMOTE: ${{{{ vars.BATCH_REMOTE || '0' }}}}
+          LEANFAST_URL: ${{{{ vars.LEANFAST_URL || '' }}}}
+          LEANFAST_KEY_ID: ${{{{ secrets.LEANFAST_BATCHCHECK_KEY_ID }}}}
+          LEANFAST_SECRET: ${{{{ secrets.LEANFAST_BATCHCHECK_SECRET }}}}
         run: |
           if [ ! -f /mnt/oma/census/rejection-gaps.tsv ]; then unset GH_TOKEN; fi
           export WS="$GITHUB_WORKSPACE"
