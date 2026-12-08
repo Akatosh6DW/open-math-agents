@@ -115,6 +115,9 @@ prepare() {  # $1 work dir, $2 PR, $3 merge commit
   local ON
   ON=$(git -C "$WS" ls-tree HEAD -- "$F" 2>/dev/null) ||
     { echo '{"verdict":"defer","reason":"could not read main'"'"'s tree (whether the file is on main): tried again"}' > "$W/verdict.json"; return 0; }
+  # (the main this check is prepared against, for remote_check: a new file only; the worker may refresh $WS meanwhile)
+  rm -f "$W/main_commit"
+  if [[ -z $ON && $ST == A ]]; then git -C "$WS" rev-parse -q --verify HEAD > "$W/main_commit" 2>/dev/null || rm -f "$W/main_commit"; fi
   if [ -n "$ON" ]; then
     if printf '%s' "$F" | grep -q '^proofs/'; then
       git -C "$WS" show "HEAD:$F" > "$W/old.lean" 2>/dev/null ||
@@ -158,35 +161,40 @@ prepare() {  # $1 work dir, $2 PR, $3 merge commit
 }
 
 # ---- the checking server (BATCH_REMOTE=1) ---------------------------------------------------------------------------
-# With BATCH_REMOTE=1 and LEANFAST_URL, LEANFAST_KEY_ID, LEANFAST_SECRET set, a check first goes to the checking server
-# (tools/leanfast.py, the server site lanes use in land mode), against this worker's main (HEAD of $WS). Only two
-# answers are taken; anything else (no answer, a fault, a timeout, a 429, another main, a shorter proof replacing one on
-# main, a missing prerequisite, no parity checks) is checked here as before, so the server can only make a check faster:
-#   accepted  a new file, env_commit == the main sent, env_pinned, parity "reviewed" with guard and axioms (a statement:
-#             compile), and no "sorry" in its log or reason (site_batch_remote.sh r_parity/r_pinned, same rules)
-#   rejected  only with BATCH_REMOTE_REJECT=1 (default 0: every rejection is checked here, so the server never closes
-#             a pull request): env_commit == the main sent, a Lean error (not the shortest-proof, lint or prerequisite rules, not a
-#             timeout): the reason goes to the author with the first error line, as a lane gives it
-# The merger re-reads the diff and re-runs the lint from main before acting on either (tools/verdict_one.sh).
-remote_check() {  # $1 work dir; 0: $1/verdict.json is the server's verdict; 1: check here
-  [[ ${BATCH_REMOTE:-0} == 1 && -n ${LEANFAST_URL:-} && -n ${LEANFAST_KEY_ID:-} && -n ${LEANFAST_SECRET:-} ]] || return 1
-  local W="$1" F C D out
+# With BATCH_REMOTE=1 and LEANFAST_URL, LEANFAST_KEY_ID, LEANFAST_SECRET set, the worker's checks (not `commit`, `early`
+# or a check repeated alone) first go to the checking server (tools/leanfast.py, the server the site lanes use in land
+# mode), against the main prepare() read the file on ($W/main_commit: a new file, not on that main). ONLY a clear accept
+# is kept; anything else (a rejection, no answer, a fault, a timeout, a 429, a main this worker cannot place, no parity
+# checks, a proof replacing one on main, a check without the batch lint's result) is checked here as before, so the
+# server can only make a check faster and never closes a pull request. An accept is kept when:
+#   the result is for this file (id, path, state done) and these exact bytes (content_sha256), not timed out;
+#   env_pinned, parity "reviewed", checks compile + guard + axioms (a statement: compile), no "sorry" in log or reason
+#   (site_batch_remote.sh r_parity/r_pinned);
+#   env_commit is the main sent, or a newer main that contains it (main's last 400 commits) and differs from it in
+#   statements/, reductions/ and the toolchain files only by added files.
+# The verdict is the batch lint's result (problem, kind, polarity: as tools/check.sh writes it) with verdict accepted.
+# The merger re-reads the diff and re-runs the lint from main before merging (tools/verdict_one.sh).
+remote_check() {  # $1 work dir; 0: $1/verdict.json is the server's accept; 1: check here
+  [[ ${CMD:-} == worker && ${BATCH_REMOTE:-0} == 1 && -n ${LEANFAST_URL:-} && -n ${LEANFAST_KEY_ID:-} && -n ${LEANFAST_SECRET:-} ]] || return 1
+  local W="$1" F C D out left wait
+  [[ $W == /* && -s $W/submission.lean && -s $W/lint.json && -s $W/main_commit && -f $W/root/tools/leanfast.py ]] || return 1
   F=$(<"$W/file") || return 1
-  [[ -s $W/submission.lean ]] || return 1
-  C=$(git -C "$WS" rev-parse -q --verify HEAD 2>/dev/null) || return 1
-  # (a proof that replaces one on main: the shortest-proof rule stays here)
-  [[ -z $(git --no-lazy-fetch -C "$WS" ls-tree HEAD -- "$F" 2>/dev/null) ]] || return 1
+  C=$(<"$W/main_commit"); [[ $C =~ ^[0-9a-f]{40}$ ]] || return 1
+  jq -e --arg f "$F" '.ok == true and .file == $f' "$W/lint.json" > /dev/null 2>&1 || return 1
+  # (never past the run's deadline by much: a check here still has its own time after it)
+  wait=${BATCH_REMOTE_WAIT:-900}; [[ $wait =~ ^[0-9]{1,5}$ ]] || wait=900
+  if [[ ${BATCH_DEADLINE:-} =~ ^[0-9]+$ ]]; then left=$(( BATCH_DEADLINE - $(date -u +%s) )); (( left < wait )) && wait=$left; fi
+  (( wait >= 30 )) || return 1
   D="$W/remote"; rm -rf "$D"; mkdir -p "$D/$(dirname "$F")" && cp "$W/submission.lean" "$D/$F" || return 1
   local T0=${EPOCHREALTIME/[.,]/}
-  out=$(cd "$D" && timeout -k 5 "${BATCH_REMOTE_WAIT:-1500}" python3 -I "$WS/tools/leanfast.py" batch --commit "$C" "$F" 2> "$W/remote.err" | tail -n 1)
+  out=$( (cd "$D" && timeout -k 5 "$wait" python3 -I "$W/root/tools/leanfast.py" batch --commit "$C" "$F") 2> "$W/remote.err" | tail -n 1)
   local T1=${EPOCHREALTIME/[.,]/}
-  [[ -n $out ]] || { log "remote: $F: no answer ($(tail -c 200 "$W/remote.err" 2>/dev/null | tr '\n' ' ')): checked here"; return 1; }
-  # (the server may check against a newer main than the one sent: fine when that main contains it, as the site lanes'
-  # r_env_ok; an env_commit this worker cannot see as a descendant of its main is checked here)
+  safe() { LC_ALL=C tr -c '[:print:]' ' ' | LC_ALL=C sed 's/::/:%3A/g; s/##/#%23/g' | head -c 200; }
+  [[ -n $out ]] || { log "remote: $F: no answer ($(tail -c 200 "$W/remote.err" 2>/dev/null | safe)): checked here"; return 1; }
+  # (the server may check against a newer main than the one sent: fine when that main contains it)
   local EC EC_OK=0
   EC=$(printf '%s' "$out" | jq -r '.env_commit // "" | strings' 2>/dev/null)
   if [[ $EC =~ ^[0-9a-f]{40}$ && $EC != "$C" ]]; then
-    # (main's recent history, at most once a minute for all lanes: the worker's own checkout is one commit deep)
     local stamp="$BC/rmain.at" now; now=$(date -u +%s)
     if ! git --no-lazy-fetch -C "$WS" cat-file -e "$EC^{commit}" 2>/dev/null &&
        (( now - $(cat "$stamp" 2>/dev/null || echo 0) >= 60 )); then
@@ -194,30 +202,34 @@ remote_check() {  # $1 work dir; 0: $1/verdict.json is the server's verdict; 1: 
       timeout 120 git -C "$WS" fetch -q --no-tags --depth 400 origin +main:refs/oma/rmain 2>/dev/null || true
     fi
     if git --no-lazy-fetch -C "$WS" merge-base --is-ancestor "$C" "$EC" 2>/dev/null &&
-       git --no-lazy-fetch -C "$WS" merge-base --is-ancestor "$EC" refs/oma/rmain 2>/dev/null; then EC_OK=1; fi
+       git --no-lazy-fetch -C "$WS" merge-base --is-ancestor "$EC" refs/oma/rmain 2>/dev/null; then
+      # (and the newer main can only have ADDED statements and reductions: a statement or reduction changed or removed
+      # between them, or another toolchain or Lake manifest, may change what the proof proves: checked here)
+      local chg
+      if chg=$(git --no-lazy-fetch -C "$WS" diff --no-renames --name-status "$C" "$EC" -- statements reductions \
+                 lean-toolchain lake-manifest.json lakefile.lean lakefile.toml 2>/dev/null) &&
+         { [[ -z $chg ]] || ! LC_ALL=C grep -qv '^A' <<< "$chg"; }; then EC_OK=1; fi
+    fi
   fi
-  if ! printf '%s' "$out" | EC_OK=$EC_OK BATCH_REMOTE_REJECT="${BATCH_REMOTE_REJECT:-0}" C="$C" F="$F" python3 -I -c '
-import json, os, re, sys
+  if ! printf '%s' "$out" | EC_OK=$EC_OK C="$C" F="$F" python3 -I -c '
+import hashlib, json, os, re, sys
 r = json.loads(sys.stdin.read()); C, F = os.environ["C"], os.environ["F"]
-v, reason = r.get("verdict"), str(r.get("reason") or "")
-text = (str(r.get("log") or "") + " " + reason)
+assert isinstance(r, dict)
+sha = hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest()
+if r.get("verdict") != "accepted" or r.get("id") != F or r.get("path") != F or r.get("state") != "done": sys.exit(1)
+if r.get("content_sha256") != sha or r.get("timed_out") is True: sys.exit(1)
 if r.get("env_commit") != C and os.environ.get("EC_OK") != "1": sys.exit(1)
-if r.get("timed_out") is True: sys.exit(1)
-if v == "accepted":
-    checks = r.get("checks") if isinstance(r.get("checks"), list) else []
-    need = ["compile"] if F.startswith("statements/") else ["guard", "axioms"]
-    if r.get("env_pinned") is not True or r.get("parity") != "reviewed" or any(c not in checks for c in need): sys.exit(1)
-    if not F.startswith("statements/") and re.search("sorry", text, re.I): sys.exit(1)
-    out = {"verdict": "accepted", "reason": "", "ok": True, "file": F, "checker": "remote"}
-elif v == "rejected" and os.environ.get("BATCH_REMOTE_REJECT") == "1":
-    if r.get("failed_check") in ("shortest", "lint", "statement", "prerequisite") or re.search("prerequisite|already proved|already on main|^(lint|parity|server|leanfast|timeout)", reason, re.I): sys.exit(1)
-    err = next((l for l in str(r.get("log") or "").splitlines() if re.search(r":\d+:\d+: error", l)), "")[:300]
-    out = {"verdict": "rejected", "reason": (reason or "Lean error") + (": " + err if err else ""), "checker": "remote"}
-else:
-    sys.exit(1)
-json.dump(out, open(sys.argv[1], "w"))
-' "$W/verdict.json.remote"; then
-    log "remote: $F: $(printf '%s' "$out" | jq -r '"\(.verdict // "?") \(.reason // "" | tostring | .[0:120])"' 2>/dev/null): checked here"
+checks = r.get("checks") if isinstance(r.get("checks"), list) else []
+need = ["compile"] if F.startswith("statements/") else ["compile", "guard", "axioms"]
+if r.get("env_pinned") is not True or r.get("parity") != "reviewed" or any(c not in checks for c in need): sys.exit(1)
+text = str(r.get("log") or "") + " " + str(r.get("reason") or "")
+if not F.startswith("statements/") and re.search("sorry", text, re.I): sys.exit(1)
+lint = json.load(open(sys.argv[2]))
+assert isinstance(lint, dict) and lint.get("ok") is True and lint.get("file") == F
+lint.update(verdict="accepted", reason="", checker="remote")
+json.dump(lint, open(sys.argv[3], "w"))
+' "$W/submission.lean" "$W/lint.json" "$W/verdict.json.remote" 2>/dev/null; then
+    log "remote: $F: $(printf '%s' "$out" | jq -r '"\(.verdict // "?") \(.reason // "" | tostring | .[0:120])"' 2>/dev/null | safe): checked here"
     rm -f "$W/verdict.json.remote"; return 1
   fi
   mv "$W/verdict.json.remote" "$W/verdict.json" || return 1
@@ -1107,7 +1119,7 @@ worker() {
       local P H M; read -r P H M <<< "${SOLO[0]}"; SOLO=("${SOLO[@]:1}")
       local T0; T0=$(date -u +%s)
       LANE_ITEM[0]="$P $H $M"
-      prepare "$BC/w0" "$P" "$M" || CHECK_MEM=$(alone_mem) sandbox "$BC/w0"
+      prepare "$BC/w0" "$P" "$M" || BATCH_REMOTE=0 CHECK_MEM=$(alone_mem) sandbox "$BC/w0"
       local t; t=$(check_times "$BC/w0") && log "#$P ${H:0:10} $t"
       t=$(check_tail "$BC/w0") && log "#$P ${H:0:10} $t"
       record "$BC/w0" "$P" "$M" "$H"; unset "LANE_ITEM[0]"
