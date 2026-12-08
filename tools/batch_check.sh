@@ -181,7 +181,7 @@ remote_check() {  # $1 work dir; 0: $1/verdict.json is the server's accept; 1: c
   C=$(<"$W/main_commit"); [[ $C =~ ^[0-9a-f]{40}$ ]] || return 1
   jq -e --arg f "$F" '.ok == true and .file == $f' "$W/lint.json" > /dev/null 2>&1 || return 1
   # (never past the run's deadline by much: a check here still has its own time after it)
-  wait=${BATCH_REMOTE_WAIT:-900}; [[ $wait =~ ^[0-9]{1,5}$ ]] || wait=900
+  wait=${BATCH_REMOTE_WAIT:-420}; [[ $wait =~ ^[0-9]{1,5}$ ]] || wait=420
   if [[ ${BATCH_DEADLINE:-} =~ ^[0-9]+$ ]]; then left=$(( BATCH_DEADLINE - $(date -u +%s) )); (( left < wait )) && wait=$left; fi
   (( wait >= 30 )) || return 1
   D="$W/remote"; rm -rf "$D"; mkdir -p "$D/$(dirname "$F")" && cp "$W/submission.lean" "$D/$F" || return 1
