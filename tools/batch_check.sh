@@ -164,7 +164,8 @@ prepare() {  # $1 work dir, $2 PR, $3 merge commit
 # main, a missing prerequisite, no parity checks) is checked here as before, so the server can only make a check faster:
 #   accepted  a new file, env_commit == the main sent, env_pinned, parity "reviewed" with guard and axioms (a statement:
 #             compile), and no "sorry" in its log or reason (site_batch_remote.sh r_parity/r_pinned, same rules)
-#   rejected  env_commit == the main sent, a Lean error (not the shortest-proof, lint or prerequisite rules, not a
+#   rejected  only with BATCH_REMOTE_REJECT=1 (default 0: every rejection is checked here, so the server never closes
+#             a pull request): env_commit == the main sent, a Lean error (not the shortest-proof, lint or prerequisite rules, not a
 #             timeout): the reason goes to the author with the first error line, as a lane gives it
 # The merger re-reads the diff and re-runs the lint from main before acting on either (tools/verdict_one.sh).
 remote_check() {  # $1 work dir; 0: $1/verdict.json is the server's verdict; 1: check here
@@ -180,7 +181,7 @@ remote_check() {  # $1 work dir; 0: $1/verdict.json is the server's verdict; 1: 
   out=$(cd "$D" && timeout -k 5 "${BATCH_REMOTE_WAIT:-1500}" python3 -I "$WS/tools/leanfast.py" batch --commit "$C" "$F" 2> "$W/remote.err" | tail -n 1)
   local T1=${EPOCHREALTIME/[.,]/}
   [[ -n $out ]] || { log "remote: $F: no answer ($(tail -c 200 "$W/remote.err" 2>/dev/null | tr '\n' ' ')): checked here"; return 1; }
-  if ! printf '%s' "$out" | C="$C" F="$F" python3 -I -c '
+  if ! printf '%s' "$out" | BATCH_REMOTE_REJECT="${BATCH_REMOTE_REJECT:-0}" C="$C" F="$F" python3 -I -c '
 import json, os, re, sys
 r = json.loads(sys.stdin.read()); C, F = os.environ["C"], os.environ["F"]
 v, reason = r.get("verdict"), str(r.get("reason") or "")
@@ -193,7 +194,7 @@ if v == "accepted":
     if r.get("env_pinned") is not True or r.get("parity") != "reviewed" or any(c not in checks for c in need): sys.exit(1)
     if not F.startswith("statements/") and re.search("sorry", text, re.I): sys.exit(1)
     out = {"verdict": "accepted", "reason": "", "ok": True, "file": F, "checker": "remote"}
-elif v == "rejected":
+elif v == "rejected" and os.environ.get("BATCH_REMOTE_REJECT") == "1":
     if r.get("failed_check") in ("shortest", "lint", "statement", "prerequisite") or re.search("prerequisite|already proved|already on main|^(lint|parity|server|leanfast|timeout)", reason, re.I): sys.exit(1)
     err = next((l for l in str(r.get("log") or "").splitlines() if re.search(r":\d+:\d+: error", l)), "")[:300]
     out = {"verdict": "rejected", "reason": (reason or "Lean error") + (": " + err if err else ""), "checker": "remote"}
