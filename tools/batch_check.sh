@@ -197,18 +197,24 @@ remote_check() {  # $1 work dir; 0: $1/verdict.json is the server's accept; 1: c
   local EC EC_OK=0
   EC=$(printf '%s' "$out" | jq -r '.env_commit // "" | strings' 2>/dev/null)
   if [[ $EC =~ ^[0-9a-f]{40}$ && $EC != "$C" ]]; then
-    local R="$BC/rmain.git" url chg line
+    local R="$BC/rmain.git" url chg line fp
     url=$(git -C "$WS" remote get-url origin 2>/dev/null)
-    if [[ -n $url ]] && { [[ -d $R ]] || git init -q --bare "$R" 2>/dev/null; }; then
+    if [[ -n $url ]]; then
       EC_OK=$(
         exec 9> "$BC/rmain.lock"; flock -w 150 9 || { echo 0; exit; }
-        if ! git -C "$R" rev-list --first-parent refs/oma/rmain 2>/dev/null | grep -qx "$EC"; then
-          timeout 120 git -C "$R" fetch -q --no-tags --filter=blob:none --depth 400 "$url" +main:refs/oma/rmain 2>/dev/null
+        [[ -f $R/HEAD ]] || { rm -rf "$R"; git init -q --bare "$R" 2>/dev/null; } || { echo 0; exit; }
+        fp=$(git --no-lazy-fetch -C "$R" rev-list --first-parent refs/oma/rmain 2>/dev/null)
+        # (main's first-parent history, commits only, at most once a minute)
+        if ! LC_ALL=C grep -qxF "$EC" <<< "$fp" &&
+           (( $(date -u +%s) - $(cat "$BC/rmain.at" 2>/dev/null || echo 0) >= 60 )); then
+          date -u +%s > "$BC/rmain.at"
+          GIT_TERMINAL_PROMPT=0 timeout -k 5 90 git -C "$R" fetch -q --no-tags --filter=tree:0 --depth 400 "$url" +refs/heads/main:refs/oma/rmain 2>/dev/null
+          fp=$(git --no-lazy-fetch -C "$R" rev-list --first-parent refs/oma/rmain 2>/dev/null)
         fi
-        # (EC strictly after C on the first-parent line)
-        line=$(git -C "$R" rev-list --first-parent refs/oma/rmain 2>/dev/null | grep -nxE "$EC|$C" | cut -d: -f2 | tr '\n' ' ')
+        # (EC strictly after C on the first-parent line; then the two root trees, fetched on demand, under a time limit)
+        line=$(LC_ALL=C grep -nxE "$EC|$C" <<< "$fp" | cut -d: -f2 | tr '\n' ' ')
         if [[ $line == "$EC $C " ]] &&
-           chg=$(git -C "$R" diff --no-renames --name-only "$C" "$EC" 2>/dev/null) &&
+           chg=$(GIT_TERMINAL_PROMPT=0 timeout -k 5 60 git -C "$R" diff-tree -r --no-renames --name-only "$C" "$EC" 2>/dev/null) &&
            ! LC_ALL=C grep -qv '^proofs/' <<< "${chg:-proofs/}"; then echo 1; else echo 0; fi
       )
     fi

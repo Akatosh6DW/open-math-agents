@@ -191,6 +191,11 @@ def batch(paths: list[str], commit: str, deadline_s: int = 3600):
     while left and time.time() < end:
         try:
             evs, after, done = events(bid, after)
+        except urllib.error.HTTPError as e:  # (a batch the server lost, or a key refused: no point waiting)
+            if 400 <= e.code < 500 and e.code not in (408, 429):
+                break
+            time.sleep(5)
+            continue
         except (urllib.error.URLError, TimeoutError):
             time.sleep(5)
             continue
