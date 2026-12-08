@@ -2,134 +2,52 @@ name: Ordinary merger checkout capacity
 on:
   push:
     branches: [bench/manolosake-ordinary-disk-20261208]
-concurrency:
-  group: ordinary-disk-measurement
-  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 2ef23f5dddbad9c6e97038bd566b747c0eb7f0cc
+          ref: c80b6ebd1168d35c72915347242b8b6979fd4002
           path: base
           persist-credentials: false
-      - name: Compare two sparse review checkouts of the same main
+      - name: Calculate the ordinary worker target with the released startup code
         shell: bash
         run: |
           set -euo pipefail
           ROOT=$GITHUB_WORKSPACE
           cd "$ROOT"
           source base/tools/merger_workers.sh
-          [[ ! -e base/.github/merger-pack-slots ]]
-          read -r mode target expiry < base/.github/merger-workers
-          [[ $mode == use && $target =~ ^[0-9]+$ ]]
-          full_mb=$(( $(du -sm base | cut -f1) + 20 ))
-          free_mb=$(review_disk_free)
-          (( free_mb > 3 * full_mb + 3072 ))
+          test "$(git -C base rev-parse HEAD)" = c80b6ebd1168d35c72915347242b8b6979fd4002
+          configured=$(review_pack_slot_limit "$ROOT/base" budget)
+          [[ $configured == 48 ]]
           MAX_TRIAL_SLOTS=56
-          baseline_budget=$(review_slot_budget "$ROOT/base" "$free_mb" "$full_mb")
-          start=$(date +%s)
-          copy_review_checkout 1
-          standard_s=$(( $(date +%s) - start ))
-          printf 'use 2 %s\n' "$(( $(date +%s) + 1800 ))" > base/.github/merger-pack-slots
-          start=$(date +%s)
-          copy_review_checkout 2
-          shared_s=$(( $(date +%s) - start ))
-          git -C base_2 fsck --connectivity-only --no-dangling
-          oid=$(git -C base rev-parse HEAD)
-          for slot in base_1 base_2; do
-            [[ $(git -C "$slot" rev-parse HEAD) == "$oid" ]]
-            [[ $(git -C "$slot" config --bool core.sparseCheckout) == true ]]
-            [[ ! "$slot/.git/index" -ef base/.git/index ]]
-          done
-          python3 - "$free_mb" "$full_mb" "$baseline_budget" "$target" "$standard_s" "$shared_s" "$oid" <<'PY'
-          import json
-          import os
-          import re
-          import sys
-          from pathlib import Path
-
-          free, full, current, target, standard_time, shared_time = map(int, sys.argv[1:7])
-          mib = 1024 * 1024
-          def allocated(root):
-              nodes = {}
-              for folder, dirs, files in os.walk(root):
-                  for entry in [*dirs, *files]:
-                      path = Path(folder) / entry
-                      stat = path.lstat()
-                      nodes[stat.st_dev, stat.st_ino] = (stat.st_blocks * 512, str(path.relative_to(root)))
-              return nodes
-
-          source = allocated("base")
-          normal = allocated("base_1")
-          linked = allocated("base_2")
-          common = linked.keys() & source.keys()
-          assert not normal.keys() & source.keys()
-          assert common and all(re.fullmatch(r"\.git/objects/pack/pack-[0-9a-f]{40}\.pack", linked[k][1]) for k in common)
-          assert all(linked[k] == source[k] for k in common)
-          def size_mb(nodes):
-              return (sum(size for size, _ in nodes) + mib - 1) // mib
-
-          normal_mb = size_mb(normal.values())
-          private_mb = size_mb(linked[k] for k in linked.keys() - common)
-          shared_mb = size_mb(linked[k] for k in common)
-          assert normal_mb > private_mb and shared_mb > 0
-          # Keep one previous generation of packs plus the existing 3 GiB reserve,
-          # room for three full copies and 25% of a whole sparse slot for growth.
-          headroom = 3072 + 3 * full + shared_mb
-          per_slot = private_mb + 20 + (normal_mb + 23) // 4
-          capacity = min(target, max(0, (free - headroom) // per_slot))
-          result = dict(checkout=sys.argv[7],free_mib=free,full_reserved_mib=full,existing_budget=current,
-                        sparse_private_mib=normal_mb,linked_private_mib=private_mb,shared_packs_mib=shared_mb,
-                        shared_pack_count=len(common),standard_copy_s=standard_time,linked_copy_s=shared_time,
-                        target=target,estimated_linked_slots=capacity,estimated_slot_cost_mib=per_slot,
-                        extra_retired_pack_generation_mib=shared_mb,minimum_free_mib=3072)
-          print("OMA_SLOT_CAPACITY_JSON " + json.dumps(result, sort_keys=True))
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-              print("### Ordinary review checkouts\n\n```json\n" + json.dumps(result, indent=2) + "\n```", file=summary)
-          PY
-      - name: Open and verify 54 independent review checkouts
-        shell: bash
-        run: |
-          set -euo pipefail
-          ROOT=$GITHUB_WORKSPACE
-          cd "$ROOT"
-          source base/tools/merger_workers.sh
-          read -r mode target expiry < base/.github/merger-workers
-          [[ $mode == use && $target == 54 ]]
-          printf 'use %s %s\n' "$target" "$(( $(date +%s) + 1800 ))" > base/.github/merger-pack-slots
+          SLOTS=16
+          free=$(review_disk_free)
           full=$(( $(du -sm base | cut -f1) + 20 ))
-          start=$(date +%s)
-          floor=$(( 3072 + 4 * full ))
-          mv base_1 "$RUNNER_TEMP/independent-reference-checkout"
-          ref=$(git -C base rev-parse HEAD)
-          pack=$(find base/.git/objects/pack -type f -name 'pack-*.pack' -printf '%s %P\n' | sort -nr | sed -n '1s/^[0-9]* //p')
-          [[ $pack =~ ^pack-[0-9a-f]{40}\.pack$ ]]
-          mkdir -p "$RUNNER_TEMP/capacity-evidence"
-          for (( slot=1; slot<=target; slot++ )); do
-            available=$(review_disk_free)
-            (( available > floor ))
-            [[ $slot == 2 ]] || copy_review_checkout "$slot"
-            d="base_$slot"
-            [[ $(git -C "$d" rev-parse HEAD) == "$ref" && $(git -C "$d" config --bool core.sparseCheckout) == true ]]
-            [[ "$d/.git/objects/pack/$pack" -ef "base/.git/objects/pack/$pack" ]]
-            [[ ! "$d/.git/index" -ef base/.git/index && ! "$d/.git/config" -ef base/.git/config ]]
-            git -C "$d" update-ref "refs/oma/capacity-test/$slot" "$ref"
-            stat -c '%d:%i' "$d/.git/index" >> "$RUNNER_TEMP/capacity-evidence/index"
-            stat -c '%d:%i' "$d/.git/config" >> "$RUNNER_TEMP/capacity-evidence/config"
-            (( slot % 8 )) || echo "Verified $slot checkouts with $available MiB available"
+          shared=$(review_linkable_pack_mib "$ROOT/base")
+          (( shared > 0 ))
+          control=base/.github/merger-pack-slots
+          mv "$control" "$RUNNER_TEMP/capacity-control"
+          baseline=$(review_slot_budget "$ROOT/base" "$free" "$full")
+          mv "$RUNNER_TEMP/capacity-control" "$control"
+          git -C base diff --exit-code
+          MAXS=$(review_slot_budget "$ROOT/base" "$free" "$full")
+          review_worker_target "$(date +%s)"
+          (( TARGET_SLOTS >= baseline && TARGET_SLOTS <= 54 ))
+          copy_review_checkout "$configured"
+          slot=base_$configured
+          [[ $(git -C "$slot" rev-parse HEAD) == $(git -C base rev-parse HEAD) ]]
+          [[ $(git -C "$slot" config --bool core.sparseCheckout) == true ]]
+          [[ ! "$slot/.git/index" -ef base/.git/index && ! "$slot/.git/config" -ef base/.git/config ]]
+          found=0
+          for pack in base/.git/objects/pack/pack-*.pack; do
+            [[ "$pack" -ef "$slot/.git/objects/pack/${pack##*/}" ]] && found=1
           done
-          for f in index config; do [[ $(sort -u "$RUNNER_TEMP/capacity-evidence/$f" | wc -l) -eq $target ]]; done
-          [[ -z $(git -C base for-each-ref --format='%(refname)' refs/oma/capacity-test/) ]]
-          for (( slot=1; slot<=target; slot++ )); do
-            [[ $(git -C "base_$slot" for-each-ref --format='%(refname)' refs/oma/capacity-test/) == "refs/oma/capacity-test/$slot" ]]
-          done
-          final=$(review_disk_free)
-          (( final > floor ))
-          elapsed=$(( $(date +%s) - start ))
-          printf 'OMA_SLOT_FANOUT_JSON {"checkouts":%d,"remaining_mib":%d,"reserve_mib":%d,"preparation_and_checks_s":%d,"private_indexes":%d,"private_configs":%d,"independent_ref_stores":%d}\n' "$target" "$final" "$floor" "$elapsed" "$target" "$target" "$target"
-
+          (( found == 1 ))
+          git -C "$slot" update-ref refs/oma/bench-private HEAD
+          [[ -z $(git -C base for-each-ref --format='%(refname)' refs/oma/bench-private) ]]
+          printf 'OMA_RELEASED_CAPACITY {"baseline_slots":%d,"released_budget":%d,"target_slots":%d,"checkout_slot":%d,"shared_mib":%d,"free_mib":%d}\n' "$baseline" "$MAXS" "$TARGET_SLOTS" "$configured" "$shared" "$free"
