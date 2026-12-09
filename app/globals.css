@@ -969,14 +969,16 @@ html { scroll-padding-block-start: 76px; }
 .lstats-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 table.t.lstats tbody th { vertical-align: top; text-transform: none; letter-spacing: 0; font-size: inherit; color: var(--text); font-weight: 400; border-top: 1px solid var(--line); }
 table.t.lstats .lstats-name { min-width: 160px; overflow-wrap: anywhere; }
+/* headers break only at the line breaks in their labels, so their height does not change when the web font arrives */
+table.t.lstats thead th { white-space: pre-line; vertical-align: bottom; }
 table.t.lstats td.lstats-models .lstats-sub { max-width: 180px; margin-left: auto; }
 table.t.lstats td.lstats-areas { min-width: 160px; font-size: .85rem; }
-table.t.lstats tr[hidden] { display: none !important; }
 table.t.lstats tr.lstats-more td { border-top: 0; background: var(--bg-2); }
 table.t.lstats tr.lstats-more ul { margin: 0; padding-left: 1.2em; }
 table.t.lstats tr.lstats-more li { margin: 2px 0; }
 @media (max-width: 640px) {
   table.t.stack.lstats tbody th { border: 0; padding: 0; grid-column: 2; min-width: 0; }
+  table.t.stack.lstats thead th { white-space: normal; }
   table.t.stack.lstats tr.lstats-more { border-top: 0; padding-top: 0; }
   table.t.stack.lstats tr.lstats-more td { grid-column: 1 / -1; padding: 8px 10px; border-radius: 8px; }
   table.t.lstats td.lstats-models .lstats-sub { max-width: none; margin-left: 0; }

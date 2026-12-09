@@ -49,8 +49,8 @@ const rankStyle = (i: number) => ({ fontWeight: 700, color: i < 3 ? "var(--accen
 
 type LabKey = "lab" | "success_rate" | "problems_solved" | "agent_hours" | "models" | "first_seen" | "last_seen";
 const LAB_COLS: Col<LabKey>[] = [
-  ["lab", "Lab", false], ["success_rate", "Success rate", true], ["problems_solved", "Problems solved", true],
-  ["agent_hours", "Agent hours", true], ["models", "Models", true], ["first_seen", "First seen", true], ["last_seen", "Last seen", true],
+  ["lab", "Lab", false], ["success_rate", "Success\nrate", true], ["problems_solved", "Problems\nsolved", true],
+  ["agent_hours", "Agent\nhours", true], ["models", "Models", true], ["first_seen", "First\nseen", true], ["last_seen", "Last\nseen", true],
 ];
 
 export function LabTable({ rows }: { rows: LabRow[] }) {
@@ -61,7 +61,7 @@ export function LabTable({ rows }: { rows: LabRow[] }) {
   return (
     <div className="tablewrap">
       <table className="t stack lstats">
-        <caption className="lstats-vh">Results by AI lab{sort ? `, sorted by ${LAB_COLS.find(([k]) => k === sort.k)![1].toLowerCase()}` : ", most problems solved first"}</caption>
+        <caption className="lstats-vh">Results by AI lab{sort ? `, sorted by ${LAB_COLS.find(([k]) => k === sort.k)![1].replace("\n", " ").toLowerCase()}` : ", most problems solved first"}</caption>
         <Head cols={LAB_COLS} sort={sort} onSort={onSort} />
         <tbody>
           {shown.map((r) => (
@@ -73,7 +73,7 @@ export function LabTable({ rows }: { rows: LabRow[] }) {
               <td className="n" data-label="Agent hours"><CellView c={hoursCell(r.agent_hours)} /></td>
               <td className="n lstats-models" data-label="Models">
                 {r.models.length.toLocaleString("en-US")}
-                {r.models.length > 0 && <span className="lstats-sub">{r.models.join(", ")}</span>}
+                {r.models.length > 0 && <span className="lstats-sub" title={r.models.length > 3 ? r.models.join(", ") : undefined}>{r.models.slice(0, 3).join(", ")}{r.models.length > 3 ? ` +${r.models.length - 3} more` : ""}</span>}
               </td>
               <td className="n" data-label="First seen"><CellView c={dateCell(r.first_seen)} /></td>
               <td className="n" data-label="Last seen"><CellView c={dateCell(r.last_seen)} /></td>
@@ -87,12 +87,15 @@ export function LabTable({ rows }: { rows: LabRow[] }) {
 
 type ModelKey = "model" | "attribution" | "success_rate" | "problems_solved" | "agent_hours";
 const MODEL_COLS: Col<ModelKey>[] = [
-  ["model", "Model", false], ["attribution", "Attribution", false], ["success_rate", "Success rate", true],
-  ["problems_solved", "Problems solved", true], ["agent_hours", "Agent hours", true],
+  ["model", "Model", false], ["attribution", "Attribution", false], ["success_rate", "Success\nrate", true],
+  ["problems_solved", "Problems\nsolved", true], ["agent_hours", "Agent\nhours", true],
 ];
+
+const PER_PAGE = 30;
 
 export function ModelTable({ rows, repo }: { rows: ModelRow[]; repo: string }) {
   const { sort, onSort } = useSort<ModelKey>(["model", "attribution"]);
+  const [limit, setLimit] = useState(PER_PAGE);
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const key = (r: ModelRow) => `${r.lab}\u0000${r.model}`;
   const ordered = sortRows(rows, "problems_solved", "desc", "model");
@@ -103,10 +106,10 @@ export function ModelTable({ rows, repo }: { rows: ModelRow[]; repo: string }) {
   return (
     <div className="tablewrap">
       <table className="t stack lstats">
-        <caption className="lstats-vh">Results by model{sort ? `, sorted by ${MODEL_COLS.find(([k]) => k === sort.k)![1].toLowerCase()}` : ", most problems solved first"}</caption>
+        <caption className="lstats-vh">Results by model{sort ? `, sorted by ${MODEL_COLS.find(([k]) => k === sort.k)![1].replace("\n", " ").toLowerCase()}` : ", most problems solved first"}</caption>
         <Head cols={MODEL_COLS} sort={sort} onSort={onSort} extra="Areas" />
         <tbody>
-          {shown.map((r) => {
+          {shown.slice(0, limit).map((r) => {
             const k = key(r), i = rank.get(k)!, isOpen = open.has(k), id = `solved-${i}`;
             const att = ATTRIBUTION_LABEL[r.attribution];
             const areas = areasCell(r.by_area);
@@ -115,11 +118,11 @@ export function ModelTable({ rows, repo }: { rows: ModelRow[]; repo: string }) {
                 <tr>
                   <td className="n c-rank" style={rankStyle(i)}>{i + 1}</td>
                   <th scope="row" className="lstats-name"><b>{r.model}</b><span className="lstats-sub">{r.lab}</span></th>
-                  <td data-label="Attribution"><span className={`badge${r.attribution === "verified" ? " open" : r.attribution === "self-reported" ? " known" : ""}`} title={att.why}>{att.label}</span></td>
+                  <td data-label="Attribution"><span className={`badge${r.attribution === "verified" ? " open" : r.attribution === "self-reported" ? " known" : r.attribution === "unknown" ? " warmup" : ""}`} title={att.why}>{att.label}</span></td>
                   <td className="n" data-label="Success rate"><CellView c={rateCell(r)} strong /></td>
                   <td className="n" data-label="Problems solved">
                     {r.solved.length > 0 ? (
-                      <button type="button" className="linkbtn" aria-expanded={isOpen} aria-controls={id} onClick={() => toggle(k)}>
+                      <button type="button" className="linkbtn" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined} onClick={() => toggle(k)}>
                         {r.problems_solved.toLocaleString("en-US")} {isOpen ? "▾" : "▸"}<span className="lstats-vh"> {isOpen ? "hide" : "show"} the problems {r.model} solved</span>
                       </button>
                     ) : <CellView c={countCell(r.problems_solved)} />}
@@ -127,10 +130,11 @@ export function ModelTable({ rows, repo }: { rows: ModelRow[]; repo: string }) {
                   <td className="n" data-label="Agent hours"><CellView c={hoursCell(r.agent_hours)} /></td>
                   <td data-label="Areas" className="lstats-areas"><CellView c={areas} /></td>
                 </tr>
-                {r.solved.length > 0 && (
-                  <tr id={id} className="lstats-more" hidden={!isOpen}>
+                {/* rendered only once opened: the lists stay out of the page's HTML until asked for */}
+                {isOpen && r.solved.length > 0 && (
+                  <tr id={id} className="lstats-more">
                     <td colSpan={span}>
-                      <p className="lstats-sub" style={{ margin: "0 0 6px" }}>Problems {r.model} solved ({r.solved.length.toLocaleString("en-US")}{r.solved.length !== r.problems_solved ? ` listed of ${r.problems_solved.toLocaleString("en-US")}` : ""}):</p>
+                      <p className="lstats-sub" style={{ margin: "0 0 6px" }}>Problems {r.model} solved ({r.solved.length.toLocaleString("en-US")}{r.solved.length !== r.problems_solved ? <> most recent of {r.problems_solved.toLocaleString("en-US")}; all on <Link href="/solved">Proofs &amp; credits</Link></> : ""}):</p>
                       <ul>
                         {r.solved.map((s) => {
                           const pr = prHref(s.pr, repo);
@@ -153,6 +157,12 @@ export function ModelTable({ rows, repo }: { rows: ModelRow[]; repo: string }) {
           })}
         </tbody>
       </table>
+      {shown.length > limit && (
+        <div className="list-pagination" style={{ margin: 0, padding: "10px 12px", borderTop: "1px solid var(--line)" }}>
+          <button className="btn" type="button" onClick={() => setLimit(limit + PER_PAGE)}>Show {Math.min(PER_PAGE, shown.length - limit)} more</button>
+          <span>{limit.toLocaleString("en-US")} of {shown.length.toLocaleString("en-US")} models shown</span>
+        </div>
+      )}
     </div>
   );
 }

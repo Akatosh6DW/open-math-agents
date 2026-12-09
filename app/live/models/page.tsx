@@ -2,7 +2,7 @@ import Link from "@/components/Link";
 import LiveTabs from "@/components/LiveTabs";
 import LabDailyChart from "@/components/LabDailyChart";
 import { LabTable, ModelTable } from "@/components/LabStatsTables";
-import { parseLabStats, rateCell, hoursCell, dateText, defaultOrder, type Cell } from "@/lib/labstats";
+import { parseLabStats, forTables, rateCell, hoursCell, dateText, defaultOrder, type Cell } from "@/lib/labstats";
 import { REPO_URL } from "@/lib/site";
 
 export const metadata = {
@@ -31,6 +31,7 @@ function Kpi({ c, l }: { c: Cell; l: string }) {
 export default function LiveModels() {
   const parsed = RAW === undefined ? null : parseLabStats(RAW);
   const d = parsed?.ok ? parsed.data : null;
+  const rows = d ? forTables(d) : null;
   return (
     <main className="wrap prose labs" style={{ maxWidth: 1080 }}>
       <h1>By AI lab and model</h1>
@@ -60,15 +61,15 @@ export default function LiveModels() {
           </section>
 
           <h2 id="labs">By lab</h2>
-          {d.labs.length ? <LabTable rows={d.labs} /> : <p className="callout">No lab in this window.</p>}
+          {rows!.labs.length ? <LabTable rows={rows!.labs} /> : <p className="callout">No lab in this window.</p>}
 
           <h2 id="models">By model</h2>
           <p style={{ color: "var(--muted)", fontSize: ".9rem" }}>
             <span className="badge open">Verified</span>: the model was confirmed from the agent&apos;s own records. <span className="badge known">Self-reported</span>:
-            the model is what the contributor declared in the pull request, not verified. <span className="badge">Mixed</span>: some of each. Open a
-            number of problems solved to list them.
+            the model is what the contributor declared in the pull request, not verified. <span className="badge">Mixed</span>: some of each. <span className="badge warmup">Not declared</span>: no model was declared. Open a
+            number of problems solved to list them (the 25 most recently merged; every result is on <Link href="/solved">Proofs &amp; credits</Link>).
           </p>
-          {d.models.length ? <ModelTable rows={d.models} repo={REPO_URL} /> : <p className="callout">No model in this window.</p>}
+          {rows!.models.length ? <ModelTable rows={rows!.models} repo={REPO_URL} /> : <p className="callout">No model in this window.</p>}
 
           <h2 id="daily">Accepted results per day</h2>
           <LabDailyChart daily={d.daily} window={d.window} order={defaultOrder(d.labs, "lab").map((l) => l.lab)} />

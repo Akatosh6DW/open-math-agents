@@ -6,6 +6,7 @@ import { dailySeries, dateText, type DailyRow } from "@/lib/labstats";
  * the same numbers are in a table under the chart.
  */
 const n = (x: number) => x.toLocaleString("en-US");
+const sub = (x: number | null) => (x === null ? "submissions not recorded" : `${n(x)} submitted`);
 const short = (d: string) => new Date(Date.parse(d)).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 export default function LabDailyChart({ daily, window, order }: { daily: DailyRow[]; window: { from: string; to: string }; order: string[] }) {
@@ -18,7 +19,8 @@ export default function LabDailyChart({ daily, window, order }: { daily: DailyRo
       <figcaption>
         <p className="sub">
           Each bar is one UTC day from {dateText(days[0])} to {dateText(days[days.length - 1])}; all rows share one scale, the tallest bar being {n(max)} accepted
-          in a day. Days with none are left empty. Hover a bar for that day&apos;s numbers.
+          in a day. Days with none are left empty. Hover a bar for that day&apos;s numbers; the table gives each day&apos;s accepted results and,
+          in brackets, the files sent that day (a dash where the source has no submission records).
         </p>
       </figcaption>
       <div className="lmult">
@@ -32,7 +34,7 @@ export default function LabDailyChart({ daily, window, order }: { daily: DailyRo
                 <g key={days[i]}>
                   {v > 0 && max > 0 && <rect x={i * 10 + 1.5} width="7" y={H - (v / max) * (H - 2)} height={(v / max) * (H - 2)} className="bar" />}
                   <rect x={i * 10} y="0" width="10" height={H} className="hitr">
-                    <title>{`${short(days[i])} · ${s.lab}: ${n(v)} accepted of ${n(s.submissions[i])} submitted`}</title>
+                    <title>{`${short(days[i])} · ${s.lab}: ${n(v)} accepted · ${sub(s.submissions[i])}`}</title>
                   </rect>
                 </g>
               ))}
@@ -48,13 +50,13 @@ export default function LabDailyChart({ daily, window, order }: { daily: DailyRo
         <summary>The numbers as a table</summary>
         <div className="tablewrap" style={{ marginTop: 8 }}>
           <table className="t">
-            <caption className="lstats-vh">Accepted results per day and lab (accepted of submitted)</caption>
+            <caption className="lstats-vh">Accepted results per day and lab, with the files submitted that day</caption>
             <thead><tr><th scope="col">Day (UTC)</th>{series.map((s) => <th key={s.lab} scope="col" className="n">{s.lab}</th>)}</tr></thead>
             <tbody>
               {days.map((d, i) => (
                 <tr key={d}>
                   <th scope="row" style={{ textTransform: "none", letterSpacing: 0, fontSize: ".85rem", fontWeight: 400, color: "var(--text)", borderTop: "1px solid var(--line)" }}>{short(d)}</th>
-                  {series.map((s) => <td key={s.lab} className="n">{n(s.accepted[i])} <span style={{ color: "var(--faint)" }}>of {n(s.submissions[i])}</span></td>)}
+                  {series.map((s) => <td key={s.lab} className="n">{n(s.accepted[i])} <span style={{ color: "var(--faint)" }} title={s.submissions[i] === null ? "No submission records for this day." : undefined}>({s.submissions[i] === null ? "—" : n(s.submissions[i]!)} sent)</span></td>)}
                 </tr>
               ))}
             </tbody>

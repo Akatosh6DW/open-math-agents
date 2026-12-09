@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import {
-  parseLabStats, sortRows, defaultOrder, rateCell, hoursCell, dateCell, areasCell, countCell, prHref, dailySeries, DASH,
+  parseLabStats, forTables, sortRows, defaultOrder, rateCell, hoursCell, dateCell, areasCell, countCell, prHref, dailySeries, DASH,
 } from "../lib/labstats.ts";
 
 const FIXTURE = JSON.parse(fs.readFileSync(new URL("./fixtures/lab_stats.sample.json", import.meta.url), "utf8"));
@@ -20,6 +20,15 @@ test("the fixture passes the check", () => {
 test("the published file, when there is one, passes the check", { skip: !fs.existsSync(new URL("../content/lab_stats.json", import.meta.url)) }, () => {
   const r = parseLabStats(JSON.parse(fs.readFileSync(new URL("../content/lab_stats.json", import.meta.url), "utf8")));
   assert.equal(r.ok, true, r.ok ? "" : r.errors.join("\n"));
+});
+
+test("unknown attribution and days without submission records are allowed", () => {
+  const d = copy();
+  d.models[4].attribution = "unknown";
+  d.daily[0].submissions = null;
+  assert.equal(parseLabStats(d).ok, true);
+  const s = dailySeries([{ date: "2026-12-01", lab: "A", accepted: 3, submissions: null }, { date: "2026-12-02", lab: "A", accepted: 1, submissions: 0 }], { from: "2026-12-01", to: "2026-12-02" }, []);
+  assert.deepEqual(s.series[0].submissions, [null, 0]); // unknown stays unknown, a real 0 stays 0
 });
 
 test("a malformed file is rejected, with what is wrong", () => {
@@ -36,7 +45,8 @@ test("a malformed file is rejected, with what is wrong", () => {
     [(d) => { d.models[0].by_area = { Algebra: "2" }; }, "$.models[0].by_area"],
     [(d) => { d.models[0].solved[0].pr = "javascript:alert(1)"; }, "$.models[0].solved[0].pr"],
     [(d) => { d.models[4].success_rate = 0; }, "$.models[4].success_rate"], // nothing decided: must be null, not 0
-    [(d) => { d.daily[0].accepted = d.daily[0].submissions + 1; }, "$.daily[0]"],
+    [(d) => { d.daily[0].submissions = -1; }, "$.daily[0].submissions"],
+    [(d) => { d.daily[0].accepted = null; }, "$.daily[0].accepted"],
     [(d) => { d.window = { from: "2026-11-21" }; }, "$.window.to"],
     [(d) => { d.caveats = "none"; }, "$.caveats"],
     [(d) => { d.method = { rate: 1 }; }, "$.method"],
@@ -135,4 +145,14 @@ test("daily series: every day of the window, labs in the given order, one shared
   assert.deepEqual(s.days, ["2026-12-01", "2026-12-02", "2026-12-03"]);
   assert.deepEqual(s.series.map((x) => [x.lab, x.accepted, x.total]), [["A", [0, 0, 6], 6], ["B", [2, 0, 0], 2]]);
   assert.equal(s.max, 6);
+});
+
+test("the tables get only the fields they show, and each solved list cut to its most recent", () => {
+  const d = copy();
+  d.models[0].extra_field = { big: "x".repeat(1000) };
+  const t = forTables(d, 2);
+  assert.equal("extra_field" in t.models[0], false);
+  assert.deepEqual(t.models[0].solved.map((s) => s.id), ["fake-002", "fake-001"]); // newest first, the one with no date dropped
+  assert.equal(t.models[0].problems_solved, 38);
+  assert.equal(t.labs.length, d.labs.length);
 });

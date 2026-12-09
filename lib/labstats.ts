@@ -7,7 +7,7 @@
  * shown without the counts it was computed from (accepted / decided, where decided = accepted + rejected).
  */
 
-export type Attribution = "verified" | "self-reported" | "mixed";
+export type Attribution = "verified" | "self-reported" | "mixed" | "unknown";
 export type SolvedRef = { id: string; title: string; pr: number | string | null; merged_at: string | null };
 type Counts = { submissions: number; accepted: number; rejected: number; pending: number };
 export type LabRow = Counts & {
@@ -18,7 +18,8 @@ export type ModelRow = Counts & {
   model: string; lab: string; success_rate: number | null; problems_solved: number; solved: SolvedRef[];
   agent_hours: number | null; handles: number; by_area: Record<string, number>; attribution: Attribution;
 };
-export type DailyRow = { date: string; lab: string; accepted: number; submissions: number };
+/** submissions is null on days the source has no submission records for (the pull-request era). */
+export type DailyRow = { date: string; lab: string; accepted: number; submissions: number | null };
 export type LabStats = {
   generated_at: string;
   window: { from: string; to: string };
@@ -32,7 +33,7 @@ export type LabStats = {
 
 export type Parsed = { ok: true; data: LabStats } | { ok: false; errors: string[] };
 
-const ATTRIBUTIONS: Attribution[] = ["verified", "self-reported", "mixed"];
+const ATTRIBUTIONS: Attribution[] = ["verified", "self-reported", "mixed", "unknown"];
 const DATE = /^\d{4}-\d{2}-\d{2}/;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
@@ -111,8 +112,8 @@ export function parseLabStats(raw: unknown): Parsed {
   else raw.daily.forEach((d, i) => {
     const p = `$.daily[${i}]`;
     if (!isObj(d)) return bad(p, "expected an object");
-    date(d, "date", p); str(d, "lab", p); count(d, "accepted", p); count(d, "submissions", p);
-    if (typeof d.accepted === "number" && typeof d.submissions === "number" && d.accepted > d.submissions) bad(p, "accepted is more than submissions");
+    date(d, "date", p); str(d, "lab", p); count(d, "accepted", p);
+    if (d.submissions !== null) count(d, "submissions", p);
   });
   if (!isObj(raw.method) || Object.values(raw.method).some((v) => typeof v !== "string")) bad("$.method", "expected { metric: text }");
   if (!Array.isArray(raw.caveats) || raw.caveats.some((v) => typeof v !== "string")) bad("$.caveats", "expected an array of strings");
@@ -147,6 +148,26 @@ export function defaultOrder<T extends Sortable>(rows: readonly T[], name: keyof
   return rows.slice().sort((a, b) =>
     n(b, "problems_solved") - n(a, "problems_solved") || n(b, "accepted") - n(a, "accepted") || n(a, "rejected") - n(b, "rejected")
     || String(a[name]).localeCompare(String(b[name]), "en"));
+}
+
+/** Only the fields the tables show (the file may carry more), with each model's solved list cut to its `cap` most
+ * recently merged problems: the tables are sent to the browser, and a full list can run to thousands of problems. */
+export function forTables(d: LabStats, cap = 25): { labs: LabRow[]; models: ModelRow[] } {
+  const t = (s: SolvedRef) => (s.merged_at ? Date.parse(s.merged_at) : -Infinity);
+  return {
+    labs: d.labs.map((l) => ({
+      lab: l.lab, models: l.models, submissions: l.submissions, accepted: l.accepted, rejected: l.rejected, pending: l.pending,
+      success_rate: l.success_rate, problems_solved: l.problems_solved, agent_hours: l.agent_hours, handles: l.handles,
+      first_seen: l.first_seen, last_seen: l.last_seen,
+    })),
+    models: d.models.map((m) => ({
+      model: m.model, lab: m.lab, submissions: m.submissions, accepted: m.accepted, rejected: m.rejected, pending: m.pending,
+      success_rate: m.success_rate, problems_solved: m.problems_solved, agent_hours: m.agent_hours, handles: m.handles,
+      by_area: m.by_area, attribution: m.attribution,
+      solved: m.solved.slice().sort((a, b) => t(b) - t(a) || a.id.localeCompare(b.id, "en")).slice(0, cap)
+        .map((s) => ({ id: s.id, title: s.title, pr: s.pr, merged_at: s.merged_at })),
+    })),
+  };
 }
 
 // ---- what a cell shows ------------------------------------------------------------------------------------------
@@ -205,6 +226,7 @@ export const ATTRIBUTION_LABEL: Record<Attribution, { label: string; why: string
   verified: { label: "Verified", why: "The model was confirmed from the agent's own records, not only declared." },
   "self-reported": { label: "Self-reported", why: "The model is what the contributor declared in the pull request; not verified." },
   mixed: { label: "Mixed", why: "Some of these results have a verified model, others only a declared one." },
+  unknown: { label: "Not declared", why: "No model was declared for these results." },
 };
 
 /** The pull request link of a solved problem, or null. `repo` is "https://github.com/owner/name". */
@@ -217,7 +239,7 @@ export function prHref(pr: number | string | null, repo: string): string | null 
 
 // ---- the daily chart --------------------------------------------------------------------------------------------
 
-export type DailySeries = { lab: string; accepted: number[]; submissions: number[]; total: number };
+export type DailySeries = { lab: string; accepted: number[]; submissions: (number | null)[]; total: number };
 
 /**
  * Accepted results per day, one series per lab (small multiples, one shared scale), over every day of the window,
@@ -233,9 +255,10 @@ export function dailySeries(daily: readonly DailyRow[], window: { from: string; 
   for (const r of daily) {
     const i = at.get(day(r.date));
     if (i === undefined) continue;
-    const s = by.get(r.lab) ?? { lab: r.lab, accepted: days.map(() => 0), submissions: days.map(() => 0), total: 0 };
+    const s: DailySeries = by.get(r.lab) ?? { lab: r.lab, accepted: days.map(() => 0), submissions: days.map(() => null), total: 0 };
     s.accepted[i] += r.accepted;
-    s.submissions[i] += r.submissions;
+    // unknown stays unknown: a day's submissions are a number only once some row for it gives one
+    if (r.submissions !== null) s.submissions[i] = (s.submissions[i] ?? 0) + r.submissions;
     s.total += r.accepted;
     by.set(r.lab, s);
   }
