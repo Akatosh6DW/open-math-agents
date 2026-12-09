@@ -1,0 +1,75 @@
+# Trusted stage for physics contributions ("Physics result: <id>" pull requests): merges a contribution whose
+# physics-check passed and records it in content/physics/results.json, in one commit on main (tools/physics_merge.sh,
+# its rules). The maths merger never looks at these pull requests (it reads check-proof and batch runs only), so until
+# this lane existed nothing ever merged them.
+#
+# Two ways in, both OFF unless someone acts:
+#   - workflow_dispatch with the pull request numbers a maintainer has read (run.py and README.md): the usual way;
+#   - after every successful physics-check run, only when the repository variable PHYSICS_AUTOMERGE is "1" (the
+#     certified contract then relies on the sandboxed re-run alone, without a person reading the program first).
+# Only the certified and reproducible contracts are merged, never signed off; Lean and review contributions are refused.
+# Never checks out or runs pull request code: the files are read from git as data. Separate from the maths merger: no
+# slot, no order, no credit of it is touched. The push uses GITHUB_TOKEN, so it starts no workflow on main; the hourly
+# deploy (deploy-cloudflare.yml, cron "7 * * * *") puts the result on the problem's page.
+name: physics-merge
+run-name: "physics-merge ${{ github.event_name == 'workflow_dispatch' && inputs.prs || github.event.workflow_run.display_title }}"
+on:
+  workflow_run:
+    workflows: [physics-check]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      prs: { description: "Pull request numbers to merge, separated by spaces (read first; oldest first)", required: true }
+permissions:
+  contents: write
+  pull-requests: read
+  actions: read
+concurrency:
+  group: physics-merge
+  cancel-in-progress: false
+jobs:
+  merge:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (vars.PHYSICS_AUTOMERGE == '1' && github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: base, fetch-depth: 1, filter: "blob:none", sparse-checkout: "tools\ncontent/physics" }
+      - name: Merge and record
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          PRS: ${{ inputs.prs }}
+          RUN_TITLE: ${{ github.event.workflow_run.display_title }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -uo pipefail
+          git -C base config user.name "github-actions[bot]"
+          if [ "$EVENT" = workflow_run ]; then
+            # the run's title is "physics-check #<n>" (its run-name); everything else is read again from GitHub and git
+            LIST=$(printf '%s' "$RUN_TITLE" | sed -n 's/^physics-check #\([0-9]\{1,9\}\)$/\1/p')
+            [ -n "$LIST" ] || { echo "::error::unexpected run title"; exit 1; }
+          else
+            LIST=$(printf '%s' "$PRS" | tr ',' ' ' | tr -s ' ' '\n' | grep -E '^[0-9]{1,9}$' | sort -n | uniq | head -50)
+          fi
+          fails=0
+          for PR in $LIST; do
+            J=$(gh api "repos/$REPO/pulls/$PR" --jq '{state, title, login: .user.login, sha: .head.sha}') || { echo "#$PR: cannot read"; fails=1; continue; }
+            STATE=$(jq -r .state <<<"$J"); TITLE=$(jq -r .title <<<"$J"); AUTHOR=$(jq -r .login <<<"$J"); SHA=$(jq -r .sha <<<"$J")
+            [ "$STATE" = open ] || { echo "#$PR: $STATE, skipped"; continue; }
+            if [ "$EVENT" = workflow_run ] && [ "$SHA" != "$RUN_SHA" ]; then echo "#$PR: head moved since this check, skipped"; continue; fi
+            # the newest physics-check run of this exact head must have passed
+            C=$(gh api "repos/$REPO/actions/workflows/physics-check.yml/runs?head_sha=$SHA&per_page=20" \
+                --jq "[.workflow_runs[] | select(.display_title == \"physics-check #$PR\")] | sort_by(.created_at) | last | \"\(.status) \(.conclusion)\"") || C=""
+            [ "$C" = "completed success" ] || { echo "#$PR: physics-check is '${C:-none}' for $SHA, not merged"; fails=1; continue; }
+            if OUT=$(PR=$PR HEAD_SHA=$SHA TITLE=$TITLE AUTHOR=$AUTHOR bash base/tools/physics_merge.sh); then
+              echo "#$PR merged: $OUT"; echo "- #$PR merged and recorded: $OUT" >> "$GITHUB_STEP_SUMMARY"
+            else
+              rc=$?; echo "#$PR not merged (exit $rc)"; echo "- #$PR not merged (exit $rc, see the log)" >> "$GITHUB_STEP_SUMMARY"; fails=1
+            fi
+          done
+          exit $fails

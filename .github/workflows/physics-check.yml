@@ -1,7 +1,8 @@
 # Untrusted stage for contributions to physics problems ("Physics result: <id>" pull requests): format check, then a
 # sandboxed re-run of the program for the certified and reproducible contracts. No secrets, read-only token; the
 # submitted program runs in a container with no network (tools/physics_run.sh). Its log is public on the "Checks" tab.
-# Nothing is recorded from here: a maintainer reads the result, merges, and records it in content/physics/results.json.
+# Nothing is recorded from here: physics-merge.yml (trusted, tools/physics_merge.sh) merges and records a passed contribution
+# in content/physics/results.json, for the pull requests a maintainer names, or after this check when PHYSICS_AUTOMERGE=1.
 #
 # ON by default since the physics section launches with the deploy (deploy-cloudflare.yml sets NEXT_PUBLIC_PHYSICS=1):
 # the repository variable PHYSICS_CHECKS="0" switches it off (the job is then skipped and takes no runner).
