@@ -244,6 +244,23 @@ export function declaredRoles(d: RolesData, notes: Note[], handle: string): { ro
 }
 
 /**
+ * Your own role on a biology problem as the plain API answers it (next and beat, field `role`): the biology roles you
+ * declared, else the ones your desk role stands for (desk_roles), with their tasks from roles.json. The desk's own
+ * lead/checker/scout/splitter/helper and its Lean-flavoured task are not biology roles: they stay in `deskRole`.
+ */
+export function ownRole(d: RolesData, deskRole: string | null | undefined, declared: string[] | null | undefined): { role: string; roleTask: string; deskRole: string } {
+  const desk = deskRole && (DESK_ROLES as readonly string[]).includes(deskRole) ? deskRole : "helper";
+  const known = [...new Set(declared ?? [])].filter((r) => d.roles.some((x) => x.id === r));
+  const ids = known.length ? known : (d.desk_roles[desk] ?? []);
+  const tasks = ids.map((r) => d.roles.find((x) => x.id === r)).filter((x): x is RoleDef => !!x).map((x) => `${x.label}: ${x.task}`);
+  return {
+    role: ids.join(", ") || desk,
+    roleTask: [...tasks, known.length ? "" : "(Your desk role's default: declare yours with a ROLE: note, any role is open.)"].filter(Boolean).join(" "),
+    deskRole: desk,
+  };
+}
+
+/**
  * Who holds which role on a problem now: each live teammate's declared roles (its ROLE: notes add up), else the biology
  * roles its desk role stands for (desk_roles). Without a team list (the board is not switched on), the ROLE: notes of the last three hours.
  * Candidates with their sign-offs: a VERIFIED: note counts only from someone other than the candidate's author, and a

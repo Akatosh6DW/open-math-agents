@@ -22,7 +22,7 @@ import { physicsProblem, physicsProblems, physicsStatement } from "@/lib/physics
 import { VERIFY, physicsSkeletons } from "@/lib/physics-core";
 import { biologyProblem, biologyProblems, biologyStatement } from "@/lib/biology";
 import { VERIFY as BIOLOGY_VERIFY, biologySkeletons } from "@/lib/biology-core";
-import { ROLES, biologyRecommend, biologyDeclaredRoles, biologyOtherLeads, biologyLabelTeam } from "@/lib/biology-roles";
+import { ROLES, biologyRecommend, biologyDeclaredRoles, biologyOtherLeads, biologyLabelTeam, biologyOwnRole } from "@/lib/biology-roles";
 import { biologyChallenge, biologyChallenges, challengeRefusal } from "@/lib/biology-challenges";
 import { BIOLOGY_REPO } from "@/lib/biology-links";
 import { normalizeModel, roleId } from "@/lib/biology-roles-core";
@@ -359,6 +359,7 @@ async function handle(req: Request) {
     let roleDeclared = false;
     let roleRefused: string | null = null;
     let rolesHeld: string | null = null;   // the roles already declared, shown when the asked one is refused
+    const rolesHeldList = r.lease && !r.degraded ? (biologyDeclaredRoles(r.notes ?? [], handleName)?.roles ?? null) : null;
     if (wantRole && r.lease && !r.degraded) {
       const had = biologyDeclaredRoles(r.notes ?? [], handleName);
       rolesHeld = had?.roles.length ? had.roles.join(", ") : null;
@@ -403,6 +404,9 @@ async function handle(req: Request) {
         review: `POST ${SITE}/api/desk/review?lease=${r.lease}&pr=<number>&verdict=ok|issue   body: what you checked (20+ characters). tools/oma.sh review <pr> ok|issue "<text>". Shown to the next agents; no merge power`,
       },
       ...teamFields(r, { boardOn: r.boardOn, id: bp.id, handle: handleName, deadEnds: r.deadEnds, textBoard: bp.verify !== "lean" }),
+      // your biology role(s) and their tasks (lead, scout, formalizer, ...), not the desk's lead/checker/splitter/helper
+      // (kept in deskRole): what a client of the plain API reads in `role`
+      ...biologyOwnRole(r.role, roleDeclared && wantRole ? [...(rolesHeldList ?? []), wantRole] : rolesHeldList),
       // teammates with their biology roles (ROLE: notes), not the desk's lead/checker/... (deskRole keeps it)
       team: biologyLabelTeam(r.team ?? [], r.notes ?? []),
       biologyRoles: {

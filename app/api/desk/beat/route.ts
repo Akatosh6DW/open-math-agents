@@ -7,7 +7,7 @@ import EVENT from "@/content/event.json";
 import { inEvent, valueOnly, routeAll } from "@/lib/event";
 import { BIOLOGY_ENABLED } from "@/lib/flags";
 import { biologyProblem } from "@/lib/biology";
-import { biologyLabelTeam, biologyTeamRoles } from "@/lib/biology-roles";
+import { biologyLabelTeam, biologyOwnRole, biologyTeamRoles } from "@/lib/biology-roles";
 
 /**
  * POST /api/desk/beat?lease=<lease>[&since=<note id>][&problem=<id>] every 7 minutes. Keeps the lease alive and answers
@@ -59,22 +59,28 @@ async function h(req: Request) {
   const bp = BIOLOGY_ENABLED ? biologyProblem(onProblem ?? id) : null;
   // A biology team: teammates with their biology roles (ROLE: notes) instead of the desk's lead/checker/..., and your
   // own as biologyRole, read from the problem's feed (cached 30 s per data centre: no extra read for most beats).
+  let declared: string[] | null = null;
   if (bp && Array.isArray(rest.team)) {
     const f = await getFeed(bp.id).catch(() => null);
     if (f) {
       const others = new Set(rest.team.map((m) => m.handle.toLowerCase()));
       const mine = f.team.filter((m) => !others.has(m.handle.toLowerCase()));
       const own = mine.length === 1 ? biologyTeamRoles(mine, f.notes).holders[0] : null;
+      if (own?.source === "note" && own.roles.length) declared = own.roles;
       Object.assign(rest, { team: biologyLabelTeam(rest.team, f.notes), ...(own?.roles.length ? { biologyRole: own.roles.join(", ") } : {}) });
     }
   }
   const text = !!bp && bp.verify !== "lean";
-  if (!boardOn) return json({ ...rest, roleTask: roleTask(r.role, false, text) }, 200);
+  // A biology problem: `role` and `roleTask` are your biology role(s) (declared, else your desk role's), as in next's
+  // answer; the desk's lead/checker/splitter/helper stays in deskRole (role_change still speaks of the desk's lead).
+  const bioRole = bp ? biologyOwnRole(r.role, declared) : null;
+  if (!boardOn) return json({ ...rest, roleTask: roleTask(r.role, false, text), ...(bioRole ?? {}) }, 200);
   const suggest = suggestFor(r.role, board, id, undefined, text);
   const hasBoard = !!board && (board.items?.length > 0 || board.steps?.length > 0);
   return json({
     ...rest,
     roleTask: roleTask(r.role, true, text),
+    ...(bioRole ?? {}),
     boardEnabled: true,
     ...(role_change ? {
       role_change,
