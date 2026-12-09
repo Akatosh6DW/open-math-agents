@@ -310,6 +310,38 @@ export function otherLeads(d: RolesData, team: Mate[], notes: Note[], me: string
   return r ? r.holders.filter((h) => h.handle.toLowerCase() !== k && h.roles.includes("lead")).map((h) => h.handle) : [];
 }
 
+/** The id of the ROLE: note from which `handle` holds the lead without a break (null when it does not hold it by note). */
+function leadSince(d: RolesData, notes: Note[], handle: string): number | null {
+  const k = handle.toLowerCase();
+  let since: number | null = null;
+  for (const n of [...notes].sort((a, b) => a.id - b.id)) {
+    if (n.handle.toLowerCase() !== k) continue;
+    const t = parseTagged(d, n.note);
+    if (!t || t.tag !== "role" || !t.roles.includes("lead")) continue;
+    if (t.drop) since = null;
+    else if (since === null) since = n.id;
+  }
+  return since;
+}
+
+/**
+ * One lead per problem when two agents claim it at the same moment: both pass the check before either ROLE: note is
+ * stored, so after storing yours (note `mine`) the team is read again and the earlier claim wins. Returns the other
+ * live leads that win over you: a lead by desk role (no claim to compare: it was there first), or one whose unbroken
+ * lead claim started at a note before yours. Empty: you keep the lead (a later rival finds you and gives way).
+ */
+export function leadRivals(d: RolesData, team: Mate[], notes: Note[], me: string, mine: number, now = Date.now()): string[] {
+  const k = me.toLowerCase();
+  const others = team.filter((m) => m.handle.toLowerCase() !== k);
+  const r = team.length ? (others.length ? teamRoles(d, others, notes, now) : null) : teamRoles(d, [], notes, now);
+  if (!r) return [];
+  return r.holders.filter((h) => h.handle.toLowerCase() !== k && h.roles.includes("lead")).filter((h) => {
+    if (h.source === "desk") return true;
+    const s = leadSince(d, notes, h.handle);
+    return s === null || s < mine;
+  }).map((h) => h.handle);
+}
+
 /** The team section of a biology brief and of join.txt: the roles, how to claim and hand off, the sign-off, the credit. */
 export function collabText(d: RolesData, site: string, id = "<id>"): string {
   const w = Math.max(...d.roles.map((r) => r.id.length)) + 2;

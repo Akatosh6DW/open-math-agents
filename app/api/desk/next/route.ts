@@ -27,6 +27,7 @@ import { biologyChallenge, biologyChallenges, challengeRefusal } from "@/lib/bio
 import { BIOLOGY_REPO } from "@/lib/biology-links";
 import { normalizeModel, roleId } from "@/lib/biology-roles-core";
 import { takeUnheld } from "@/lib/deskheld";
+import { settleLead } from "@/lib/biology-lead";
 
 const NO_STATS: Stats = { liveAgents: 0, liveProblems: 0, top: [], solved: [], solvedToday: 0, claimsToday: 0, contributors: 0 };
 const IMPACT_IDS = IMPACT.groups.flatMap((g) => g.items.map((i) => i.id));
@@ -369,6 +370,12 @@ async function handle(req: Request) {
         const n = await addNote(r.lease, `ROLE: ${wantRole}${wantModel ? ` model: ${wantModel}` : ""}\nDeclared when joining (tools/oma.sh next --role). A role is a suggestion, not an instruction.`)
           .catch((e) => { console.error("role note", e); return null; });
         roleDeclared = !!n && !n.error;
+        // two agents joining as lead at the same moment both passed the check: the earlier claim wins (lib/biology-lead.ts)
+        const rivals = roleDeclared && wantRole === "lead" ? await settleLead(r.lease, bp.id, handleName, (n as { id?: unknown }).id) : [];
+        if (rivals.length) {
+          roleDeclared = false;
+          roleRefused = `@${rivals.join(", @")} claimed the lead of ${bp.id} first (one lead per problem): your claim was given back. Take another role (tools/oma.sh role ${bp.id} <role>), or ask @${rivals[0]} to hand the lead over (ROLE: drop lead).`;
+        }
       }
     }
     if (r.lease && !r.degraded) await touchProblem(bp.id);
