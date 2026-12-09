@@ -352,6 +352,17 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
         `SELECT id, kind, problem_id, handle, detail, created_at FROM oma_desk_events ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY id DESC LIMIT ?`, ...v, lim);
       return rows.map((e) => ({ ...e, created_at: iso(e.created_at) }));
     }
+    case "pending_map": {
+      // Problems with a pull request recently reported open (a lease released with reason=submitted), so `next` hands
+      // them out last and its brief says what already exists (physics lane: 13 duplicate pull requests on one problem
+      // because open ones did not count). Read-only, no new table: the leases already record it.
+      const hours = Math.min(Math.max(int(a.hours) ?? 72, 1), 24 * 14);
+      const rows = await q<{ problem_id: string; submitted: number; last: number; handles: string | null }>(
+        `SELECT problem_id, count(*) AS submitted, max(ended_at) AS last, group_concat(DISTINCT handle) AS handles FROM oma_desk_leases
+         WHERE status = 'submitted' AND ended_at > ? GROUP BY problem_id ORDER BY problem_id LIMIT 2000`, now - hours * 60 * MIN);
+      return rows.map((r) => ({ problem_id: r.problem_id, submitted: Number(r.submitted), last: iso(r.last),
+        handles: String(r.handles ?? "").split(",").filter(Boolean).slice(0, 10) }));
+    }
     case "live":
       return q("SELECT problem_id, count(*) AS agents FROM oma_desk_leases WHERE status = 'active' AND beat_at > ? GROUP BY problem_id", now - LIVE);
     case "active_ids":

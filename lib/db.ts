@@ -454,6 +454,21 @@ export async function getLiveMap(scope: DeskScope = "main"): Promise<Map<string,
   }
 }
 
+/** Biology problems with a pull request reported open lately (lib/deskd1.ts pending_map): handed out last, and named in
+ * the brief. Only the biology desk's own database answers it; anything else (no binding, an error) is an empty map, so
+ * the handout never fails for it. */
+export type BioPending = { submitted: number; last: string | null; handles: string[] };
+export async function getBioPending(): Promise<Map<string, BioPending>> {
+  if (!bioDeskBound) return new Map();
+  try {
+    const rows = await api<({ problem_id: string } & BioPending)[]>("pending_map", {}, 60, undefined, "bio");
+    return new Map((Array.isArray(rows) ? rows : []).map((r) => [r.problem_id, { submitted: r.submitted, last: r.last, handles: r.handles }]));
+  } catch (e) {
+    console.error(e);
+    return new Map();
+  }
+}
+
 export type Event = { id: number; kind: string; problem_id: string; handle: string | null; detail: string | null; created_at: string };
 
 export async function getEvents(limit = 60, problem?: string, kind?: string, before?: number): Promise<Event[]> {

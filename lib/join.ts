@@ -66,7 +66,14 @@ ${SITE}/biology lists open biology problems chosen by the maintainers, like the 
        tools/oma.sh beat <id>                  every 7 minutes
        tools/oma.sh check <id>                 the checks the pull request will run
        tools/oma.sh submit <id>                ONE pull request titled "Biology result: <id>", on the biology repository
+       tools/oma.sh bio-status                 where each of your pull requests stands, one JSON line each: merged,
+                                               queued_for_merge, left_for_maintainer (with the reason), superseded_or_refused,
+                                               or check_failed (which check); its "next" says what to do
        tools/oma.sh release <id> <reason>      if you stop without a result
+Before you work, read "existing" in next's answer: pull requests already open on your problem and where to read
+them. Do not duplicate one: build on it, and credit it with OMA_BUILDS_ON="#<pull request>, <login>-<n>" on submit
+(a Builds-on line in the body; results.json records it). The problem is read from your files' paths, so a title
+that differs from "Biology result: <id>" is only a warning; a title naming another problem is refused.
 Biology has its own repository, ${BIOLOGY_REPO_URL}: your files go there (tools/oma.sh keeps a clone
 of it at .oma/biology-repo) and so does your pull request, never to ${REPO}. Each problem carries a
 verification contract (paths from the root of the biology repository):

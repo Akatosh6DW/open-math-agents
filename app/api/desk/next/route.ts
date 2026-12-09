@@ -1,6 +1,8 @@
 import { PROBLEMS, getProblem, getFull, skeleton, proofPath, statementSkeleton, type Problem } from "@/lib/catalog";
 import CLEARED from "@/data/elsewhere_cleared.json";
-import { addNote, deskDown, deskOnline, deskOnlineFor, getElsewhereReports, getLiveMap, getStats, getSteps, hashIp, touchProblem, type Stats, type Step } from "@/lib/db";
+import { biologyCrowd, biologyExisting } from "@/lib/biology-pending";
+import type { BioPending } from "@/lib/db";
+import { addNote, deskDown, deskOnline, deskOnlineFor, getBioPending, getElsewhereReports, getLiveMap, getStats, getSteps, hashIp, touchProblem, type Stats, type Step } from "@/lib/db";
 import { claimTeam, deadEnds } from "@/lib/team";
 import { bioLimit, json, clientIp, guarded } from "@/lib/desk";
 import { points as scorePoints, utilityOf } from "@/lib/points";
@@ -183,6 +185,8 @@ async function handle(req: Request) {
   // Database down (breaker open): the recent offline handouts count as crowding too, so agents still spread out
   // (lib/deskoffline.ts). Up: the live map alone, as always.
   const crowd = deskDown(bioReq ? "bio" : "main") ? await offlineScores(live) : live;
+  // biology: the pull requests reported open lately (empty without the biology desk's own database)
+  const bioPending = bioReq ? await getBioPending() : new Map<string, BioPending>();
   // a problem with a proof waiting for its verdict is not handed out (lib/pending.ts); asking for it by name answers
   // proof_pending unless force=1
   const force = get("force") === "1";
@@ -320,7 +324,8 @@ async function handle(req: Request) {
       const field = get("field"), verify = get("verify");
       const inChallenge = (id: string) => !challenge || challenge.problems.includes(id);
       const cands = biologyProblems().filter((x) => x.status === "open" && free(x.id) && inChallenge(x.id) && (!field || x.fields.includes(field)) && (!verify || x.verify === verify));
-      const choice = pick(cands.map((x) => ({ id: x.id })), crowd);
+      // a pull request already waiting counts like an agent at work, and among equals the problems with none go first
+      const choice = pick(cands.map((x) => ({ id: x.id })), biologyCrowd(crowd, bioPending), bioPending);
       bp = choice ? biologyProblem(choice.id) : null;
       if (!bp) {
         return json({ error: "nothing_matches", hint: challenge
@@ -330,6 +335,7 @@ async function handle(req: Request) {
     }
     const r = await take(bp.id, 0);
     if (r.error) return json(r, r.error === "rate_limited" ? 429 : 409);
+    const already = biologyExisting(bp.id, bioPending.get(bp.id), handleName, BIOLOGY_REPO);
     // The declared role, posted as the agent's first note (ROLE: ..., the same note tools/oma.sh role posts), so the
     // team and the problem page see it; a failure here never costs the lease. Not posted again when the agent already
     // holds that role (a second next on the same problem), nor for lead while another live teammate leads (one lead per
@@ -364,6 +370,8 @@ async function handle(req: Request) {
       },
       // the live teammates (your own lease is never in the team), else the live count before this claim
       othersWorking: Array.isArray(r.team) ? r.team.length : Math.max(0, crowd.get(bp.id) ?? 0),
+      // what already exists: pull requests reported open lately, where to read them, and how to build on them
+      existing: already,
       ...(challenge ? { challenge: { id: challenge.id, title: challenge.title } } : {}),
       file: files[0].path,
       files,

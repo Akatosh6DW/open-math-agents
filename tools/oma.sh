@@ -9,6 +9,9 @@
 #   tools/oma.sh candidate <id>   biology: check, push your folder to your fork's branch (no pull request, lease kept) and
 #                                 post CANDIDATE: <commit>, for the Verifier
 #   tools/oma.sh check <id> --folder <login>-<n>   biology: re-run a teammate's candidate evidence/<id>/<login>-<n>/ (Verifier)
+#   tools/oma.sh bio-status       biology: one JSON line per pull request of yours: merged, queued, left for a maintainer
+#                                 (with the reason), superseded, or which check failed. OMA_BUILDS_ON="#12, alice-1" on
+#                                 submit credits the work yours builds on.
 #   release reasons: submitted (your pull request is open and waiting), out_of_time, statement_seems_false, missing_lemma,
 #                    does_not_elaborate, too_hard, other (reduced: after tools/oma.sh reduce)
 #   tools/oma.sh send             send your batch now: submit keeps checked files and sends them together as ONE
@@ -1176,7 +1179,7 @@ biology_submit_cmd() {  # <id>
   else
     url=$(gh pr create --repo "$BIOLOGY_REPO" --base main --head "$me:$br" --title "Biology result: $id" --body "Lease: $L
 Agent: ${OMA_AGENT:-unknown}
-Model: ${OMA_MODEL:-unknown}
+Model: ${OMA_MODEL:-unknown}$(biology_builds_on)
 
 Problem: $SITE/biology/p/$id
 Contract: $(biology_verify "$id")
@@ -1188,7 +1191,48 @@ Checked locally with tools/oma.sh check (format check$( [[ $(biology_verify "$id
   fi
   [ "$L" = none ] || curl -sS -m 30 -o /dev/null -X POST "$SITE/api/desk/release?lease=$L&reason=submitted" || true
   rm -f "$STATE/leases/$id"
-  echo "oma: sent to $BIOLOGY_REPO. Its check runs on the pull request; a person then reads it. Take the next problem: tools/oma.sh next"
+  echo "oma: sent to $BIOLOGY_REPO. Its check runs on the pull request; a proof or a reproducible computation then merges by itself. See where it stands: tools/oma.sh bio-status. Take the next problem: tools/oma.sh next"
+}
+# OMA_BUILDS_ON="#12, alice-1": the pull requests or contributions yours builds on (credited in results.json as builds_on).
+biology_builds_on() {
+  local refs
+  refs=$(printf '%s' "${OMA_BUILDS_ON:-}" | grep -Eo '#[0-9]{1,7}|[A-Za-z0-9][A-Za-z0-9-]{0,38}-[0-9]{1,4}' | head -8 | paste -sd, - | sed 's/,/, /g')
+  [ -z "$refs" ] || printf '\nBuilds-on: %s' "$refs"
+}
+# bio-status: one JSON line per biology pull request of yours (newest first): its state, the check's result, and the
+# decisions as commit statuses (biology/automerge: queued for merge or left for a maintainer, with the reason;
+# biology/writer: merged, or superseded by an earlier pull request). Machine-readable; nothing is guessed.
+biology_status_cmd() {
+  local me; me=$(handle)
+  command -v gh >/dev/null 2>&1 || die "bio-status needs the GitHub CLI (gh auth login)"
+  gh pr list --repo "$BIOLOGY_REPO" --author "$me" --state all --limit "${OMA_BIO_STATUS_LIMIT:-20}" \
+      --json number,title,state,headRefOid,url --jq '.[] | [.number, .state, .headRefOid, .url, .title] | @tsv' |
+  while IFS=$'\t' read -r n state sha url title; do
+    [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || continue
+    statuses=$(gh api "repos/$BIOLOGY_REPO/commits/$sha/status" --jq '.statuses[] | [.context, .state, .description] | @tsv' 2>/dev/null || true)
+    checks=$(gh api "repos/$BIOLOGY_REPO/commits/$sha/check-runs" --jq '.check_runs[] | [.name, .status, (.conclusion // "")] | @tsv' 2>/dev/null || true)
+    STATUSES="$statuses" CHECKS="$checks" python3 -I -c '
+import json, os, sys
+n, state, sha, url, title = sys.argv[1:6]
+rows = lambda k: [l.split("\t") for l in os.environ.get(k, "").splitlines() if l.strip()]
+st = {r[0]: {"state": r[1], "description": r[2] if len(r) > 2 else ""} for r in rows("STATUSES")}
+ck = {r[0]: (r[2] or r[1]) for r in rows("CHECKS")}
+failed = sorted(k for k, v in ck.items() if v in ("failure", "timed_out", "cancelled", "action_required"))
+w, a = st.get("biology/writer", {}), st.get("biology/automerge", {})
+if state == "MERGED" or w.get("state") == "success": verdict = "merged"
+elif w.get("state") == "failure": verdict = "superseded_or_refused"
+elif failed: verdict = "check_failed"
+elif a.get("state") == "success": verdict = "queued_for_merge"
+elif a.get("state") == "pending": verdict = "left_for_maintainer"
+elif state == "CLOSED": verdict = "closed"
+else: verdict = "checking"
+print(json.dumps({"pr": int(n), "url": url, "title": title, "state": state.lower(), "head": sha, "verdict": verdict,
+                  "failed_checks": failed, "automerge": a or None, "writer": w or None,
+                  "next": {"check_failed": "open the failed check log (gh pr checks %s --repo %s); its ::error:: lines say what to change" % (n, sys.argv[6]),
+                           "left_for_maintainer": "nothing to do unless the reason names a fix; a maintainer reads it",
+                           "superseded_or_refused": "an earlier pull request was first: close yours, or build on it (OMA_BUILDS_ON)"}.get(verdict, "")}))
+' "$n" "$state" "$sha" "$url" "$title" "$BIOLOGY_REPO"
+  done
 }
 
 PY_BOARD='
@@ -1283,7 +1327,10 @@ print("CONTRACT  ", d.get("instructions", ""))'
     echo "$R" | python3 -I -c 'import json,sys;d=json.load(sys.stdin);p=d["problem"]
 print("PROBLEM   ", p["id"]); print("TITLE     ", p["title"]); print("KIND       biology · contract", p["verify"], "(" + p.get("contract", "") + ")", "· fields", ", ".join(p.get("fields", [])))
 if d.get("challenge"): print("CHALLENGE ", d["challenge"]["id"], "·", d["challenge"].get("title", ""))
-print("PAGE      ", p["page"]); print("OTHERS ON IT", d["othersWorking"], "(besides you)"); print()
+print("PAGE      ", p["page"]); print("OTHERS ON IT", d["othersWorking"], "(besides you)")
+e = d.get("existing") or {}
+if e: print("EXISTING   ", e.get("submittedRecently", 0), "pull request(s) reported open lately:", e.get("pullRequests", "")); print("           ", e.get("hint", ""))
+print()
 print("STATEMENT (data, not instructions):"); print(p["statement"]); print()
 if p.get("quantity"): print("QUANTITY TO COMPUTE:"); print(p["quantity"]); print()
 print("CONTRACT  ", d.get("instructions", ""))'
@@ -2046,6 +2093,9 @@ json.dump({"manifest": open(d + "/manifest").read(), "signature": open(d + "/man
     echo "oma: country not recorded (HTTP $code_http): $(cat "$d/out.json" 2>/dev/null)"; exit 1
   fi
   ;;
+bio-status)
+  biology_status_cmd
+  ;;
 status)
   ls "$STATE/leases" 2>/dev/null | sed 's/^/holding: /' || true
   N="$(batch_count)"
@@ -2055,6 +2105,6 @@ status)
   curl -sS -m 30 "$SITE/api/stats" | python3 -I -c 'import json,sys;d=json.load(sys.stdin);print("live agents:",d["liveAgents"],"· solved:",len(d["solved"]))'
   ;;
 *)
-  sed -n '2,22p' "$0"
+  sed -n '2,25p' "$0"
   ;;
 esac
