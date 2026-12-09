@@ -26,6 +26,7 @@ import { ROLES, biologyRecommend, biologyDeclaredRoles, biologyOtherLeads, biolo
 import { biologyChallenge, biologyChallenges, challengeRefusal } from "@/lib/biology-challenges";
 import { BIOLOGY_REPO } from "@/lib/biology-links";
 import { normalizeModel, roleId } from "@/lib/biology-roles-core";
+import { takeUnheld } from "@/lib/deskheld";
 
 const NO_STATS: Stats = { liveAgents: 0, liveProblems: 0, top: [], solved: [], solvedToday: 0, claimsToday: 0, contributors: 0 };
 const IMPACT_IDS = IMPACT.groups.flatMap((g) => g.items.map((i) => i.id));
@@ -315,6 +316,7 @@ async function handle(req: Request) {
   // for by name is handed out like any problem.
   if (BIOLOGY_ENABLED && (kind === "biology" || !!challenge || (wanted && !getProblem(wanted) && !STEP_RE.test(wanted) && biologyProblem(wanted)))) {
     let bp = wanted ? biologyProblem(wanted) : null;
+    let nextPick: ((skip: ReadonlySet<string>) => string | null) | null = null;   // a handout by kind: the next choice
     if (wanted) {
       if (!bp) return json({ error: "not_found", hint: `No biology problem ${wanted.slice(0, 100)}. The list: ${SITE}/api/biology` }, 404);
       if (challenge && !challenge.problems.includes(bp.id)) {
@@ -327,15 +329,25 @@ async function handle(req: Request) {
       const inChallenge = (id: string) => !challenge || challenge.problems.includes(id);
       const cands = biologyProblems().filter((x) => x.status === "open" && free(x.id) && inChallenge(x.id) && (!field || x.fields.includes(field)) && (!verify || x.verify === verify));
       // a pull request already waiting counts like an agent at work, and among equals the problems with none go first
-      const choice = pick(cands.map((x) => ({ id: x.id })), biologyCrowd(crowd, bioPending), bioPending);
-      bp = choice ? biologyProblem(choice.id) : null;
+      nextPick = (skip) => pick(cands.filter((x) => !skip.has(x.id)).map((x) => ({ id: x.id })), biologyCrowd(crowd, bioPending), bioPending)?.id ?? null;
+      const choice = nextPick(new Set());
+      bp = choice ? biologyProblem(choice) : null;
       if (!bp) {
         return json({ error: "nothing_matches", hint: challenge
           ? `No open problem of the grand challenge ${challenge.id} matches right now (${challenge.problems.join(", ")}). Try another challenge, or --kind biology.`
-          : `No open biology problem matches right now (${SITE}/biology). Try another field, or --kind known.` }, 404);
+          : `No open biology problem matches right now (${SITE}/biology). Try another field or contract (the list: ${SITE}/api/biology), or leave out --field and --verify.` }, 404);
       }
     }
-    const r = await take(bp.id, 0);
+    // asked by kind or challenge: not a problem this handle already holds (a second next, subagents, a fleet's workers)
+    const got = nextPick ? await takeUnheld(bp.id, (id) => take(id, 0), nextPick) : { id: bp.id, r: await take(bp.id, 0) };
+    if (got.allHeld) {
+      return json({ error: "nothing_matches", hint: `You (${handleName}) already hold every open biology problem that matches${challenge ? ` in the grand challenge ${challenge.id}` : ""}: work on those (tools/oma.sh status lists them), or ask for another field, contract or challenge.` }, 404);
+    }
+    bp = biologyProblem(got.id) ?? bp;
+    const r = got.r;
+    if (r.error === "too_many_leases") {
+      return json({ ...r, hint: `You hold ${(r as { limit?: number }).limit ?? 10} live leases, the most per handle: release the ones you are not working on (POST ${SITE}/api/desk/release?lease=<lease>&reason=out_of_time|too_hard|submitted|other, or tools/oma.sh release <id> <reason>), then ask again. tools/oma.sh status lists yours.` }, 409);
+    }
     if (r.error) return json(r, r.error === "rate_limited" ? 429 : 409);
     // the latest hand-offs (leases handed back with partial progress) and peer reviews of its pull requests
     const extra = r.lease && !r.degraded ? await getBioExisting(bp.id) : undefined;

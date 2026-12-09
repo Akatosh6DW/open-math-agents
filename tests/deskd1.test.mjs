@@ -28,11 +28,16 @@ test("claims hand out roles, reuse the lease, and keep the 10-lease cap", async 
   assert.equal(a.board.items.length, 0);
   const again = await d1Api(db, "claim2", { problem: "example-1", handle: "alice", agent: "test", ip_hash: null, points: 5 });
   assert.equal(again.lease, a.lease);
+  assert.equal(again.held, true);   // the lease the handle already held: a handout by kind skips it (lib/deskheld.ts)
+  assert.equal(a.held, undefined);
   const b = await d1Api(db, "claim2", { problem: "example-1", handle: "bob", agent: "test", ip_hash: null, points: 5 });
   assert.equal(b.role, "checker");
   assert.equal(b.team.length, 1);
   for (let i = 2; i <= 10; i++) assert.ok((await d1Api(db, "claim", { problem: `example-${i}`, handle: "alice" })).lease);
   assert.deepEqual(await d1Api(db, "claim", { problem: "example-11", handle: "alice" }), { error: "too_many_leases", limit: 10 });
+  // at the cap, asking again for a problem already held hands that lease back (no new lease, no refusal)
+  assert.deepEqual(await d1Api(db, "claim", { problem: "example-1", handle: "alice" }), { lease: a.lease, held: true });
+  assert.equal(Number((await db.prepare("SELECT count(*) AS n FROM oma_desk_leases WHERE handle = 'alice' AND status = 'active'").first()).n), 10);
   assert.deepEqual(await d1Api(db, "claim", { problem: "x", handle: "bad handle" }), { error: "bad_handle" });
 });
 

@@ -180,7 +180,9 @@ if head_files; then
 elif [[ -n ${GITHUB_WORKSPACE:-} && -r "$GITHUB_WORKSPACE/base/.github/merger-rejected-diff" ]] &&
     PR="$PR" bash base/tools/rejected_diff.sh > files.json; then
   tick filteredrefs
-elif git -C base fetch -q --depth 2 origin "refs/pull/$PR/merge" 2>/dev/null \
+# Bounded like every other read before the filing-order path is published: while this fetch hangs (GitHub read
+# failures, 9 Dec), every later review waits for this one (tools/merger_turn.py).
+elif timeout -k 5 "${MERGE_REF_FETCH_TIMEOUT:-60}" git -C base fetch -q --depth 2 origin "refs/pull/$PR/merge" 2>/dev/null \
    && [ "$(git -C base rev-parse FETCH_HEAD^2 2>/dev/null)" = "$HEAD_SHA" ]; then
   git -C base diff --name-status FETCH_HEAD^1 FETCH_HEAD > names.txt
   python3 -I -c '
@@ -460,6 +462,13 @@ case "$VERDICT" in
         touch order_hold.flag; echo "$SITE_HOLD"; exit 0
       fi
     fi
+    # A review that leaves without a decision after its path is known keeps its file turn (tools/merger_turn.py
+    # writer), so no younger review of the same path passes it before its retry settles (finish_ordered_review).
+    save_writer_turn() {
+      [[ -n ${OMA_WRITER_TURN:-} && $PR =~ ^[1-9][0-9]{0,8}$ && -n $FPATH ]] || return 0
+      mkdir -p -- "${OMA_WRITER_TURN%/*}" && printf '%s\t%s\n' "$PR" "$FPATH" > "$OMA_WRITER_TURN.tmp" &&
+        mv -- "$OMA_WRITER_TURN.tmp" "$OMA_WRITER_TURN" || true
+    }
     if [[ -n ${OMA_ORDER_TICKET:-} && ${OMA_ORDER_MODE:-off} != off ]]; then
       tick orderstart
       if ORDER_RESULT=$(python3 -I base/tools/merger_turn.py "$OMA_ORDER_MODE" "$OMA_ORDER_TICKET" "$FPATH"); then
@@ -471,7 +480,11 @@ case "$VERDICT" in
           fi
         fi
       elif [[ "$OMA_ORDER_MODE" = observe ]]; then tick orderunavailable
-      else exit 1
+      else
+        # Gave up the turn (MERGER_ORDER_WAIT): its live lease goes, so keep its file turn until this row's retry
+        # settles (tools/merger_order.sh finish_ordered_review), or a younger review of the same path could merge first.
+        save_writer_turn
+        tick orderstop; exit 1
       fi
     fi
     # A timed-out older writer may have released its live lease. Its saved
@@ -479,6 +492,7 @@ case "$VERDICT" in
     if [[ -n ${OMA_WRITER_TURN:-} && -d ${OMA_WRITER_TURN%/*} ]] &&
        ! python3 -I base/tools/merger_turn.py writer "${OMA_WRITER_TURN%/*}" "$PR" "$FPATH"; then
       echo "waiting for an older checked writer on $FPATH"
+      save_writer_turn   # keep this review's place too, or a younger one could pass it while it waits for a retry
       exit 1
     fi
     if [[ ${OMA_DEDICATED_WRITER_STORE:-} == 1 &&

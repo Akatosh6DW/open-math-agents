@@ -1404,8 +1404,12 @@ while [ "$(date -u +%s)" -lt "$END" ]; do
     }; then
       # An independent worker has delivered this exact PR and head. The old
       # run can retire even when its artifact is unavailable on a cold runner.
-      touch "done/$ID.$ATT" || { QI=$((QI - 1)); break; }
-      i=$(( i - 1 )); continue
+      # A row with a saved review row or file turn (a given-up filing-order turn) goes through a worker instead,
+      # which retires both (tools/merger_order.sh), so no stale file turn blocks the path.
+      if [[ ! -e "${ORDER_ROWS:-$ROOT/review-rows}/$ID.$ATT" && ! -e "$ROOT/writer-turns/$ID.$ATT" ]]; then
+        touch "done/$ID.$ATT" || { QI=$((QI - 1)); break; }
+        i=$(( i - 1 )); continue
+      fi
     fi
     if ! can_admit_review_slot "$i"; then QI=$(( QI - 1 )); break; fi
     if defer_manually_held_batch "$ID" "$SHA" "$ATT" "$URL" "$TITLE" "$MODE" "$i"; then

@@ -1,1032 +1,610 @@
 import OMAStatements.S_mo_165301
-import Mathlib
 
+
+/-!
+An explicit group of order 729 with six base-three coordinates.
+The fourth coordinate generator has order three and lies in the second center.
+Every element of the third lower central subgroup has fourth coordinate zero.
+-/
+
+namespace Mo165301
 open scoped commutatorElement
 
-namespace OMA.P_mo_165301
+universe u
 
-structure G6 where
-  i : ZMod 3
-  j : ZMod 3
-  w : ZMod 3
-  u1 : ZMod 3
-  u2 : ZMod 3
-  z : ZMod 3
+structure G : Type u where
+  i : Fin 3
+  a : ZMod 3
+  b : ZMod 3
+  c : ZMod 3
+  d : ZMod 3
+  e : ZMod 3
   deriving DecidableEq
 
-def equivProd : G6 ≃ ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3 where
-  toFun x := (x.i, x.j, x.w, x.u1, x.u2, x.z)
-  invFun t := ⟨t.1, t.2.1, t.2.2.1, t.2.2.2.1, t.2.2.2.2.1, t.2.2.2.2.2⟩
+def coordinates : G.{u} ≃ Fin 3 × ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3 where
+  toFun x := (x.i, x.a, x.b, x.c, x.d, x.e)
+  invFun x := ⟨x.1, x.2.1, x.2.2.1, x.2.2.2.1, x.2.2.2.2.1, x.2.2.2.2.2⟩
   left_inv x := by cases x; rfl
-  right_inv t := by rcases t with ⟨_, _, _, _, _, _⟩; rfl
+  right_inv x := by rcases x with ⟨i,a,b,c,d,e⟩; rfl
 
-instance : Fintype G6 := Fintype.ofEquiv _ equivProd.symm
+instance : Fintype G.{u} := Fintype.ofEquiv _ coordinates.symm
 
-lemma G6.ext {x y : G6} (hi : x.i = y.i) (hj : x.j = y.j) (hw : x.w = y.w)
-    (hu1 : x.u1 = y.u1) (hu2 : x.u2 = y.u2) (hz : x.z = y.z) : x = y := by
-  cases x; cases y; simp_all
+theorem card : Nat.card G.{u} = 3 ^ 6 := by
+  rw [Nat.card_congr coordinates]
+  norm_num [Nat.card_prod, Nat.card_zmod]
 
-def G6.one : G6 := ⟨0, 0, 0, 0, 0, 0⟩
+def carry (i j : Fin 3) : ZMod 3 := if 3 ≤ i.val + j.val then 1 else 0
 
-def G6.mul (x y : G6) : G6 :=
-  let f := 2 * (x.i ^ 2 * y.i + x.i * y.i ^ 2)
-  { i := x.i + y.i
-    j := x.j + y.j
-    w := x.w + y.w - y.i * x.j
-    u1 := x.u1 + y.u1 + f
-    u2 := x.u2 + y.u2 + y.i * x.w - x.j * 2 * y.i * (y.i - 1)
-    z := x.z + y.z + y.i * x.u2 + 2 * y.i * (y.i - 1) * x.w + y.j * x.u1 +
-      f * (x.j + y.j) + 2 * y.i * (y.i - 1) * x.j }
+def binom (j : Fin 3) : ZMod 3 := if j = 2 then 1 else 0
 
-def G6.inv (x : G6) : G6 :=
-  { i := -x.i
-    j := -x.j
-    w := -x.w - x.i * x.j
-    u1 := -x.u1
-    u2 := -x.u2 + x.i * x.w - x.j * x.i * (x.i + 1)
-    z := -x.z + x.i * x.u2 - 2 * x.i * (x.i + 1) * x.w + x.j * x.u1 -
-      2 * x.i * (x.i + 1) * x.j }
+def digit (j : Fin 3) : ZMod 3 := if j = 0 then 0 else if j = 1 then 1 else 2
 
-instance : One G6 := ⟨G6.one⟩
-instance : Mul G6 := ⟨G6.mul⟩
-instance : Inv G6 := ⟨G6.inv⟩
+def product (x y : G.{u}) : G.{u} :=
+  ⟨x.i + y.i, x.a + y.a, x.b + digit y.i * x.a + y.b,
+    x.c + carry x.i y.i + y.c,
+    x.d + digit y.i * x.b + binom y.i * x.a + y.d,
+    x.e + digit y.i * x.d + binom y.i * x.b + 2 * carry x.i y.i * x.a + y.e +
+      2 * (x.c + carry x.i y.i) * y.a⟩
 
-lemma G6.one_def : (1 : G6) = G6.one := rfl
-lemma G6.mul_def (x y : G6) : x * y = G6.mul x y := rfl
-lemma G6.inv_def (x : G6) : x⁻¹ = G6.inv x := rfl
+def unit : G.{u} := ⟨0, 0, 0, 0, 0, 0⟩
 
-lemma zmod3_cases (x : ZMod 3) : x = 0 ∨ x = 1 ∨ x = 2 := by
-  fin_cases x
-  · exact Or.inl rfl
-  · exact Or.inr (Or.inl rfl)
-  · exact Or.inr (Or.inr rfl)
+def inverse (x : G.{u}) : G.{u} :=
+  let j := -x.i
+  let c := x.c + carry x.i j
+  ⟨j, -x.a, -(x.b + digit j * x.a), -c,
+    -(x.d + digit j * x.b + binom j * x.a),
+    -(x.e + digit j * x.d + binom j * x.b + 2 * carry x.i j * x.a - 2 * c * x.a)⟩
 
-lemma z3_a11 : (1 : ZMod 3) + 1 = 2 := rfl
-lemma z3_a12 : (1 : ZMod 3) + 2 = 0 := rfl
-lemma z3_a21 : (2 : ZMod 3) + 1 = 0 := rfl
-lemma z3_a22 : (2 : ZMod 3) + 2 = 1 := rfl
-lemma z3_s11 : (1 : ZMod 3) - 1 = 0 := rfl
-lemma z3_s21 : (2 : ZMod 3) - 1 = 1 := rfl
-lemma z3_s12 : (1 : ZMod 3) - 2 = 2 := rfl
-lemma z3_s22 : (2 : ZMod 3) - 2 = 0 := rfl
-lemma z3_m22 : (2 : ZMod 3) * 2 = 1 := rfl
-lemma z3_p22 : (2 : ZMod 3) ^ 2 = 1 := rfl
-lemma z3_neg1 : -(1 : ZMod 3) = 2 := rfl
-lemma z3_neg2 : -(2 : ZMod 3) = 1 := rfl
+set_option maxHeartbeats 4000000 in
+theorem product_assoc (x y z : G.{u}) : product (product x y) z = product x (product y z) := by
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  obtain ⟨j,A,B,C,D,E⟩ := y
+  obtain ⟨k,u,v,w,s,t⟩ := z
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [product, digit, carry, binom] <;>
+    (repeat' first | apply And.intro | exact True.intro) <;>
+    ring_nf <;>
+    try simp [show (3 : ZMod 3) = 0 by decide, show (4 : ZMod 3) = 1 by decide,
+      show (6 : ZMod 3) = 0 by decide, show (8 : ZMod 3) = 2 by decide]
 
-lemma zmod3_n3 : (3 : ZMod 3) = 0 := rfl
-lemma zmod3_n6 : (6 : ZMod 3) = 0 := rfl
-lemma zmod3_n9 : (9 : ZMod 3) = 0 := rfl
-lemma zmod3_n12 : (12 : ZMod 3) = 0 := rfl
-lemma zmod3_n15 : (15 : ZMod 3) = 0 := rfl
-lemma zmod3_n18 : (18 : ZMod 3) = 0 := rfl
-lemma zmod3_n21 : (21 : ZMod 3) = 0 := rfl
-lemma zmod3_n24 : (24 : ZMod 3) = 0 := rfl
-lemma zmod3_n27 : (27 : ZMod 3) = 0 := rfl
-lemma zmod3_n30 : (30 : ZMod 3) = 0 := rfl
-lemma zmod3_n36 : (36 : ZMod 3) = 0 := rfl
-lemma zmod3_n39 : (39 : ZMod 3) = 0 := rfl
-lemma zmod3_n42 : (42 : ZMod 3) = 0 := rfl
-lemma zmod3_n45 : (45 : ZMod 3) = 0 := rfl
-lemma zmod3_n48 : (48 : ZMod 3) = 0 := rfl
+theorem product_unit (x : G.{u}) : product x unit = x := by
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  fin_cases i <;> simp [product, unit, digit, carry, binom]
 
-instance : Group G6 where
-  mul_assoc x y z := by
-    rcases x with ⟨i1, j1, w1, u11, u21, z1⟩
-    rcases y with ⟨i2, j2, w2, u12, u22, z2⟩
-    rcases z with ⟨i3, j3, w3, u13, u23, z3⟩
-    apply G6.ext <;> simp only [G6.mul_def, G6.mul]
-    · ring
-    · ring
-    · ring
-    · ring
-    · rcases zmod3_cases i1 with rfl | rfl | rfl <;>
-        rcases zmod3_cases i2 with rfl | rfl | rfl <;>
-        rcases zmod3_cases i3 with rfl | rfl | rfl <;>
-        (simp only [zero_add, add_zero, zero_mul, mul_zero, one_mul, mul_one,
-          zero_sub, sub_zero, neg_zero, one_pow, z3_a11, z3_a12, z3_a21, z3_a22,
-          z3_s11, z3_s21, z3_s12, z3_s22, z3_m22, z3_p22, z3_neg1, z3_neg2] <;>
-        rw [← sub_eq_zero] <;> (try ring_nf) <;>
-        (try simp only [zmod3_n3, zmod3_n6, zmod3_n9, zmod3_n12, zmod3_n15, zmod3_n18,
-          zmod3_n21, zmod3_n24, zmod3_n27, zmod3_n30, zmod3_n36,
-          mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]))
-    · rcases zmod3_cases i1 with rfl | rfl | rfl <;>
-        rcases zmod3_cases i2 with rfl | rfl | rfl <;>
-        rcases zmod3_cases i3 with rfl | rfl | rfl <;>
-        (simp only [zero_add, add_zero, zero_mul, mul_zero, one_mul, mul_one,
-          zero_sub, sub_zero, neg_zero, one_pow, z3_a11, z3_a12, z3_a21, z3_a22,
-          z3_s11, z3_s21, z3_s12, z3_s22, z3_m22, z3_p22, z3_neg1, z3_neg2] <;>
-        rw [← sub_eq_zero] <;> (try ring_nf) <;>
-        (try simp only [zmod3_n3, zmod3_n6, zmod3_n9, zmod3_n12, zmod3_n15, zmod3_n18,
-          zmod3_n21, zmod3_n24, zmod3_n27, zmod3_n30, zmod3_n36,
-          mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]))
-  one_mul x := by
-    rcases x with ⟨i, j, w, u1, u2, z⟩
-    apply G6.ext <;> simp only [G6.mul_def, G6.one_def, G6.mul, G6.one] <;> ring
-  mul_one x := by
-    rcases x with ⟨i, j, w, u1, u2, z⟩
-    apply G6.ext <;> simp only [G6.mul_def, G6.one_def, G6.mul, G6.one] <;> ring
-  inv_mul_cancel x := by
-    rcases x with ⟨i, j, w, u1, u2, z⟩
-    apply G6.ext <;> simp only [G6.mul_def, G6.inv_def, G6.one_def, G6.mul, G6.inv, G6.one]
-    · ring
-    · ring
-    · ring
-    · ring
-    · rcases zmod3_cases i with rfl | rfl | rfl <;>
-        (simp only [zero_add, add_zero, zero_mul, mul_zero, one_mul, mul_one,
-          zero_sub, sub_zero, neg_zero, one_pow, z3_a11, z3_a12, z3_a21, z3_a22,
-          z3_s11, z3_s21, z3_s12, z3_s22, z3_m22, z3_p22, z3_neg1, z3_neg2] <;>
-        rw [← sub_eq_zero] <;> (try ring_nf) <;>
-        (try simp only [zmod3_n3, zmod3_n6, zmod3_n9, zmod3_n12, zmod3_n15, zmod3_n18,
-          zmod3_n21, zmod3_n24, zmod3_n27, zmod3_n30, zmod3_n36,
-          mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]))
-    · rcases zmod3_cases i with rfl | rfl | rfl <;>
-        (simp only [zero_add, add_zero, zero_mul, mul_zero, one_mul, mul_one,
-          zero_sub, sub_zero, neg_zero, one_pow, z3_a11, z3_a12, z3_a21, z3_a22,
-          z3_s11, z3_s21, z3_s12, z3_s22, z3_m22, z3_p22, z3_neg1, z3_neg2] <;>
-        rw [← sub_eq_zero] <;> (try ring_nf) <;>
-        (try simp only [zmod3_n3, zmod3_n6, zmod3_n9, zmod3_n12, zmod3_n15, zmod3_n18,
-          zmod3_n21, zmod3_n24, zmod3_n27, zmod3_n30, zmod3_n36,
-          mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]))
+theorem product_inverse (x : G.{u}) : product x (inverse x) = unit := by
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  fin_cases i <;> simp [product, inverse, unit, digit, carry, binom]
 
-lemma card_G6 : Nat.card G6 = 3 ^ 6 := by
-  rw [Nat.card_congr equivProd]
-  simp [Nat.card_prod]
+instance : Group G.{u} := by
+  letI : Mul G.{u} := ⟨product⟩
+  letI : One G.{u} := ⟨unit⟩
+  letI : Inv G.{u} := ⟨inverse⟩
+  exact Group.ofRightAxioms product_assoc product_unit product_inverse
 
-def ga : G6 := ⟨1, 0, 0, 0, 0, 0⟩
-def gb : G6 := ⟨0, 1, 0, 0, 0, 0⟩
-def gw : G6 := ⟨0, 0, 1, 0, 0, 0⟩
-def gu1 : G6 := ⟨0, 0, 0, 1, 0, 0⟩
-def gu2 : G6 := ⟨0, 0, 0, 0, 1, 0⟩
-def gz : G6 := ⟨0, 0, 0, 0, 0, 1⟩
+theorem mul_def (x y : G.{u}) : x * y = product x y := rfl
+theorem one_def : (1 : G.{u}) = unit := rfl
 
-lemma ga_mul_gb_ne : ga * gb ≠ gb * ga := by decide
+def f1 : G.{u} := ⟨1, 0, 0, 0, 0, 0⟩
+def f2 : G.{u} := ⟨0, 1, 0, 0, 0, 0⟩
+def f3 : G.{u} := ⟨0, 0, 1, 0, 0, 0⟩
+def f4 : G.{u} := ⟨0, 0, 0, 1, 0, 0⟩
+def f5 : G.{u} := ⟨0, 0, 0, 0, 1, 0⟩
+def f6 : G.{u} := ⟨0, 0, 0, 0, 0, 1⟩
 
-lemma ga_pow_three : ga ^ 3 = gu1 := by decide
-lemma comm_ga_gb : ⁅ga, gb⁆ = ⟨0, 0, 1, 0, 2, 1⟩ := by decide
-lemma comm_gu1_gb : ⁅gu1, gb⁆ = gz := by decide
+def bracket (x y : G.{u}) : G.{u} :=
+  let u := product x y
+  let v := product y x
+  let b := u.b - v.b
+  let d := u.d - v.d - digit v.i * b
+  ⟨0, 0, b, 0, d, u.e - v.e - digit v.i * d - binom v.i * b⟩
 
-lemma mul_Z3_left (x y : G6) (hx : x.i = 0 ∧ x.j = 0) (hy : y.i = 0 ∧ y.j = 0) :
-    x * y = ⟨0, 0, x.w + y.w, x.u1 + y.u1, x.u2 + y.u2, x.z + y.z⟩ := by
-  apply G6.ext <;> simp only [G6.mul_def, G6.mul] <;> simp [hx.1, hx.2, hy.1, hy.2]
-
-lemma inv_Z3 (x : G6) (hx : x.i = 0 ∧ x.j = 0) :
-    x⁻¹ = ⟨0, 0, -x.w, -x.u1, -x.u2, -x.z⟩ := by
-  apply G6.ext <;> simp only [G6.inv_def, G6.inv] <;> simp [hx.1, hx.2]
-
-def Z3 : Subgroup G6 where
-  carrier := {g : G6 | g.i = 0 ∧ g.j = 0}
-  mul_mem' hx hy := by
-    simp only [Set.mem_setOf_eq, G6.mul_def, G6.mul]
-    exact ⟨by simp [hx.1, hy.1], by simp [hx.2, hy.2]⟩
-  one_mem' := ⟨rfl, rfl⟩
-  inv_mem' hx := by
-    simp only [Set.mem_setOf_eq, G6.inv_def, G6.inv]
-    exact ⟨by simp [hx.1], by simp [hx.2]⟩
-
-lemma Z3_normal : Z3.Normal := by
-  constructor
-  intro n hn g
-  change n.i = 0 ∧ n.j = 0 at hn
-  change (g * n * g⁻¹).i = 0 ∧ (g * n * g⁻¹).j = 0
-  simp only [G6.mul_def, G6.inv_def, G6.mul, G6.inv]
-  exact ⟨by simp [hn.1], by simp [hn.2]⟩
-
-def Z2 : Subgroup G6 where
-  carrier := {g : G6 | g.i = 0 ∧ g.j = 0 ∧ g.w = 0}
-  mul_mem' hx hy := by
-    simp only [Set.mem_setOf_eq, G6.mul_def, G6.mul]
-    exact ⟨by simp [hx.1, hy.1], by simp [hx.2.1, hy.2.1], by simp [hx.2.2, hy.2.2, hx.2.1, hy.1]⟩
-  one_mem' := ⟨rfl, rfl, rfl⟩
-  inv_mem' hx := by
-    simp only [Set.mem_setOf_eq, G6.inv_def, G6.inv]
-    exact ⟨by simp [hx.1], by simp [hx.2.1], by simp [hx.2.2, hx.1]⟩
-
-def Z1 : Subgroup G6 where
-  carrier := {g : G6 | g.i = 0 ∧ g.j = 0 ∧ g.w = 0 ∧ g.u1 = 0 ∧ g.u2 = 0}
-  mul_mem' hx hy := by
-    simp only [Set.mem_setOf_eq, G6.mul_def, G6.mul]
-    refine ⟨by simp [hx.1, hy.1], by simp [hx.2.1, hy.2.1], by simp [hx.2.2.1, hy.2.2.1, hy.2.1, hy.1],
-      by simp [hx.2.2.2.1, hy.2.2.2.1, hx.1, hy.1], by simp [hx.2.2.2.2, hy.2.2.2.2, hx.2.1, hy.1, hx.2.2.1]⟩
-  one_mem' := ⟨rfl, rfl, rfl, rfl, rfl⟩
-  inv_mem' hx := by
-    simp only [Set.mem_setOf_eq, G6.inv_def, G6.inv]
-    refine ⟨by simp [hx.1], by simp [hx.2.1], by simp [hx.2.2.1, hx.1],
-      by simp [hx.2.2.2.1], by simp [hx.2.2.2.2, hx.1]⟩
-
-def Kcomm : Subgroup G6 where
-  carrier := {g : G6 | g.i = 0 ∧ g.j = 0 ∧ g.u1 = 0}
-  mul_mem' hx hy := by
-    simp only [Set.mem_setOf_eq, G6.mul_def, G6.mul]
-    exact ⟨by simp [hx.1, hy.1], by simp [hx.2.1, hy.2.1], by simp [hx.2.2, hy.2.2, hx.1, hy.1]⟩
-  one_mem' := ⟨rfl, rfl, rfl⟩
-  inv_mem' hx := by
-    simp only [Set.mem_setOf_eq, G6.inv_def, G6.inv]
-    exact ⟨by simp [hx.1], by simp [hx.2.1], by simp [hx.2.2]⟩
-
-lemma comm_mem_Kcomm (x y : G6) : ⁅x, y⁆ ∈ Kcomm := by
-  rcases x with ⟨ix, jx, wx, u1x, u2x, zx⟩
-  rcases y with ⟨iy, jy, wy, u1y, u2y, zy⟩
+theorem comm_def (x y : G.{u}) : ⁅x, y⁆ = bracket x y := by
+  apply mul_right_cancel (b := y * x)
   rw [commutatorElement_def]
-  change _ ∧ _ ∧ _
-  simp only [G6.mul_def, G6.inv_def, G6.mul, G6.inv]
-  refine ⟨by ring, by ring, ?_⟩
-  rcases zmod3_cases ix with rfl | rfl | rfl <;>
-    rcases zmod3_cases iy with rfl | rfl | rfl <;>
-    (rw [← sub_eq_zero] <;> (try ring_nf) <;>
-      (try simp only [zmod3_n3, zmod3_n6, zmod3_n9, zmod3_n12, zmod3_n15, zmod3_n18,
-        zmod3_n21, zmod3_n24, zmod3_n27, zmod3_n30, zmod3_n36,
-        mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]))
+  simp only [mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one]
+  change product x y = product (bracket x y) (product y x)
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  obtain ⟨j,A,B,C,D,E⟩ := y
+  fin_cases i <;> fin_cases j <;>
+    simp [product, bracket, digit, binom, carry] <;>
+    (repeat' first | apply And.intro | exact True.intro) <;> ring
 
-lemma comm_mem_Z3 (x y : G6) : ⁅x, y⁆ ∈ Z3 := by
-  have h := comm_mem_Kcomm x y
-  exact ⟨h.1, h.2.1⟩
+theorem cube_first (x : G.{u}) : (x ^ 3).i = 0 ∧ (x ^ 3).a = 0 ∧ (x ^ 3).b = 0 := by
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  fin_cases i <;>
+    simp [pow_succ, one_def, mul_def, product, digit, binom, carry, unit] <;>
+    (repeat' first | apply And.intro | exact True.intro) <;> ring_nf <;>
+    try simp [show (3 : ZMod 3) = 0 by decide, show (6 : ZMod 3) = 0 by decide]
 
-lemma Z3_pow_three (x : G6) (hx : x ∈ Z3) : x ^ 3 = 1 := by
-  rcases x with ⟨i, j, w, u1, u2, z⟩
-  change i = 0 ∧ j = 0 at hx
-  rcases hx with ⟨rfl, rfl⟩
-  have hsq : (⟨0, 0, w, u1, u2, z⟩ : G6) * ⟨0, 0, w, u1, u2, z⟩ =
-      ⟨0, 0, w + w, u1 + u1, u2 + u2, z + z⟩ :=
-    mul_Z3_left _ _ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩
-  rw [pow_succ, pow_two, hsq]
-  rw [mul_Z3_left _ _ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩]
-  apply G6.ext <;> simp only [G6.one_def, G6.one] <;>
-    (rw [← sub_eq_zero] <;> (try ring_nf) <;>
-      (try simp only [zmod3_n3, zmod3_n6, zmod3_n9, zmod3_n12,
-        mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]))
+theorem cube_of_first_zero (x : G.{u}) (hi : x.i = 0) : x ^ 3 = 1 := by
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  change i = 0 at hi
+  subst i
+  simp [pow_succ, one_def, mul_def, product, digit, binom, carry, unit] <;>
+    (repeat' first | apply And.intro | exact True.intro) <;> ring_nf <;>
+    try simp [show (3 : ZMod 3) = 0 by decide, show (6 : ZMod 3) = 0 by decide]
 
-lemma pow_three_mem_Z2 (g : G6) : g ^ 3 ∈ Z2 := by
-  rcases g with ⟨i, j, w, u1, u2, z⟩
-  change _ ∧ _ ∧ _
-  simp only [pow_succ, pow_zero, one_mul, G6.mul_def, G6.mul]
-  refine ⟨?_, ?_, ?_⟩
-  · rw [← sub_eq_zero]; (try ring_nf); simp only [zmod3_n3, mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]
-  · rw [← sub_eq_zero]; (try ring_nf); simp only [zmod3_n3, mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]
-  · rcases zmod3_cases i with rfl | rfl | rfl <;>
-      rcases zmod3_cases j with rfl | rfl | rfl <;>
-      (rw [← sub_eq_zero] <;> (try ring_nf) <;>
-        (try simp only [zmod3_n3, zmod3_n6, zmod3_n9, zmod3_n12, zmod3_n15, zmod3_n18,
-          zmod3_n21, zmod3_n24, zmod3_n27, zmod3_n30, zmod3_n36,
-          mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]))
+theorem inv_def (x : G.{u}) : x⁻¹ = inverse x := rfl
 
-lemma pow_zmod_gw (k : ZMod 3) : gw ^ k.val = ⟨0, 0, k, 0, 0, 0⟩ := by
-  rcases zmod3_cases k with rfl | rfl | rfl <;> decide
-lemma pow_zmod_gu1 (k : ZMod 3) : gu1 ^ k.val = ⟨0, 0, 0, k, 0, 0⟩ := by
-  rcases zmod3_cases k with rfl | rfl | rfl <;> decide
-lemma pow_zmod_gu2 (k : ZMod 3) : gu2 ^ k.val = ⟨0, 0, 0, 0, k, 0⟩ := by
-  rcases zmod3_cases k with rfl | rfl | rfl <;> decide
-lemma pow_zmod_gz (k : ZMod 3) : gz ^ k.val = ⟨0, 0, 0, 0, 0, k⟩ := by
-  rcases zmod3_cases k with rfl | rfl | rfl <;> decide
+open Subgroup
 
-lemma mem_closure_Z3 (H : Subgroup G6) (hw : gw ∈ H) (hu1 : gu1 ∈ H)
-    (hu2 : gu2 ∈ H) (hz : gz ∈ H) {x : G6} (hx : x ∈ Z3) : x ∈ H := by
-  rcases x with ⟨i, j, w, u1, u2, z⟩
-  change i = 0 ∧ j = 0 at hx
-  rcases hx with ⟨rfl, rfl⟩
-  have heq : (⟨0, 0, w, u1, u2, z⟩ : G6) =
-      gw ^ w.val * gu1 ^ u1.val * gu2 ^ u2.val * gz ^ z.val := by
-    rw [pow_zmod_gw, pow_zmod_gu1, pow_zmod_gu2, pow_zmod_gz]
-    rw [mul_Z3_left _ _ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩]
-    rw [mul_Z3_left _ _ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩]
-    rw [mul_Z3_left _ _ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩]
-    apply G6.ext <;> dsimp <;> ring
-  rw [heq]
-  exact H.mul_mem (H.mul_mem (H.mul_mem (H.pow_mem hw _) (H.pow_mem hu1 _)) (H.pow_mem hu2 _))
-    (H.pow_mem hz _)
-
-lemma sub_comm_mem (H : Subgroup G6) {x y : G6} (hx : x ∈ H) (hy : y ∈ H) : ⁅x, y⁆ ∈ H := by
-  rw [commutatorElement_def]
-  exact H.mul_mem (H.mul_mem (H.mul_mem hx hy) (H.inv_mem hx)) (H.inv_mem hy)
-
-lemma closure_ga_gb_eq_top : Subgroup.closure ({ga, gb} : Set G6) = ⊤ := by
-  rw [Subgroup.eq_top_iff']
-  intro g
-  set H := Subgroup.closure ({ga, gb} : Set G6)
-  have ha : ga ∈ H := Subgroup.subset_closure (by simp)
-  have hb : gb ∈ H := Subgroup.subset_closure (by simp)
-  have hu1 : gu1 ∈ H := by rw [← ga_pow_three]; exact H.pow_mem ha 3
-  have hz : gz ∈ H := by rw [← comm_gu1_gb]; exact sub_comm_mem H hu1 hb
-  have hc2 : (⟨0, 0, 1, 0, 2, 1⟩ : G6) ∈ H := by rw [← comm_ga_gb]; exact sub_comm_mem H ha hb
-  have hc3 : ⁅(⟨0, 0, 1, 0, 2, 1⟩ : G6), ga⁆ ∈ H := sub_comm_mem H hc2 ha
-  have hu2 : gu2 ∈ H := by
-    have h1 : ⁅(⟨0, 0, 1, 0, 2, 1⟩ : G6), ga⁆ * gz⁻¹ = gu2 := by decide
-    rw [← h1]
-    exact H.mul_mem hc3 (H.inv_mem hz)
-  have hw : gw ∈ H := by
-    have h1 : (⟨0, 0, 1, 0, 2, 1⟩ : G6) * gu2 * gz⁻¹ = gw := by decide
-    rw [← h1]
-    exact H.mul_mem (H.mul_mem hc2 hu2) (H.inv_mem hz)
-  have h1 : (ga ^ g.i.val * gb ^ g.j.val)⁻¹ * g ∈ Z3 := by
-    have hpow_a : ∀ k : ZMod 3, (ga ^ k.val).i = k ∧ (ga ^ k.val).j = 0 := by
-      intro k; rcases zmod3_cases k with rfl | rfl | rfl <;> exact ⟨by decide, by decide⟩
-    have hpow_b : ∀ k : ZMod 3, (gb ^ k.val).i = 0 ∧ (gb ^ k.val).j = k := by
-      intro k; rcases zmod3_cases k with rfl | rfl | rfl <;> exact ⟨by decide, by decide⟩
-    have ha_ij := hpow_a g.i
-    have hb_ij := hpow_b g.j
-    change _ ∧ _
-    simp only [G6.mul_def, G6.inv_def, G6.mul, G6.inv]
-    exact ⟨by simp [ha_ij.1, hb_ij.1], by simp [ha_ij.2, hb_ij.2]⟩
-  have h2 := mem_closure_Z3 H hw hu1 hu2 hz h1
-  have h3 : ga ^ g.i.val * gb ^ g.j.val ∈ H := H.mul_mem (H.pow_mem ha _) (H.pow_mem hb _)
-  have h4 := H.mul_mem h3 h2
-  rw [← mul_assoc, mul_inv_cancel, one_mul] at h4
-  exact h4
-
-lemma rank_G6 : Group.rank G6 = 2 := by
-  have hle : Group.rank G6 ≤ 2 := by
-    have hs : ({ga, gb} : Finset G6).card ≤ 2 := Finset.card_le_two
-    have hcl : Subgroup.closure (({ga, gb} : Finset G6) : Set G6) = ⊤ := by
-      simpa [Finset.coe_insert, Finset.coe_singleton] using closure_ga_gb_eq_top
-    exact (Group.rank_le hcl).trans hs
-  have hge : 2 ≤ Group.rank G6 := by
-    by_contra! hlt
-    obtain ⟨S, hScard, hScl⟩ := Group.rank_spec G6
-    have hS1 : S.card ≤ 1 := by omega
-    rw [Finset.card_le_one] at hS1
-    have hcomm : ∀ x y : G6, x * y = y * x := by
-      have hsub : ⊤ ≤ Subgroup.center G6 := by
-        rw [← hScl, Subgroup.closure_le]
-        intro x hx
-        rw [SetLike.mem_coe, Subgroup.mem_center_iff]
-        intro y
-        have hy : y ∈ Subgroup.closure (S : Set G6) := hScl ▸ Subgroup.mem_top y
-        refine (Subgroup.closure_induction (p := fun y _ => x * y = y * x) ?_ ?_ ?_ ?_ hy).symm
-        · intro z hz
-          rw [hS1 x hx z hz]
-        · simp
-        · intro a b _ _ ha hb; rw [← mul_assoc, ha, mul_assoc, hb, ← mul_assoc]
-        · intro a _ ha; exact (inv_mul_eq_iff_eq_mul.mpr (by rw [← mul_assoc, ← ha, mul_assoc, mul_inv_cancel, mul_one])).symm
-      intro x y
-      exact (Subgroup.mem_center_iff.mp (hsub (Subgroup.mem_top x)) y).symm
-    exact ga_mul_gb_ne (hcomm ga gb)
-  omega
-
-lemma comm_mem_Z2_iff (x : G6) : (∀ y : G6, ⁅x, y⁆ ∈ Z2) ↔ x ∈ Z3 := by
-  constructor
-  · intro h
-    have ha := h ga
-    have hb := h gb
-    rcases x with ⟨ix, jx, wx, u1x, u2x, zx⟩
-    change _ ∧ _ ∧ _ at ha hb
-    change ix = 0 ∧ jx = 0
-    simp only [commutatorElement_def, ga, gb, G6.mul_def, G6.inv_def, G6.mul, G6.inv] at ha hb
-    have h1 : jx = 0 := by
-      have h22 := ha.2.2
-      rcases zmod3_cases ix with rfl | rfl | rfl <;>
-        rcases zmod3_cases jx with rfl | rfl | rfl
-      · rfl
-      · ring_nf at h22; exact absurd h22 (by decide)
-      · ring_nf at h22; exact absurd h22 (by decide)
-      · rfl
-      · ring_nf at h22; exact absurd h22 (by decide)
-      · ring_nf at h22; exact absurd h22 (by decide)
-      · rfl
-      · ring_nf at h22; exact absurd h22 (by decide)
-      · ring_nf at h22; exact absurd h22 (by decide)
-    have h2 : ix = 0 := by
-      have h22 := hb.2.2
-      rcases zmod3_cases ix with rfl | rfl | rfl <;>
-        rcases zmod3_cases jx with rfl | rfl | rfl
-      · rfl
-      · rfl
-      · rfl
-      · ring_nf at h22; exact absurd h22 (by decide)
-      · ring_nf at h22; exact absurd h22 (by decide)
-      · ring_nf at h22; exact absurd h22 (by decide)
-      · ring_nf at h22; exact absurd h22 (by decide)
-      · ring_nf at h22; exact absurd h22 (by decide)
-      · ring_nf at h22; exact absurd h22 (by decide)
-    exact ⟨h2, h1⟩
-  · intro hx y
-    rcases x with ⟨ix, jx, wx, u1x, u2x, zx⟩
-    rcases y with ⟨iy, jy, wy, u1y, u2y, zy⟩
-    change ix = 0 ∧ jx = 0 at hx
-    rcases hx with ⟨rfl, rfl⟩
-    change _ ∧ _ ∧ _
-    rw [commutatorElement_def]
-    simp only [G6.mul_def, G6.inv_def, G6.mul, G6.inv]
-    refine ⟨by ring, by ring, by ring⟩
-
-lemma comm_mem_Z1_iff (x : G6) : (∀ y : G6, ⁅x, y⁆ ∈ Z1) ↔ x ∈ Z2 := by
-  constructor
-  · intro h
-    have hZ3 : x ∈ Z3 := (comm_mem_Z2_iff x).mp fun y =>
-      let hy := h y; ⟨hy.1, hy.2.1, hy.2.2.1⟩
-    have ha := h ga
-    rcases x with ⟨ix, jx, wx, u1x, u2x, zx⟩
-    change ix = 0 ∧ jx = 0 at hZ3
-    rcases hZ3 with ⟨rfl, rfl⟩
-    change _ ∧ _ ∧ _ ∧ _ ∧ _ at ha
-    change 0 = 0 ∧ 0 = 0 ∧ wx = 0
-    refine ⟨rfl, rfl, ?_⟩
-    simp only [commutatorElement_def, ga, G6.mul_def, G6.inv_def, G6.mul, G6.inv] at ha
-    have h22 := ha.2.2.2.2
-    rcases zmod3_cases wx with rfl | rfl | rfl
-    · rfl
-    · ring_nf at h22; exact absurd h22 (by decide)
-    · ring_nf at h22; exact absurd h22 (by decide)
-  · intro hx y
-    rcases x with ⟨ix, jx, wx, u1x, u2x, zx⟩
-    rcases y with ⟨iy, jy, wy, u1y, u2y, zy⟩
-    change ix = 0 ∧ jx = 0 ∧ wx = 0 at hx
-    rcases hx with ⟨rfl, rfl, rfl⟩
-    change _ ∧ _ ∧ _ ∧ _ ∧ _
-    rw [commutatorElement_def]
-    simp only [G6.mul_def, G6.inv_def, G6.mul, G6.inv]
-    refine ⟨by ring, by ring, by ring, by ring, ?_⟩
-    rw [← sub_eq_zero]; (try ring_nf)
-    (try simp only [zmod3_n3, mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero])
-
-lemma comm_eq_one_iff (x : G6) : (∀ y : G6, ⁅x, y⁆ = 1) ↔ x ∈ Z1 := by
-  constructor
-  · intro h
-    have hZ2 : x ∈ Z2 := (comm_mem_Z1_iff x).mp fun y => by rw [h y]; exact Z1.one_mem
-    have ha := h ga
-    have hb := h gb
-    rcases x with ⟨ix, jx, wx, u1x, u2x, zx⟩
-    change ix = 0 ∧ jx = 0 ∧ wx = 0 at hZ2
-    rcases hZ2 with ⟨rfl, rfl, rfl⟩
-    change 0 = 0 ∧ 0 = 0 ∧ 0 = 0 ∧ u1x = 0 ∧ u2x = 0
-    refine ⟨rfl, rfl, rfl, ?_, ?_⟩
-    · have hzb := congrArg G6.z hb
-      simp only [commutatorElement_def, gb, G6.mul_def, G6.inv_def, G6.one_def, G6.mul, G6.inv, G6.one] at hzb
-      rcases zmod3_cases u1x with rfl | rfl | rfl <;>
-        rcases zmod3_cases u2x with rfl | rfl | rfl
-      · rfl
-      · rfl
-      · rfl
-      · ring_nf at hzb; exact absurd hzb (by decide)
-      · ring_nf at hzb; exact absurd hzb (by decide)
-      · ring_nf at hzb; exact absurd hzb (by decide)
-      · ring_nf at hzb; exact absurd hzb (by decide)
-      · ring_nf at hzb; exact absurd hzb (by decide)
-      · ring_nf at hzb; exact absurd hzb (by decide)
-    · have hza := congrArg G6.z ha
-      simp only [commutatorElement_def, ga, G6.mul_def, G6.inv_def, G6.one_def, G6.mul, G6.inv, G6.one] at hza
-      rcases zmod3_cases u1x with rfl | rfl | rfl <;>
-        rcases zmod3_cases u2x with rfl | rfl | rfl
-      · rfl
-      · ring_nf at hza; exact absurd hza (by decide)
-      · ring_nf at hza; exact absurd hza (by decide)
-      · rfl
-      · ring_nf at hza; exact absurd hza (by decide)
-      · ring_nf at hza; exact absurd hza (by decide)
-      · rfl
-      · ring_nf at hza; exact absurd hza (by decide)
-      · ring_nf at hza; exact absurd hza (by decide)
-  · intro hx y
-    rcases x with ⟨ix, jx, wx, u1x, u2x, zx⟩
-    rcases y with ⟨iy, jy, wy, u1y, u2y, zy⟩
-    change ix = 0 ∧ jx = 0 ∧ wx = 0 ∧ u1x = 0 ∧ u2x = 0 at hx
-    rcases hx with ⟨rfl, rfl, rfl, rfl, rfl⟩
-    rw [commutatorElement_def]
-    apply G6.ext <;> simp only [G6.mul_def, G6.inv_def, G6.one_def, G6.mul, G6.inv, G6.one] <;>
-      (rw [← sub_eq_zero] <;> (try ring_nf) <;>
-        (try simp only [zmod3_n3, mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]))
-
-lemma ucs_one : Subgroup.upperCentralSeries G6 1 = Z1 := by
-  ext x
-  rw [Subgroup.mem_upperCentralSeries_succ_iff]
-  simp only [Subgroup.upperCentralSeries_zero, Subgroup.mem_bot]
-  exact comm_eq_one_iff x
-
-lemma ucs_two : Subgroup.upperCentralSeries G6 2 = Z2 := by
-  ext x
-  rw [Subgroup.mem_upperCentralSeries_succ_iff, ucs_one]
-  exact comm_mem_Z1_iff x
-
-lemma ucs_three : Subgroup.upperCentralSeries G6 3 = Z3 := by
-  ext x
-  rw [Subgroup.mem_upperCentralSeries_succ_iff, ucs_two]
-  exact comm_mem_Z2_iff x
-
-lemma ucs_four : Subgroup.upperCentralSeries G6 4 = ⊤ := by
-  rw [Subgroup.eq_top_iff']
-  intro x
-  rw [Subgroup.mem_upperCentralSeries_succ_iff, ucs_three]
-  intro y
-  exact comm_mem_Z3 x y
-
-lemma nilp_class_G6 : Group.nilpotencyClass G6 = 4 := by
-  haveI : Group.IsNilpotent G6 := ⟨4, ucs_four⟩
-  have hle : Group.nilpotencyClass G6 ≤ 4 :=
-    Subgroup.upperCentralSeries_eq_top_iff_nilpotencyClass_le.mp ucs_four
-  have hgt : ¬ Group.nilpotencyClass G6 ≤ 3 := by
-    intro h3
-    have htop := Subgroup.upperCentralSeries_eq_top_iff_nilpotencyClass_le.mpr h3
-    rw [ucs_three] at htop
-    have ha : ga ∈ Z3 := htop ▸ Subgroup.mem_top ga
-    exact absurd ha.1 (by decide)
-  omega
-
-lemma not_hallRegular : ¬ OMA.S_mo_165301.HallRegularAt 3 G6 := by
-  intro h
-  obtain ⟨c, hc, heq⟩ := h ga gb
-  have hcZ3 : c ∈ Z3 := by
-    have hle : ⁅Subgroup.closure ({ga, gb} : Set G6), Subgroup.closure ({ga, gb} : Set G6)⁆ ≤ Z3 := by
-      rw [Subgroup.commutator_le]
-      intro x _ y _
-      exact comm_mem_Z3 x y
-    exact hle hc
-  rw [Z3_pow_three c hcZ3, mul_one] at heq
-  exact absurd heq (by decide)
-
-lemma not_powerful : ¬ OMA.S_mo_165301.PowerfulAtOddPrime 3 G6 := by
-  intro h
-  have hle : Subgroup.closure (Set.range fun g : G6 => g ^ 3) ≤ Z2 := by
-    rw [Subgroup.closure_le]
-    rintro _ ⟨g, rfl⟩
-    exact pow_three_mem_Z2 g
-  have hcomm : ⁅ga, gb⁆ ∈ commutator G6 := Subgroup.commutator_mem_commutator (Subgroup.mem_top ga) (Subgroup.mem_top gb)
-  have hZ2 : ⁅ga, gb⁆ ∈ Z2 := hle (h hcomm)
-  rw [comm_ga_gb] at hZ2
-  exact absurd hZ2.2.2 (by decide)
-
-def Ha : Subgroup G6 where
-  carrier := {g | g.i = 0}
-  mul_mem' hx hy := by
-    simp only [Set.mem_setOf_eq] at hx hy ⊢
-    simp only [G6.mul_def, G6.mul, hx, hy, add_zero]
-  one_mem' := rfl
-  inv_mem' hx := by
-    simp only [Set.mem_setOf_eq] at hx ⊢
-    simp only [G6.inv_def, G6.inv, hx, neg_zero]
-
-def Hb : Subgroup G6 where
-  carrier := {g | g.j = 0}
-  mul_mem' hx hy := by
-    simp only [Set.mem_setOf_eq] at hx hy ⊢
-    simp only [G6.mul_def, G6.mul, hx, hy, add_zero]
-  one_mem' := rfl
-  inv_mem' hx := by
-    simp only [Set.mem_setOf_eq] at hx ⊢
-    simp only [G6.inv_def, G6.inv, hx, neg_zero]
-
-lemma isCoatom_Ha : IsCoatom Ha := by
-  refine ⟨?_, ?_⟩
-  · intro htop
-    have hga : ga ∈ Ha := htop ▸ Subgroup.mem_top ga
-    change ga.i = 0 at hga
-    exact absurd hga (by decide)
-  · intro M hlt
-    rw [Subgroup.eq_top_iff']
-    obtain ⟨x, hxM, hxHa⟩ := SetLike.exists_of_lt hlt
-    change x.i ≠ 0 at hxHa
-    have haM : ga ∈ M := by
-      have hy : ∃ y ∈ M, y.i = 1 := by
-        rcases zmod3_cases x.i with h0 | h1 | h2
-        · exact absurd h0 hxHa
-        · exact ⟨x, hxM, h1⟩
-        · exact ⟨x⁻¹, M.inv_mem hxM, by simp only [G6.inv_def, G6.inv, h2]; decide⟩
-      obtain ⟨y, hyM, hyi⟩ := hy
-      have hdiff : ga * y⁻¹ ∈ Ha := by
-        change (ga * y⁻¹).i = 0
-        simp only [G6.mul_def, G6.inv_def, G6.mul, G6.inv, ga, hyi]
-        decide
-      have hdiffM : ga * y⁻¹ ∈ M := hlt.le hdiff
-      simpa using M.mul_mem hdiffM hyM
-    intro g
-    have hrest : (ga ^ g.i.val)⁻¹ * g ∈ Ha := by
-      have hpow : (ga ^ g.i.val).i = g.i := by
-        rcases zmod3_cases g.i with h0 | h1 | h2
-        · rw [h0]; decide
-        · rw [h1]; decide
-        · rw [h2]; decide
-      change ((ga ^ g.i.val)⁻¹ * g).i = 0
-      simp only [G6.mul_def, G6.inv_def, G6.mul, G6.inv, hpow]
-      ring
-    have hrestM : (ga ^ g.i.val)⁻¹ * g ∈ M := hlt.le hrest
-    simpa [mul_assoc] using M.mul_mem (M.pow_mem haM g.i.val) hrestM
-
-lemma isCoatom_Hb : IsCoatom Hb := by
-  refine ⟨?_, ?_⟩
-  · intro htop
-    have hgb : gb ∈ Hb := htop ▸ Subgroup.mem_top gb
-    change gb.j = 0 at hgb
-    exact absurd hgb (by decide)
-  · intro M hlt
-    rw [Subgroup.eq_top_iff']
-    obtain ⟨x, hxM, hxHb⟩ := SetLike.exists_of_lt hlt
-    change x.j ≠ 0 at hxHb
-    have hbM : gb ∈ M := by
-      have hy : ∃ y ∈ M, y.j = 1 := by
-        rcases zmod3_cases x.j with h0 | h1 | h2
-        · exact absurd h0 hxHb
-        · exact ⟨x, hxM, h1⟩
-        · exact ⟨x⁻¹, M.inv_mem hxM, by simp only [G6.inv_def, G6.inv, h2]; decide⟩
-      obtain ⟨y, hyM, hyj⟩ := hy
-      have hdiff : gb * y⁻¹ ∈ Hb := by
-        change (gb * y⁻¹).j = 0
-        simp only [G6.mul_def, G6.inv_def, G6.mul, G6.inv, gb, hyj]
-        decide
-      have hdiffM : gb * y⁻¹ ∈ M := hlt.le hdiff
-      simpa using M.mul_mem hdiffM hyM
-    intro g
-    have hrest : (gb ^ g.j.val)⁻¹ * g ∈ Hb := by
-      have hpow : (gb ^ g.j.val).j = g.j := by
-        rcases zmod3_cases g.j with h0 | h1 | h2
-        · rw [h0]; decide
-        · rw [h1]; decide
-        · rw [h2]; decide
-      change ((gb ^ g.j.val)⁻¹ * g).j = 0
-      simp only [G6.mul_def, G6.inv_def, G6.mul, G6.inv, hpow]
-      ring
-    have hrestM : (gb ^ g.j.val)⁻¹ * g ∈ M := hlt.le hrest
-    simpa [mul_assoc] using M.mul_mem (M.pow_mem hbM g.j.val) hrestM
-
-lemma Z3_le_coatom (K : Subgroup G6) (hK : IsCoatom K) : Z3 ≤ K := by
-  by_contra hnot
-  haveI : Z3.Normal := Z3_normal
-  have hlt : K < K ⊔ Z3 := lt_of_le_of_ne le_sup_left fun h => hnot (h ▸ le_sup_right)
-  have htop : K ⊔ Z3 = ⊤ := hK.2 _ hlt
-  have ha_sup : ga ∈ K ⊔ Z3 := htop ▸ Subgroup.mem_top ga
-  have hb_sup : gb ∈ K ⊔ Z3 := htop ▸ Subgroup.mem_top gb
-  obtain ⟨ka, hkaK, za, hza, hka_eq⟩ := Subgroup.mem_sup_of_normal_right.mp ha_sup
-  obtain ⟨kb, hkbK, zb, hzb, hkb_eq⟩ := Subgroup.mem_sup_of_normal_right.mp hb_sup
-  have hka_ij : ka.i = 1 ∧ ka.j = 0 := by
-    have h1 := congrArg G6.i hka_eq
-    have h2 := congrArg G6.j hka_eq
-    simp only [G6.mul_def, G6.mul, ga] at h1 h2
-    change za.i = 0 ∧ za.j = 0 at hza
-    exact ⟨by linear_combination h1 - hza.1, by linear_combination h2 - hza.2⟩
-  have hkb_ij : kb.i = 0 ∧ kb.j = 1 := by
-    have h1 := congrArg G6.i hkb_eq
-    have h2 := congrArg G6.j hkb_eq
-    simp only [G6.mul_def, G6.mul, gb] at h1 h2
-    change zb.i = 0 ∧ zb.j = 0 at hzb
-    exact ⟨by linear_combination h1 - hzb.1, by linear_combination h2 - hzb.2⟩
-  rcases ka with ⟨ika, jka, wa, u1a, u2a, za_⟩
-  rcases kb with ⟨ikb, jkb, wb, u1b, u2b, zb_⟩
-  change ika = 1 ∧ jka = 0 at hka_ij
-  change ikb = 0 ∧ jkb = 1 at hkb_ij
-  rcases hka_ij with ⟨rfl, rfl⟩
-  rcases hkb_ij with ⟨rfl, rfl⟩
-  have hka3 : (⟨1, 0, wa, u1a, u2a, za_⟩ : G6) ^ 3 ∈ K := K.pow_mem hkaK 3
-  have hgzK : gz ∈ K := by
-    have hcomm := sub_comm_mem K hka3 hkbK
-    have heq : ⁅(⟨1, 0, wa, u1a, u2a, za_⟩ : G6) ^ 3, (⟨0, 1, wb, u1b, u2b, zb_⟩ : G6)⁆ = gz := by
-      rw [commutatorElement_def]
-      apply G6.ext <;> simp only [pow_succ, pow_zero, one_mul, G6.mul_def, G6.inv_def, G6.mul, G6.inv, gz] <;>
-        (simp only [zero_add, add_zero, zero_mul, mul_zero, one_mul, mul_one,
-          zero_sub, sub_zero, neg_zero, one_pow, z3_a11, z3_a12, z3_a21, z3_a22,
-          z3_s11, z3_s21, z3_s12, z3_s22, z3_m22, z3_p22, z3_neg1, z3_neg2] <;>
-        rw [← sub_eq_zero] <;> (try ring_nf) <;>
-          (try simp only [zmod3_n3, zmod3_n6, zmod3_n9, zmod3_n12, zmod3_n15, zmod3_n18,
-            zmod3_n21, zmod3_n24, zmod3_n27, zmod3_n30, zmod3_n36, zmod3_n39, zmod3_n42, zmod3_n45, zmod3_n48,
-            mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]))
-    rwa [heq] at hcomm
-  set c2 := ⁅(⟨1, 0, wa, u1a, u2a, za_⟩ : G6), (⟨0, 1, wb, u1b, u2b, zb_⟩ : G6)⁆
-  have hc2K : c2 ∈ K := sub_comm_mem K hkaK hkbK
-  have hc2_coords : c2.i = 0 ∧ c2.j = 0 ∧ c2.w = 1 ∧ c2.u1 = 0 := by
-    dsimp [c2]
-    rw [commutatorElement_def]
-    simp only [G6.mul_def, G6.inv_def, G6.mul, G6.inv]
-    refine ⟨by ring, by ring, ?_, ?_⟩ <;>
-      (rw [← sub_eq_zero] <;> (try ring_nf) <;>
-        (try simp only [zmod3_n3, zmod3_n6, zmod3_n9, zmod3_n12,
-          mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]))
-  set c3 := ⁅c2, (⟨1, 0, wa, u1a, u2a, za_⟩ : G6)⁆
-  have hc3K : c3 ∈ K := sub_comm_mem K hc2K hkaK
-  have hc3_coords : c3.i = 0 ∧ c3.j = 0 ∧ c3.w = 0 ∧ c3.u1 = 0 ∧ c3.u2 = 1 := by
-    rcases hc2_coords with ⟨hi2, hj2, hw2, hu12⟩
-    dsimp [c3]
-    rw [commutatorElement_def]
-    simp only [G6.mul_def, G6.inv_def, G6.mul, G6.inv, hi2, hj2, hw2, hu12]
-    refine ⟨by ring, by ring, by ring, by ring, ?_⟩
-    rw [← sub_eq_zero]; (try ring_nf)
-    (try simp only [zmod3_n3, mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero])
-  have hgu2K : gu2 ∈ K := by
-    have hkill : c3 * gz ^ (-c3.z).val ∈ K := K.mul_mem hc3K (K.pow_mem hgzK _)
-    have heq : c3 * gz ^ (-c3.z).val = gu2 := by
-      rcases hc3_coords with ⟨hi3, hj3, hw3, hu13, hu23⟩
-      rw [pow_zmod_gz, mul_Z3_left _ _ ⟨hi3, hj3⟩ ⟨rfl, rfl⟩]
-      apply G6.ext <;> simp only [gu2, hi3, hj3, hw3, hu13, hu23] <;> ring
-    rwa [heq] at hkill
-  have hka3_coords : ((⟨1, 0, wa, u1a, u2a, za_⟩ : G6) ^ 3).i = 0 ∧
-      ((⟨1, 0, wa, u1a, u2a, za_⟩ : G6) ^ 3).j = 0 ∧
-      ((⟨1, 0, wa, u1a, u2a, za_⟩ : G6) ^ 3).w = 0 ∧
-      ((⟨1, 0, wa, u1a, u2a, za_⟩ : G6) ^ 3).u1 = 1 := by
-    simp only [pow_succ, pow_zero, one_mul, G6.mul_def, G6.mul]
-    refine ⟨?_, by ring, ?_, ?_⟩ <;>
-      (rw [← sub_eq_zero] <;> (try ring_nf) <;>
-        (try simp only [zmod3_n3, zmod3_n6, zmod3_n9, zmod3_n12, zmod3_n15, zmod3_n18,
-          zmod3_n21, zmod3_n24, mul_zero, zero_mul, neg_zero, add_zero, zero_add, sub_zero]))
-  have hgu1K : gu1 ∈ K := by
-    set ka3 := (⟨1, 0, wa, u1a, u2a, za_⟩ : G6) ^ 3
-    have hkill : ka3 * (gu2 ^ (-ka3.u2).val * gz ^ (-ka3.z).val) ∈ K :=
-      K.mul_mem hka3 (K.mul_mem (K.pow_mem hgu2K _) (K.pow_mem hgzK _))
-    have heq : ka3 * (gu2 ^ (-ka3.u2).val * gz ^ (-ka3.z).val) = gu1 := by
-      rcases hka3_coords with ⟨hi3, hj3, hw3, hu13⟩
-      have hprod : gu2 ^ (-ka3.u2).val * gz ^ (-ka3.z).val = ⟨0, 0, 0, 0, -ka3.u2, -ka3.z⟩ := by
-        rw [pow_zmod_gu2, pow_zmod_gz, mul_Z3_left _ _ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩]
-        apply G6.ext <;> dsimp <;> ring
-      rw [hprod, mul_Z3_left _ _ ⟨hi3, hj3⟩ ⟨rfl, rfl⟩]
-      apply G6.ext <;> simp only [gu1, hi3, hj3, hw3, hu13] <;> ring
-    rwa [heq] at hkill
-  have hgwK : gw ∈ K := by
-    have hkill : c2 * (gu2 ^ (-c2.u2).val * gz ^ (-c2.z).val) ∈ K :=
-      K.mul_mem hc2K (K.mul_mem (K.pow_mem hgu2K _) (K.pow_mem hgzK _))
-    have heq : c2 * (gu2 ^ (-c2.u2).val * gz ^ (-c2.z).val) = gw := by
-      rcases hc2_coords with ⟨hi2, hj2, hw2, hu12⟩
-      have hprod : gu2 ^ (-c2.u2).val * gz ^ (-c2.z).val = ⟨0, 0, 0, 0, -c2.u2, -c2.z⟩ := by
-        rw [pow_zmod_gu2, pow_zmod_gz, mul_Z3_left _ _ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩]
-        apply G6.ext <;> dsimp <;> ring
-      rw [hprod, mul_Z3_left _ _ ⟨hi2, hj2⟩ ⟨rfl, rfl⟩]
-      apply G6.ext <;> simp only [gw, hi2, hj2, hw2, hu12] <;> ring
-    rwa [heq] at hkill
-  exact hnot fun x hx => mem_closure_Z3 K hgwK hgu1K hgu2K hgzK hx
-
-lemma frattini_eq_Z3 : frattini G6 = Z3 := by
-  apply le_antisymm
-  · have h1 : frattini G6 ≤ Ha := frattini_le_coatom isCoatom_Ha
-    have h2 : frattini G6 ≤ Hb := frattini_le_coatom isCoatom_Hb
+def D : Subgroup G.{u} where
+  carrier := {x | x.i = 0 ∧ x.a = 0 ∧ x.c = 0}
+  one_mem' := by decide
+  mul_mem' := by
+    intro x y hx hy
+    obtain ⟨i,a,b,c,d,e⟩ := x
+    obtain ⟨j,A,B,C,D,E⟩ := y
+    change i = 0 ∧ a = 0 ∧ c = 0 at hx
+    change j = 0 ∧ A = 0 ∧ C = 0 at hy
+    obtain ⟨rfl,rfl,rfl⟩ := hx
+    obtain ⟨rfl,rfl,rfl⟩ := hy
+    change (product ⟨0,0,b,0,d,e⟩ ⟨0,0,B,0,D,E⟩).i = 0 ∧ (product ⟨0,0,b,0,d,e⟩ ⟨0,0,B,0,D,E⟩).a = 0 ∧ (product ⟨0,0,b,0,d,e⟩ ⟨0,0,B,0,D,E⟩).c = 0
+    simp [product, digit, binom, carry]
+  inv_mem' := by
     intro x hx
-    exact ⟨h1 hx, h2 hx⟩
-  · exact le_iInf₂ fun K hK => Z3_le_coatom K hK
+    obtain ⟨i,a,b,c,d,e⟩ := x
+    change i = 0 ∧ a = 0 ∧ c = 0 at hx
+    obtain ⟨rfl,rfl,rfl⟩ := hx
+    change (inverse ⟨0,0,b,0,d,e⟩).i = 0 ∧ (inverse ⟨0,0,b,0,d,e⟩).a = 0 ∧ (inverse ⟨0,0,b,0,d,e⟩).c = 0
+    simp [inverse, digit, binom, carry]
 
-lemma centralizer_frattini :
-    Subgroup.centralizer
-      (((Subgroup.center (frattini G6)).map (frattini G6).subtype : Subgroup G6) : Set G6) =
-        frattini G6 := by
-  rw [frattini_eq_Z3]
-  have hZ3_comm : ∀ x y : Z3, x * y = y * x := by
-    intro x y
-    apply Subtype.ext
-    rw [Subgroup.coe_mul, Subgroup.coe_mul, mul_Z3_left x.1 y.1 x.2 y.2, mul_Z3_left y.1 x.1 y.2 x.2]
-    apply G6.ext <;> dsimp <;> ring
-  have hcenter : Subgroup.center Z3 = ⊤ := by
-    rw [Subgroup.eq_top_iff']
-    intro x
-    rw [Subgroup.mem_center_iff]
+def L : Subgroup G.{u} where
+  carrier := {x | x.i = 0 ∧ x.a = 0 ∧ x.b = 0 ∧ x.c = 0}
+  one_mem' := by decide
+  mul_mem' := by
+    intro x y hx hy
+    obtain ⟨i,a,b,c,d,e⟩ := x
+    obtain ⟨j,A,B,C,D,E⟩ := y
+    change i = 0 ∧ a = 0 ∧ b = 0 ∧ c = 0 at hx
+    change j = 0 ∧ A = 0 ∧ B = 0 ∧ C = 0 at hy
+    obtain ⟨rfl,rfl,rfl,rfl⟩ := hx
+    obtain ⟨rfl,rfl,rfl,rfl⟩ := hy
+    change (product ⟨0,0,0,0,d,e⟩ ⟨0,0,0,0,D,E⟩).i = 0 ∧ (product ⟨0,0,0,0,d,e⟩ ⟨0,0,0,0,D,E⟩).a = 0 ∧ (product ⟨0,0,0,0,d,e⟩ ⟨0,0,0,0,D,E⟩).b = 0 ∧ (product ⟨0,0,0,0,d,e⟩ ⟨0,0,0,0,D,E⟩).c = 0
+    simp [product, digit, binom, carry]
+  inv_mem' := by
+    intro x hx
+    obtain ⟨i,a,b,c,d,e⟩ := x
+    change i = 0 ∧ a = 0 ∧ b = 0 ∧ c = 0 at hx
+    obtain ⟨rfl,rfl,rfl,rfl⟩ := hx
+    change (inverse ⟨0,0,0,0,d,e⟩).i = 0 ∧ (inverse ⟨0,0,0,0,d,e⟩).a = 0 ∧ (inverse ⟨0,0,0,0,d,e⟩).b = 0 ∧ (inverse ⟨0,0,0,0,d,e⟩).c = 0
+    simp [inverse, digit, binom, carry]
+
+def Z : Subgroup G.{u} where
+  carrier := {x | x.i = 0 ∧ x.a = 0 ∧ x.b = 0 ∧ x.c = 0 ∧ x.d = 0}
+  one_mem' := by decide
+  mul_mem' := by
+    intro x y hx hy
+    obtain ⟨i,a,b,c,d,e⟩ := x
+    obtain ⟨j,A,B,C,D,E⟩ := y
+    change i = 0 ∧ a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 at hx
+    change j = 0 ∧ A = 0 ∧ B = 0 ∧ C = 0 ∧ D = 0 at hy
+    obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := hx
+    obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := hy
+    change (product ⟨0,0,0,0,0,e⟩ ⟨0,0,0,0,0,E⟩).i = 0 ∧ (product ⟨0,0,0,0,0,e⟩ ⟨0,0,0,0,0,E⟩).a = 0 ∧ (product ⟨0,0,0,0,0,e⟩ ⟨0,0,0,0,0,E⟩).b = 0 ∧ (product ⟨0,0,0,0,0,e⟩ ⟨0,0,0,0,0,E⟩).c = 0 ∧ (product ⟨0,0,0,0,0,e⟩ ⟨0,0,0,0,0,E⟩).d = 0
+    simp [product, digit, binom, carry]
+  inv_mem' := by
+    intro x hx
+    obtain ⟨i,a,b,c,d,e⟩ := x
+    change i = 0 ∧ a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 at hx
+    obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := hx
+    change (inverse ⟨0,0,0,0,0,e⟩).i = 0 ∧ (inverse ⟨0,0,0,0,0,e⟩).a = 0 ∧ (inverse ⟨0,0,0,0,0,e⟩).b = 0 ∧ (inverse ⟨0,0,0,0,0,e⟩).c = 0 ∧ (inverse ⟨0,0,0,0,0,e⟩).d = 0
+    simp [inverse, digit, binom, carry]
+
+def F : Subgroup G.{u} where
+  carrier := {x | x.i = 0 ∧ x.a = 0}
+  one_mem' := by decide
+  mul_mem' := by
+    intro x y hx hy
+    obtain ⟨i,a,b,c,d,e⟩ := x
+    obtain ⟨j,A,B,C,D,E⟩ := y
+    change i = 0 ∧ a = 0 at hx
+    change j = 0 ∧ A = 0 at hy
+    obtain ⟨rfl,rfl⟩ := hx
+    obtain ⟨rfl,rfl⟩ := hy
+    change (product ⟨0,0,b,c,d,e⟩ ⟨0,0,B,C,D,E⟩).i = 0 ∧ (product ⟨0,0,b,c,d,e⟩ ⟨0,0,B,C,D,E⟩).a = 0
+    simp [product, digit, binom, carry]
+  inv_mem' := by
+    intro x hx
+    obtain ⟨i,a,b,c,d,e⟩ := x
+    change i = 0 ∧ a = 0 at hx
+    obtain ⟨rfl,rfl⟩ := hx
+    change (inverse ⟨0,0,b,c,d,e⟩).i = 0 ∧ (inverse ⟨0,0,b,c,d,e⟩).a = 0
+    simp [inverse, digit, binom, carry]
+
+def U : Subgroup G.{u} where
+  carrier := {x | x.i = 0 ∧ x.a = 0 ∧ x.b = 0}
+  one_mem' := by decide
+  mul_mem' := by
+    intro x y hx hy
+    obtain ⟨i,a,b,c,d,e⟩ := x
+    obtain ⟨j,A,B,C,D,E⟩ := y
+    change i = 0 ∧ a = 0 ∧ b = 0 at hx
+    change j = 0 ∧ A = 0 ∧ B = 0 at hy
+    obtain ⟨rfl,rfl,rfl⟩ := hx
+    obtain ⟨rfl,rfl,rfl⟩ := hy
+    change (product ⟨0,0,0,c,d,e⟩ ⟨0,0,0,C,D,E⟩).i = 0 ∧ (product ⟨0,0,0,c,d,e⟩ ⟨0,0,0,C,D,E⟩).a = 0 ∧ (product ⟨0,0,0,c,d,e⟩ ⟨0,0,0,C,D,E⟩).b = 0
+    simp [product, digit, binom, carry]
+  inv_mem' := by
+    intro x hx
+    obtain ⟨i,a,b,c,d,e⟩ := x
+    change i = 0 ∧ a = 0 ∧ b = 0 at hx
+    obtain ⟨rfl,rfl,rfl⟩ := hx
+    change (inverse ⟨0,0,0,c,d,e⟩).i = 0 ∧ (inverse ⟨0,0,0,c,d,e⟩).a = 0 ∧ (inverse ⟨0,0,0,c,d,e⟩).b = 0
+    simp [inverse, digit, binom, carry]
+
+theorem comm_D (x y : G.{u}) : ⁅x,y⁆ ∈ D := by
+  rw [comm_def]
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem comm_L (x y : G.{u}) (hx : x ∈ D) : ⁅x,y⁆ ∈ L := by
+  rw [comm_def]
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  change i = 0 ∧ a = 0 ∧ c = 0 at hx
+  obtain ⟨rfl,rfl,rfl⟩ := hx
+  obtain ⟨j,A,B,C,D,E⟩ := y
+  fin_cases j <;> simp [bracket, product, digit, binom, carry, L] <;> ring
+
+theorem comm_Z (x y : G.{u}) (hx : x ∈ U) : ⁅x,y⁆ ∈ Z := by
+  rw [comm_def]
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  change i = 0 ∧ a = 0 ∧ b = 0 at hx
+  obtain ⟨rfl,rfl,rfl⟩ := hx
+  obtain ⟨j,A,B,C,D,E⟩ := y
+  fin_cases j <;> simp [bracket, product, digit, binom, carry, Z] <;> ring
+
+theorem Z_comm (x y : G.{u}) (hx : x ∈ Z) : x * y = y * x := by
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  change i = 0 ∧ a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 at hx
+  obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := hx
+  obtain ⟨j,A,B,C,D,E⟩ := y
+  fin_cases j <;> simp [mul_def, product, digit, binom, carry, add_comm]
+
+theorem L_le_U : L ≤ U := fun _ h => ⟨h.1,h.2.1,h.2.2.1⟩
+
+theorem derived_le : commutator G.{u} ≤ D :=
+  Subgroup.commutator_le.mpr fun x _ y _ => comm_D x y
+
+theorem lower_two : (⊤ : Subgroup G.{u}).lowerCentralSeries 2 ≤ L :=
+  Subgroup.commutator_le.mpr fun x hx y _ => comm_L x y (derived_le hx)
+
+theorem lower_three : (⊤ : Subgroup G.{u}).lowerCentralSeries 3 ≤ Z :=
+  Subgroup.commutator_le.mpr fun x hx y _ => comm_Z x y (L_le_U (lower_two hx))
+
+theorem lower_four : (⊤ : Subgroup G.{u}).lowerCentralSeries 4 = ⊥ := by
+  apply le_antisymm _ bot_le
+  exact Subgroup.commutator_le.mpr fun x hx y _ =>
+    Subgroup.mem_bot.mpr (commutatorElement_eq_one_iff_mul_comm.mpr (Z_comm x y (lower_three hx)))
+
+theorem class_eq : Group.nilpotencyClass G.{u} = 4 := by
+  haveI : Group.IsNilpotent G.{u} := Subgroup.nilpotent_iff_lowerCentralSeries.mpr ⟨4, lower_four⟩
+  have hle := Subgroup.lowerCentralSeries_eq_bot_iff_nilpotencyClass_le.mp lower_four
+  have hn : ¬ Group.nilpotencyClass G.{u} ≤ 3 := by
+    intro h
+    have he := Subgroup.lowerCentralSeries_eq_bot_iff_nilpotencyClass_le.mpr h
+    have hm : ⁅⁅⁅f2.{u},f1.{u}⁆,f1.{u}⁆,f1.{u}⁆ ∈ (⊤ : Subgroup G.{u}).lowerCentralSeries 3 :=
+      commutator_mem_commutator
+        (commutator_mem_commutator
+          (commutator_mem_commutator (mem_top f2.{u}) (mem_top f1.{u})) (mem_top f1.{u})) (mem_top f1.{u})
+    rw [he, mem_bot] at hm
+    exact (by decide : ⁅⁅⁅f2.{u},f1.{u}⁆,f1.{u}⁆,f1.{u}⁆ ≠ 1) hm
+  omega
+
+theorem not_regular : ¬ OMA.S_mo_165301.HallRegularAt 3 G.{u} := by
+  intro h
+  obtain ⟨c, hc, he⟩ := h f1.{u} f2.{u}
+  have hD : c ∈ D := derived_le (commutator_mono le_top le_top hc)
+  rw [cube_of_first_zero c hD.1, mul_one] at he
+  exact (by decide : f1.{u} ^ 3 * f2.{u} ^ 3 ≠ (f1.{u} * f2.{u}) ^ 3) he
+
+theorem not_powerful : ¬ OMA.S_mo_165301.PowerfulAtOddPrime 3 G.{u} := by
+  intro h
+  have hU : closure (Set.range fun g : G.{u} => g ^ 3) ≤ U :=
+    (Subgroup.closure_le U).mpr (by rintro _ ⟨g,rfl⟩; exact cube_first g)
+  have hm : ⁅f2.{u},f1.{u}⁆ ∈ commutator G.{u} := commutator_mem_commutator (mem_top f2.{u}) (mem_top f1.{u})
+  have hu := hU (h hm)
+  exact (by decide : (⁅f2.{u},f1.{u}⁆ : G.{u}).b ≠ 0) hu.2.2
+
+theorem U_le_upper_two : U ≤ Subgroup.upperCentralSeries G.{u} 2 := by
+  intro x hx
+  apply Subgroup.mem_upperCentralSeries_succ_iff.mpr
+  intro y
+  rw [Subgroup.upperCentralSeries_one, mem_center_iff]
+  intro z
+  exact (Z_comm _ z (comm_Z x y hx)).symm
+
+theorem rejects_conclusion :
+    ¬ closure {g : G.{u} | g ∈ Subgroup.upperCentralSeries G.{u} 2 ∧ g ^ 3 = 1} ≤
+        (⊤ : Subgroup G.{u}).lowerCentralSeries 2 := by
+  intro h
+  have hf : f4.{u} ∈ Subgroup.upperCentralSeries G.{u} 2 := U_le_upper_two (show f4.{u} ∈ U from ⟨rfl,rfl,rfl⟩)
+  have hm := lower_two (h (subset_closure (show f4.{u} ∈ {g : G.{u} |
+      g ∈ Subgroup.upperCentralSeries G.{u} 2 ∧ g ^ 3 = 1} from ⟨hf, by decide⟩)))
+  exact (by decide : f4.{u}.c ≠ 0) hm.2.2.2
+
+theorem upper_two_eq : Subgroup.upperCentralSeries G.{u} 2 = U := by
+  refine le_antisymm (fun x hx => ?_) U_le_upper_two
+  have h (y : G.{u}) : ⁅x,y⁆ ∈ center G.{u} := by
+    rw [← Subgroup.upperCentralSeries_one]
+    exact Subgroup.mem_upperCentralSeries_succ_iff.mp hx y
+  have center_b (z : G.{u}) (hz : z ∈ center G.{u}) : z.b = 0 := by
+    have he := congrArg G.d (mem_center_iff.mp hz f1.{u})
+    have ha := congrArg G.b (mem_center_iff.mp hz f1.{u})
+    obtain ⟨i,a,b,c,d,e⟩ := z
+    fin_cases i <;> simp [mul_def, f1, product, digit, binom, carry] at ha he ⊢ <;>
+      exact he
+  have center_d (z : G.{u}) (hz : z ∈ center G.{u}) : z.d = 0 := by
+    have hb := center_b z hz
+    have he := congrArg G.e (mem_center_iff.mp hz f1.{u})
+    obtain ⟨i,a,b,c,d,e⟩ := z
+    change b = 0 at hb
+    subst b
+    fin_cases i <;> simpa [mul_def, f1, product, digit, binom, carry] using he
+  have hi := center_b _ (h f2.{u})
+  have ha := center_b _ (h f1.{u})
+  have hb := center_d _ (h f1.{u})
+  rw [comm_def] at hi ha hb
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  have hi' : i = 0 := by
+    fin_cases i
+    · rfl
+    · exact False.elim ((by decide : (-1 : ZMod 3) ≠ 0)
+        (by simpa [bracket, product, f2, digit, binom, carry] using hi))
+    · exact False.elim ((by decide : (-2 : ZMod 3) ≠ 0)
+        (by simpa [bracket, product, f2, digit, binom, carry] using hi))
+  subst i
+  have ha' : a = 0 := by simpa [bracket, product, f1, digit, binom, carry] using ha
+  subst a
+  have hb' : b = 0 := by simpa [bracket, product, f1, digit, binom, carry] using hb
+  exact ⟨rfl,rfl,hb'⟩
+
+theorem center_eq : center G.{u} = Z := by
+  apply le_antisymm _ (fun x hx => mem_center_iff.mpr fun y => (Z_comm x y hx).symm)
+  intro x hx
+  have hu : x ∈ U := by
+    rw [← upper_two_eq]
+    apply Subgroup.mem_upperCentralSeries_succ_iff.mpr
     intro y
-    exact hZ3_comm y x
-  have hmap : Subgroup.map Z3.subtype ⊤ = Z3 := by
-    ext y
-    constructor
-    · rintro ⟨x, _, rfl⟩; exact x.2
-    · intro hy; exact ⟨⟨y, hy⟩, Subgroup.mem_top _, rfl⟩
-  rw [hcenter, hmap]
-  apply le_antisymm
-  · intro x hx
-    rw [Subgroup.mem_centralizer_iff] at hx
-    have hxw : gw * x = x * gw := hx gw ⟨rfl, rfl⟩
-    have hxu1 : gu1 * x = x * gu1 := hx gu1 ⟨rfl, rfl⟩
-    rcases x with ⟨ix, jx, wx, u1x, u2x, zx⟩
-    change ix = 0 ∧ jx = 0
-    have h1 := congrArg G6.u2 hxw
-    have h2 := congrArg G6.z hxu1
-    simp only [gw, gu1, G6.mul_def, G6.mul] at h1 h2
-    have h1' : u2x + ix = u2x := by
-      simpa [zero_add, add_zero, zero_mul, mul_zero, one_mul, mul_one, zero_sub, sub_zero] using h1
-    have h2' : zx + jx = zx := by
-      simpa [zero_add, add_zero, zero_mul, mul_zero, one_mul, mul_one, zero_sub, sub_zero] using h2
-    exact ⟨add_left_cancel (by simpa using h1' : u2x + ix = u2x + 0),
-      add_left_cancel (by simpa using h2' : zx + jx = zx + 0)⟩
-  · intro x hx
-    rw [Subgroup.mem_centralizer_iff]
-    intro y hy
-    have := hZ3_comm ⟨y, hy⟩ ⟨x, hx⟩
-    exact congrArg Subtype.val this
+    rw [commutatorElement_eq_one_iff_mul_comm.mpr (mem_center_iff.mp hx y).symm]
+    exact one_mem _
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  change i = 0 ∧ a = 0 ∧ b = 0 at hu
+  obtain ⟨rfl,rfl,rfl⟩ := hu
+  have hc := congrArg G.e (mem_center_iff.mp hx f2.{u})
+  have hd := congrArg G.e (mem_center_iff.mp hx f1.{u})
+  simp [mul_def, product, f1, f2, digit, binom, carry] at hc hd
+  exact ⟨rfl,rfl,rfl,hc.resolve_left (by decide),hd⟩
 
-lemma Z2_quot_equiv :
-    Nonempty (((Subgroup.upperCentralSeries G6 2).map (QuotientGroup.mk' (Subgroup.center G6))) ≃*
+def projectUpper : U.{u} →* (Multiplicative (ZMod 3) × Multiplicative (ZMod 3)) where
+  toFun x := (Multiplicative.ofAdd x.val.c, Multiplicative.ofAdd x.val.d)
+  map_one' := rfl
+  map_mul' x y := by
+    obtain ⟨⟨i,a,b,c,d,e⟩, hx⟩ := x
+    obtain ⟨⟨j,A,B,C,D,E⟩, hy⟩ := y
+    change i = 0 ∧ a = 0 ∧ b = 0 at hx
+    change j = 0 ∧ A = 0 ∧ B = 0 at hy
+    obtain ⟨rfl,rfl,rfl⟩ := hx
+    obtain ⟨rfl,rfl,rfl⟩ := hy
+    apply Prod.ext
+    · change (product.{u} ⟨0,0,0,c,d,e⟩ ⟨0,0,0,C,D,E⟩).c = c + C
+      simp [product, carry]
+    · change (product.{u} ⟨0,0,0,c,d,e⟩ ⟨0,0,0,C,D,E⟩).d = d + D
+      simp [product, digit, binom]
+
+theorem upper_quotient :
+    Nonempty (((Subgroup.upperCentralSeries G.{u} 2).map (QuotientGroup.mk' (center G.{u}))) ≃*
       (Multiplicative (ZMod 3) × Multiplicative (ZMod 3))) := by
-  rw [ucs_two]
-  let q := QuotientGroup.mk' (Subgroup.center G6)
-  let π : Z2 →* Z2.map q :=
-    MonoidHom.codRestrict (q.comp Z2.subtype) (Z2.map q) fun x => Subgroup.mem_map_of_mem q x.2
-  have hπ_surj : Function.Surjective π := by
-    rintro ⟨y, hy⟩
-    obtain ⟨x, hx, rfl⟩ := Subgroup.mem_map.mp hy
-    exact ⟨⟨x, hx⟩, rfl⟩
-  let ψ : Z2 →* Multiplicative (ZMod 3) × Multiplicative (ZMod 3) :=
-    { toFun := fun x => (Multiplicative.ofAdd x.1.u1, Multiplicative.ofAdd x.1.u2)
-      map_one' := rfl
-      map_mul' := fun x y => by
-        have hx : x.1.i = 0 ∧ x.1.j = 0 := ⟨x.2.1, x.2.2.1⟩
-        have hy : y.1.i = 0 ∧ y.1.j = 0 := ⟨y.2.1, y.2.2.1⟩
-        have hmul := mul_Z3_left x.1 y.1 hx hy
-        ext <;> simp [Subgroup.coe_mul, hmul, ofAdd_add] }
-  have hψ_surj : Function.Surjective ψ := by
-    rintro ⟨a, b⟩
-    refine ⟨⟨⟨0, 0, 0, Multiplicative.toAdd a, Multiplicative.toAdd b, 0⟩, ⟨rfl, rfl, rfl⟩⟩, ?_⟩
-    rfl
-  have hker : π.ker = ψ.ker := by
+  rw [upper_two_eq]
+  let q := (QuotientGroup.mk' (center G.{u})).comp U.subtype
+  have hk : q.ker = projectUpper.ker := by
     ext x
-    rw [MonoidHom.mem_ker, MonoidHom.mem_ker, Subtype.ext_iff]
-    change QuotientGroup.mk' (Subgroup.center G6) x.1 = 1 ↔
-      (Multiplicative.ofAdd x.1.u1, Multiplicative.ofAdd x.1.u2) = (1, 1)
-    rw [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff, ← Subgroup.upperCentralSeries_one, ucs_one,
-      Prod.mk.injEq, ofAdd_eq_one, ofAdd_eq_one]
-    rcases x with ⟨⟨ix, jx, wx, u1x, u2x, zx⟩, hx⟩
-    change ix = 0 ∧ jx = 0 ∧ wx = 0 at hx
-    rcases hx with ⟨rfl, rfl, rfl⟩
-    change (⟨0, 0, 0, u1x, u2x, zx⟩ : G6) ∈ Z1 ↔ u1x = 0 ∧ u2x = 0
-    change (0 = 0 ∧ 0 = 0 ∧ 0 = 0 ∧ u1x = 0 ∧ u2x = 0) ↔ u1x = 0 ∧ u2x = 0
-    constructor
-    · intro h; exact ⟨h.2.2.2.1, h.2.2.2.2⟩
-    · intro h; exact ⟨rfl, rfl, rfl, h.1, h.2⟩
-  exact ⟨(QuotientGroup.quotientKerEquivOfSurjective π hπ_surj).symm.trans
-    ((QuotientGroup.quotientMulEquivOfEq hker).trans
-      (QuotientGroup.quotientKerEquivOfSurjective ψ hψ_surj))⟩
+    have hx : x.val.i = 0 ∧ x.val.a = 0 ∧ x.val.b = 0 := x.property
+    change QuotientGroup.mk' (center G.{u}) x.val = 1 ↔ projectUpper x = 1
+    rw [← MonoidHom.mem_ker, QuotientGroup.ker_mk', center_eq]
+    change (_ ∧ _ ∧ _ ∧ x.val.c = 0 ∧ x.val.d = 0) ↔ projectUpper x = 1
+    change (_ ∧ _ ∧ _ ∧ x.val.c = 0 ∧ x.val.d = 0) ↔ (x.val.c, x.val.d) = (0,0)
+    simp [hx, Prod.ext_iff]
+  have hs : Function.Surjective projectUpper := by
+    rintro ⟨c,d⟩
+    exact ⟨⟨⟨0,0,0,c.toAdd,d.toAdd,0⟩,rfl,rfl,rfl⟩,rfl⟩
+  have hr : q.range = U.map (QuotientGroup.mk' (center G.{u})) := by
+    simp only [q, MonoidHom.range_comp, Subgroup.range_subtype]
+  rw [← hr]
+  exact ⟨(QuotientGroup.quotientKerEquivRange q).symm.trans
+    ((QuotientGroup.quotientMulEquivOfEq hk).trans
+      (QuotientGroup.quotientKerEquivOfSurjective projectUpper hs))⟩
 
-end OMA.P_mo_165301
+theorem coordinate_powers (j : Fin 3) :
+    f1.{u} ^ j.val = ⟨j,0,0,0,0,0⟩ ∧
+    f2.{u} ^ j.val = ⟨0,j,0,0,0,0⟩ ∧
+    f3.{u} ^ j.val = ⟨0,0,j,0,0,0⟩ ∧
+    f4.{u} ^ j.val = ⟨0,0,0,j,0,0⟩ ∧
+    f5.{u} ^ j.val = ⟨0,0,0,0,j,0⟩ ∧
+    f6.{u} ^ j.val = ⟨0,0,0,0,0,j⟩ := by
+  fin_cases j <;> decide
+
+theorem normal_form (x : G.{u}) :
+    f1.{u} ^ x.i.val * f2.{u} ^ x.a.val * f3.{u} ^ x.b.val * f4.{u} ^ x.c.val *
+      f5.{u} ^ x.d.val * f6.{u} ^ x.e.val = x := by
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  have h2 : f2.{u} ^ a.val = ⟨0,a,0,0,0,0⟩ := (coordinate_powers a).2.1
+  have h3 : f3.{u} ^ b.val = ⟨0,0,b,0,0,0⟩ := (coordinate_powers b).2.2.1
+  have h4 : f4.{u} ^ c.val = ⟨0,0,0,c,0,0⟩ := (coordinate_powers c).2.2.2.1
+  have h5 : f5.{u} ^ d.val = ⟨0,0,0,0,d,0⟩ := (coordinate_powers d).2.2.2.2.1
+  have h6 : f6.{u} ^ e.val = ⟨0,0,0,0,0,e⟩ := (coordinate_powers e).2.2.2.2.2
+  change f1.{u} ^ i.val * f2.{u} ^ a.val * f3.{u} ^ b.val * f4.{u} ^ c.val *
+    f5.{u} ^ d.val * f6.{u} ^ e.val = _
+  rw [(coordinate_powers i).1, h2, h3, h4, h5, h6]
+  fin_cases i <;> simp [mul_def, product, carry, digit, binom]
+
+theorem rank_eq : Group.rank G.{u} = 2 := by
+  let s : Finset G.{u} := {f1.{u},f2.{u}}
+  let K := closure (s : Set G.{u})
+  have h1 : f1.{u} ∈ K := subset_closure (by simp [s])
+  have h2 : f2.{u} ∈ K := subset_closure (by simp [s])
+  have cm (x y : G.{u}) (hx : x ∈ K) (hy : y ∈ K) : ⁅x,y⁆ ∈ K :=
+    K.commutator_le_self (commutator_mem_commutator hx hy)
+  have h4 : f4.{u} ∈ K := (by decide : f1.{u} ^ 3 = f4.{u}) ▸ K.pow_mem h1 3
+  have t := cm f2.{u} f1.{u} h2 h1
+  have u := cm _ f1.{u} t h1
+  have v := cm _ f1.{u} u h1
+  have h6 : f6.{u} ∈ K := (by decide : ⁅⁅⁅f2.{u},f1.{u}⁆,f1.{u}⁆,f1.{u}⁆ = f6.{u}) ▸ v
+  have h5 : f5.{u} ∈ K := (by decide : ⁅⁅f2.{u},f1.{u}⁆,f1.{u}⁆ * f6.{u}⁻¹ = f5.{u}) ▸ K.mul_mem u (K.inv_mem h6)
+  have h3 : f3.{u} ∈ K := (by decide : ⁅f2.{u},f1.{u}⁆ * f5.{u} * f6.{u}⁻¹ = f3.{u}) ▸
+    K.mul_mem (K.mul_mem t h5) (K.inv_mem h6)
+  have full : K = ⊤ := by
+    apply top_unique
+    intro x _
+    rw [← normal_form x]
+    exact K.mul_mem (K.mul_mem (K.mul_mem (K.mul_mem (K.mul_mem (K.pow_mem h1 _) (K.pow_mem h2 _))
+      (K.pow_mem h3 _)) (K.pow_mem h4 _)) (K.pow_mem h5 _)) (K.pow_mem h6 _)
+  have hle := Group.rank_le full
+  have hs : s.card = 2 := by decide
+  rw [hs] at hle
+  have hn : Group.rank G.{u} ≠ 0 := by
+    intro h
+    exact (by decide : f1.{u} ≠ f2.{u}) ((Group.rank_eq_zero_iff.mp h).allEq f1.{u} f2.{u})
+  have hn' : Group.rank G.{u} ≠ 1 := by
+    intro h
+    obtain ⟨S,hS,hgen⟩ := Group.rank_spec G.{u}
+    rw [h, Finset.card_eq_one] at hS
+    obtain ⟨g,rfl⟩ := hS
+    letI hc : IsCyclic G.{u} := isCyclic_iff_exists_zpowers_eq_top.mpr ⟨g, by
+      rw [zpowers_eq_closure]
+      simpa using hgen⟩
+    exact (by decide : f1.{u} * f2.{u} ≠ f2.{u} * f1.{u}) (IsMulCommutative.is_comm.comm f1.{u} f2.{u})
+  omega
+
+theorem F_comm (x y : G.{u}) (hx : x ∈ F) (hy : y ∈ F) : x * y = y * x := by
+  obtain ⟨i,a,b,c,d,e⟩ := x
+  obtain ⟨j,A,B,C,D,E⟩ := y
+  change i = 0 ∧ a = 0 at hx
+  change j = 0 ∧ A = 0 at hy
+  obtain ⟨rfl,rfl⟩ := hx
+  obtain ⟨rfl,rfl⟩ := hy
+  simp [mul_def, product, carry, digit, binom, add_comm]
+
+theorem F_centralizer : centralizer (F : Set G.{u}) = F := by
+  refine le_antisymm (fun x hx => ?_) (fun x hx => ?_)
+  · rw [mem_centralizer_iff] at hx
+    have hd := congrArg G.d (hx f3.{u} (show f3.{u} ∈ F from ⟨rfl,rfl⟩))
+    have he := congrArg G.e (hx f4.{u} (show f4.{u} ∈ F from ⟨rfl,rfl⟩))
+    obtain ⟨i,a,b,c,d,e⟩ := x
+    have hi : i = 0 := by
+      fin_cases i
+      · rfl
+      · exact False.elim ((by decide : (1 : ZMod 3) ≠ 0)
+          (by simpa [mul_def, product, f3, carry, digit, binom] using hd))
+      · exact False.elim ((by decide : (2 : ZMod 3) ≠ 0)
+          (by simpa [mul_def, product, f3, carry, digit, binom] using hd))
+    subst i
+    refine ⟨rfl, ?_⟩
+    have hz : (2 : ZMod 3) * a = 0 := by
+      simpa [mul_def, product, f4, carry, digit, binom] using he
+    exact (mul_eq_zero.mp hz).resolve_left (by decide)
+  · exact mem_centralizer_iff.mpr fun y hy => F_comm y x hy hx
+
+def firstCoordinate : G.{u} →* Multiplicative (ZMod 3) where
+  toFun x := Multiplicative.ofAdd x.i
+  map_one' := rfl
+  map_mul' _ _ := rfl
+
+def secondCoordinate : G.{u} →* Multiplicative (ZMod 3) where
+  toFun x := Multiplicative.ofAdd x.a
+  map_one' := rfl
+  map_mul' _ _ := rfl
+
+theorem frattini_le_F : frattini G.{u} ≤ F := by
+  haveI : Fact (Nat.card (Multiplicative (ZMod 3))).Prime := ⟨by
+    change (Nat.card (ZMod 3)).Prime
+    rw [Nat.card_zmod]
+    exact Nat.prime_three⟩
+  have hb : IsCoatom (⊥ : Subgroup (Multiplicative (ZMod 3))) := by
+    refine ⟨bot_ne_top, fun K hK => ?_⟩
+    exact K.eq_bot_or_eq_top_of_prime_card.resolve_left (ne_of_gt hK)
+  have hi : Function.Surjective firstCoordinate :=
+    fun z => ⟨⟨z.toAdd,0,0,0,0,0⟩, rfl⟩
+  have ha : Function.Surjective secondCoordinate :=
+    fun z => ⟨⟨0,z.toAdd,0,0,0,0⟩, rfl⟩
+  intro x hx
+  have hxi := frattini_le_coatom (isCoatom_comap_of_surjective hi hb) hx
+  have hxa := frattini_le_coatom (isCoatom_comap_of_surjective ha hb) hx
+  change firstCoordinate x ∈ (⊥ : Subgroup (Multiplicative (ZMod 3))) at hxi
+  change secondCoordinate x ∈ (⊥ : Subgroup (Multiplicative (ZMod 3))) at hxa
+  exact ⟨Subgroup.mem_bot.mp hxi, Subgroup.mem_bot.mp hxa⟩
+
+theorem F_le_maximal (M : Subgroup G.{u}) (hM : IsCoatom M) : F ≤ M := by
+  letI : Group.IsNilpotent G.{u} := Subgroup.nilpotent_iff_lowerCentralSeries.mpr ⟨4, lower_four⟩
+  letI : M.Normal := NormalizerCondition.normal_of_coatom M
+    Group.normalizerCondition_of_isNilpotent hM
+  let q := QuotientGroup.mk' M
+  have qsurj : Function.Surjective q := QuotientGroup.mk'_surjective M
+  have qker : q.ker = M := QuotientGroup.ker_mk' M
+  haveI : Nontrivial (G.{u} ⧸ M) := not_subsingleton_iff_nontrivial.mp fun h =>
+    hM.1 (QuotientGroup.subgroup_eq_top_of_subsingleton M h)
+  letI : IsSimpleGroup (G.{u} ⧸ M) := by
+    constructor
+    intro N _
+    have hl : M ≤ N.comap q := (le_of_eq qker.symm).trans (N.ker_le_comap q)
+    rcases eq_or_lt_of_le hl with he | ht
+    · left
+      apply comap_injective qsurj
+      rw [← he]
+      ext x
+      exact (QuotientGroup.eq_one_iff x).symm.trans Subgroup.mem_bot.symm
+    · right
+      apply comap_injective qsurj
+      rw [comap_top]
+      exact hM.2 _ ht
+  have hprime : (Nat.card (G.{u} ⧸ M)).Prime := IsSimpleGroup.prime_card
+  have hdvd := Subgroup.card_quotient_dvd_card M
+  rw [card] at hdvd
+  have hcard := Nat.prime_eq_prime_of_dvd_pow hprime Nat.prime_three hdvd
+  have hcomm (x y : G.{u}) : ⁅x,y⁆ ∈ M := by
+    apply (QuotientGroup.eq_one_iff _).mp
+    change q ⁅x,y⁆ = 1
+    rw [map_commutatorElement]
+    exact commutatorElement_eq_one_iff_mul_comm.mpr (mul_comm _ _)
+  have h4 : f4.{u} ∈ M := by
+    rw [← (show f1.{u} ^ 3 = f4.{u} by decide)]
+    apply (QuotientGroup.eq_one_iff _).mp
+    change q (f1.{u} ^ 3) = 1
+    rw [map_pow, ← hcard]
+    exact pow_card_eq_one'
+  have h6 : f6.{u} ∈ M := (by decide : ⁅⁅⁅f2.{u},f1.{u}⁆,f1.{u}⁆,f1.{u}⁆ = f6.{u}) ▸ hcomm _ _
+  have h5 : f5.{u} ∈ M := (by decide : ⁅⁅f2.{u},f1.{u}⁆,f1.{u}⁆ * f6.{u}⁻¹ = f5.{u}) ▸
+    M.mul_mem (hcomm _ _) (M.inv_mem h6)
+  have h3 : f3.{u} ∈ M := (by decide : ⁅f2.{u},f1.{u}⁆ * f5.{u} * f6.{u}⁻¹ = f3.{u}) ▸
+    M.mul_mem (M.mul_mem (hcomm _ _) h5) (M.inv_mem h6)
+  intro x hx
+  have hform := normal_form x
+  have hx' : x.i = 0 ∧ x.a = 0 := hx
+  rw [hx'.1, hx'.2] at hform
+  simp at hform
+  rw [← hform]
+  exact M.mul_mem (M.mul_mem (M.mul_mem (M.pow_mem h3 _) (M.pow_mem h4 _))
+    (M.pow_mem h5 _)) (M.pow_mem h6 _)
+
+theorem frattini_eq : frattini G.{u} = F := by
+  refine le_antisymm frattini_le_F ?_
+  simp only [frattini, Order.radical, le_iInf_iff, Set.mem_ofPred_eq]
+  exact F_le_maximal
+
+theorem frattini_centralizer (he : frattini G.{u} = F) :
+    centralizer (((center (frattini G.{u})).map (frattini G.{u}).subtype : Subgroup G.{u}) : Set G.{u}) =
+      frattini G.{u} := by
+  rw [he]
+  have ht : center F = ⊤ := by
+    apply top_unique
+    exact fun x _ => mem_center_iff.mpr fun y =>
+      Subtype.ext (F_comm y.val x.val y.property x.property)
+  rw [ht, ← MonoidHom.range_eq_map, Subgroup.range_subtype, F_centralizer]
+
+end Mo165301
 
 theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_165301.main) := by
-  intro hmain
-  let G := ULift OMA.P_mo_165301.G6
-  let e : G ≃* OMA.P_mo_165301.G6 := MulEquiv.ulift
-  have hcard : Nat.card G = 3 ^ 6 := (Nat.card_congr Equiv.ulift).trans OMA.P_mo_165301.card_G6
-  have hrank : Group.rank G = 2 := (Group.rank_congr e).trans OMA.P_mo_165301.rank_G6
-  have hucs4 : Subgroup.upperCentralSeries G 4 = ⊤ := by
-    rw [← Subgroup.comap_upperCentralSeries e 4, OMA.P_mo_165301.ucs_four, Subgroup.comap_top]
-  have hucs3 : Subgroup.upperCentralSeries G 3 = OMA.P_mo_165301.Z3.comap e.toMonoidHom := by
-    rw [← Subgroup.comap_upperCentralSeries e 3, OMA.P_mo_165301.ucs_three]
-    rfl
-  have hnilp : Group.nilpotencyClass G + 2 = 6 := by
-    haveI : Group.IsNilpotent G := ⟨4, hucs4⟩
-    have hle : Group.nilpotencyClass G ≤ 4 :=
-      Subgroup.upperCentralSeries_eq_top_iff_nilpotencyClass_le.mp hucs4
-    have hgt : ¬ Group.nilpotencyClass G ≤ 3 := by
-      intro h3
-      have ht := Subgroup.upperCentralSeries_eq_top_iff_nilpotencyClass_le.mpr h3
-      rw [hucs3] at ht
-      have ha : (⟨OMA.P_mo_165301.ga⟩ : G) ∈ OMA.P_mo_165301.Z3.comap e.toMonoidHom :=
-        ht ▸ Subgroup.mem_top _
-      have ha1 : OMA.P_mo_165301.ga.i = 0 := ha.1
-      exact absurd ha1 (by decide)
-    omega
-  have hnotreg : ¬ OMA.S_mo_165301.HallRegularAt 3 G := by
-    intro h
-    apply OMA.P_mo_165301.not_hallRegular
-    intro a b
-    obtain ⟨c, hc, heq⟩ := h ⟨a⟩ ⟨b⟩
-    have hsub : Subgroup.closure ({⟨a⟩, ⟨b⟩} : Set G) ≤
-        (Subgroup.closure ({a, b} : Set OMA.P_mo_165301.G6)).comap e.toMonoidHom := by
-      rw [Subgroup.closure_le]
-      rintro x (rfl | rfl)
-      · exact Subgroup.subset_closure (Or.inl rfl)
-      · exact Subgroup.subset_closure (Or.inr rfl)
-    have hcomm_sub : ⁅Subgroup.closure ({⟨a⟩, ⟨b⟩} : Set G), Subgroup.closure ({⟨a⟩, ⟨b⟩} : Set G)⁆ ≤
-        ⁅Subgroup.closure ({a, b} : Set OMA.P_mo_165301.G6),
-          Subgroup.closure ({a, b} : Set OMA.P_mo_165301.G6)⁆.comap e.toMonoidHom := by
-      rw [Subgroup.commutator_le]
-      intro x hx y hy
-      exact Subgroup.commutator_mem_commutator (hsub hx) (hsub hy)
-    exact ⟨c.down, hcomm_sub hc, congrArg ULift.down heq⟩
-  have hnotpow : ¬ OMA.S_mo_165301.PowerfulAtOddPrime 3 G := by
-    intro h
-    apply OMA.P_mo_165301.not_powerful
-    change ⁅(⊤ : Subgroup OMA.P_mo_165301.G6), ⊤⁆ ≤ _
-    rw [Subgroup.commutator_le]
-    intro x _ y _
-    have hsub : Subgroup.closure (Set.range fun g : G => g ^ 3) ≤
-        (Subgroup.closure (Set.range fun g : OMA.P_mo_165301.G6 => g ^ 3)).comap e.toMonoidHom := by
-      rw [Subgroup.closure_le]
-      rintro _ ⟨g, rfl⟩
-      exact Subgroup.subset_closure ⟨g.down, rfl⟩
-    have hxy : ⁅(⟨x⟩ : G), ⟨y⟩⁆ ∈ commutator G :=
-      Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
-    exact hsub (h hxy)
-  have hfrat : frattini G = OMA.P_mo_165301.Z3.comap e.toMonoidHom := by
-    rw [← OMA.P_mo_165301.frattini_eq_Z3]
-    apply le_antisymm
-    · exact frattini_le_comap_frattini_of_surjective e.surjective
-    · refine le_iInf₂ fun K hK => ?_
-      have hco : IsCoatom (K.map e.toMonoidHom) := by
-        refine ⟨?_, ?_⟩
-        · intro htop
-          apply hK.1
-          rw [Subgroup.eq_top_iff']
-          intro x
-          have : e x ∈ K.map e.toMonoidHom := htop ▸ Subgroup.mem_top _
-          obtain ⟨y, hyK, hyx⟩ := Subgroup.mem_map.mp this
-          rwa [← e.injective hyx]
-        · intro M hlt
-          have hlt' : K < M.comap e.toMonoidHom := by
-            refine lt_of_le_of_ne (fun x hx => hlt.le (Subgroup.mem_map_of_mem _ hx)) fun heq => hlt.ne ?_
-            ext y
-            constructor
-            · rintro ⟨x, hxK, rfl⟩
-              rw [heq] at hxK
-              exact hxK
-            · intro hyM
-              refine Subgroup.mem_map.mpr ⟨e.symm y, ?_, by simp⟩
-              rw [heq]
-              change e (e.symm y) ∈ M
-              simpa using hyM
-          have htop' := hK.2 _ hlt'
-          rw [Subgroup.eq_top_iff']
-          intro y
-          have : e.symm y ∈ M.comap e.toMonoidHom := htop' ▸ Subgroup.mem_top _
-          change e (e.symm y) ∈ M at this
-          simpa using this
-      have hle := frattini_le_coatom hco
-      intro x hx
-      obtain ⟨y, hyK, hyx⟩ := Subgroup.mem_map.mp (hle hx)
-      rwa [← e.injective hyx]
-  have hcent : Subgroup.centralizer
-      (((Subgroup.center (frattini G)).map (frattini G).subtype : Subgroup G) : Set G) =
-        frattini G := by
-    rw [hfrat]
-    have hZ3u_comm : ∀ x y : OMA.P_mo_165301.Z3.comap e.toMonoidHom, x * y = y * x := by
-      intro x y
-      apply Subtype.ext
-      apply e.injective
-      change x.1.down * y.1.down = y.1.down * x.1.down
-      rw [OMA.P_mo_165301.mul_Z3_left x.1.down y.1.down x.2 y.2,
-        OMA.P_mo_165301.mul_Z3_left y.1.down x.1.down y.2 x.2]
-      apply OMA.P_mo_165301.G6.ext <;> dsimp <;> ring
-    have hcenter : Subgroup.center (OMA.P_mo_165301.Z3.comap e.toMonoidHom) = ⊤ := by
-      rw [Subgroup.eq_top_iff']
-      intro x
-      rw [Subgroup.mem_center_iff]
-      intro y
-      exact hZ3u_comm y x
-    have hmap : Subgroup.map (OMA.P_mo_165301.Z3.comap e.toMonoidHom).subtype ⊤ =
-        OMA.P_mo_165301.Z3.comap e.toMonoidHom := by
-      ext y
-      constructor
-      · rintro ⟨x, _, rfl⟩; exact x.2
-      · intro hy; exact ⟨⟨y, hy⟩, Subgroup.mem_top _, rfl⟩
-    rw [hcenter, hmap]
-    apply le_antisymm
-    · intro x hx
-      rw [Subgroup.mem_centralizer_iff] at hx
-      have hxw : (⟨OMA.P_mo_165301.gw⟩ : G) * x = x * ⟨OMA.P_mo_165301.gw⟩ :=
-        hx ⟨OMA.P_mo_165301.gw⟩ ⟨rfl, rfl⟩
-      have hxu1 : (⟨OMA.P_mo_165301.gu1⟩ : G) * x = x * ⟨OMA.P_mo_165301.gu1⟩ :=
-        hx ⟨OMA.P_mo_165301.gu1⟩ ⟨rfl, rfl⟩
-      have hxw' : OMA.P_mo_165301.gw * x.down = x.down * OMA.P_mo_165301.gw := congrArg ULift.down hxw
-      have hxu1' : OMA.P_mo_165301.gu1 * x.down = x.down * OMA.P_mo_165301.gu1 := congrArg ULift.down hxu1
-      rcases x with ⟨⟨ix, jx, wx, u1x, u2x, zx⟩⟩
-      change ix = 0 ∧ jx = 0
-      have h1 := congrArg OMA.P_mo_165301.G6.u2 hxw'
-      have h2 := congrArg OMA.P_mo_165301.G6.z hxu1'
-      simp only [OMA.P_mo_165301.gw, OMA.P_mo_165301.gu1,
-        OMA.P_mo_165301.G6.mul_def, OMA.P_mo_165301.G6.mul] at h1 h2
-      have h1' : u2x + ix = u2x := by
-        simpa [zero_add, add_zero, zero_mul, mul_zero, one_mul, mul_one, zero_sub, sub_zero] using h1
-      have h2' : zx + jx = zx := by
-        simpa [zero_add, add_zero, zero_mul, mul_zero, one_mul, mul_one, zero_sub, sub_zero] using h2
-      exact ⟨add_left_cancel (by simpa using h1' : u2x + ix = u2x + 0),
-        add_left_cancel (by simpa using h2' : zx + jx = zx + 0)⟩
-    · intro x hx
-      rw [Subgroup.mem_centralizer_iff]
-      intro y hy
-      exact congrArg Subtype.val (hZ3u_comm ⟨y, hy⟩ ⟨x, hx⟩)
-  have hZ2q : Nonempty (((Subgroup.upperCentralSeries G 2).map (QuotientGroup.mk' (Subgroup.center G))) ≃*
-      (Multiplicative (ZMod 3) × Multiplicative (ZMod 3))) := by
-    obtain ⟨eqv2⟩ := OMA.P_mo_165301.Z2_quot_equiv
-    have hcenter_map : (Subgroup.center G).map e.toMonoidHom = Subgroup.center OMA.P_mo_165301.G6 := by
-      ext y
-      simp only [Subgroup.mem_map, Subgroup.mem_center_iff]
-      constructor
-      · rintro ⟨x, hx, rfl⟩ z
-        exact congrArg ULift.down (hx ⟨z⟩)
-      · intro hy
-        refine ⟨⟨y⟩, fun z => ?_, rfl⟩
-        apply e.injective
-        exact hy z.down
-    let eqvQ : (G ⧸ Subgroup.center G) ≃* (OMA.P_mo_165301.G6 ⧸ Subgroup.center OMA.P_mo_165301.G6) :=
-      QuotientGroup.congr (Subgroup.center G) (Subgroup.center OMA.P_mo_165301.G6) e hcenter_map
-    have hmap_ucs : ((Subgroup.upperCentralSeries G 2).map (QuotientGroup.mk' (Subgroup.center G))).map
-        eqvQ.toMonoidHom =
-        (Subgroup.upperCentralSeries OMA.P_mo_165301.G6 2).map
-          (QuotientGroup.mk' (Subgroup.center OMA.P_mo_165301.G6)) := by
-      ext y
-      simp only [Subgroup.mem_map]
-      constructor
-      · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-        refine ⟨x.down, ?_, ?_⟩
-        · rw [← Subgroup.comap_upperCentralSeries e 2] at hx
-          exact hx
-        · exact (QuotientGroup.congr_mk' _ _ e hcenter_map x).symm
-      · rintro ⟨x, hx, rfl⟩
-        refine ⟨QuotientGroup.mk' (Subgroup.center G) ⟨x⟩, ⟨⟨x⟩, ?_, rfl⟩, ?_⟩
-        · rw [← Subgroup.comap_upperCentralSeries e 2]
-          exact hx
-        · exact QuotientGroup.congr_mk' _ _ e hcenter_map ⟨x⟩
-    exact ⟨((MulEquiv.subgroupMap eqvQ _).trans (MulEquiv.subgroupCongr hmap_ucs)).trans eqv2⟩
-  have h := hmain 3 6 (by norm_num) (by decide) G hcard hrank hnilp hnotreg hnotpow hcent hZ2q
-  have hle : (⟨OMA.P_mo_165301.gu1⟩ : G) ∈ (⊤ : Subgroup G).lowerCentralSeries 2 := by
-    apply h.1
-    apply Subgroup.subset_closure
-    refine ⟨?_, by apply e.injective; decide⟩
-    rw [← Subgroup.comap_upperCentralSeries e 2, OMA.P_mo_165301.ucs_two]
-    exact ⟨rfl, rfl, rfl⟩
-  have hle1 : (⊤ : Subgroup G).lowerCentralSeries 2 ≤ (⊤ : Subgroup G).lowerCentralSeries 1 := by
-    rw [Subgroup.lowerCentralSeries_succ, Subgroup.top_lowerCentralSeries_one]
-    exact Subgroup.commutator_le_left (commutator G) ⊤
-  have hK : (⟨OMA.P_mo_165301.gu1⟩ : G) ∈ OMA.P_mo_165301.Kcomm.comap e.toMonoidHom := by
-    have hcomm : (⟨OMA.P_mo_165301.gu1⟩ : G) ∈ commutator G := hle1 hle
-    have hcK : commutator G ≤ OMA.P_mo_165301.Kcomm.comap e.toMonoidHom := by
-      change ⁅(⊤ : Subgroup G), ⊤⁆ ≤ _
-      rw [Subgroup.commutator_le]
-      intro x _ y _
-      exact OMA.P_mo_165301.comm_mem_Kcomm x.down y.down
-    exact hcK hcomm
-  have hK' : OMA.P_mo_165301.gu1.u1 = 0 := hK.2.2
-  exact absurd hK' (by decide)
+  intro h
+  exact Mo165301.rejects_conclusion
+    (h 3 6 (by decide) (by decide) Mo165301.G Mo165301.card Mo165301.rank_eq
+      (by rw [Mo165301.class_eq]) Mo165301.not_regular Mo165301.not_powerful
+      (Mo165301.frattini_centralizer Mo165301.frattini_eq) Mo165301.upper_quotient).1

@@ -1964,7 +1964,7 @@ took_late() {  # $1 the main just fetched: every remembered push that is on it, 
     done
     unset "TRIED_C[$k]" "TRIED_I[$k]"
     (( n )) || continue
-    MERGED=$c; any_landed=1; github_up=1
+    MERGED=$c; any_landed=1; github_up=1; gap_waits=0; yield_waits=0   # (a push: its gap and turn again, as after one answered)
     [[ -z ${BATCH_PUSH_STAMP:-} ]] || date +%s > "$BATCH_PUSH_STAMP"
     log "landed $n files in $c (found on main: the push's answer was lost)"
   done
@@ -2059,7 +2059,10 @@ land_accepted() {
 [[ $SPLIT != work ]] || split_forbidden "a landing was about to start"
 has_accepted=0; for (( i = 0; i < N; i++ )); do [[ ${VERDICT[$i]} == accepted && -z ${LANDED_AT[$i]:-} ]] && has_accepted=1; done
 if (( has_accepted )); then
-  ttries=0; races=0; yield_waits=0; Q=(); S=(); PENDING=(); KEPT_BEFORE=()
+  # (the push gap's 40 waits, and the merger's turn's 90, are per landing (one wave), not per claim, and the gap's start
+  # again after each push: once used up, every later push of the claim went with no gap at all, 9 Dec
+  # 11:48:23-11:49:21Z: 7 single-file pushes in 58 s)
+  ttries=0; races=0; yield_waits=0; gap_waits=0; Q=(); S=(); PENDING=(); KEPT_BEFORE=()
   g0=""
   for (( i = 0; i < N; i++ )); do
     [[ ${VERDICT[$i]} == accepted && -z ${LANDED_AT[$i]:-} ]] || continue
@@ -2137,6 +2140,7 @@ if (( has_accepted )); then
       drop_head; requeue_postponed
       [[ -z ${BATCH_PUSH_STAMP:-} ]] || date +%s > "$BATCH_PUSH_STAMP"
       log "landed ${#LANDED[@]} files in $C"
+      gap_waits=0; yield_waits=0   # (the next landing waits its gap and turn again: past a cap, one push, never a burst)
       continue
     fi
     if lu_over; then   # (cut at the time kept: not a refusal, nothing counted; it may still land: found on main later)

@@ -208,13 +208,15 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
       st("SELECT id FROM oma_desk_leases WHERE handle = ? AND problem_id = ? AND status = 'active' LIMIT 1", handle, problem),
     );
     if (sol.length) return { error: "already_solved" };
-    if (Number(liveN[0]?.n ?? 0) >= 10) return { error: "too_many_leases", limit: 10 };
-    if (ip && Number(recent[0]?.n ?? 0) >= 30) return { error: "rate_limited", limit_per_minute: 30 };
+    // a lease the handle already holds on this problem is handed back first: asking again (a restarted client, the brief
+    // fetched anew) takes no new lease, so neither the 10-lease cap nor the claim rate refuses it
     if (have.length) {
       const id = String(have[0].id);
       await run("UPDATE oma_desk_leases SET beat_at = ? WHERE id = ?", now, id);
-      return { lease: id };
+      return { lease: id, held: true };   // held: the handout by kind skips it (lib/deskheld.ts)
     }
+    if (Number(liveN[0]?.n ?? 0) >= 10) return { error: "too_many_leases", limit: 10 };
+    if (ip && Number(recent[0]?.n ?? 0) >= 30) return { error: "rate_limited", limit_per_minute: 30 };
     const id = (opts.leaseId ?? (() => crypto.randomUUID()))();
     const agent = str(a.agent)?.slice(0, 64) ?? null;
     // The reads above and this insert are two round trips: claims sent at once would all pass the checks. So the insert
@@ -253,7 +255,7 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
       await run("UPDATE oma_desk_leases SET role = ? WHERE id = ?", role, lid);
     }
     return {
-      lease: lid, role, team: mates(live, lid), notes: notesOf(notes), last_note: lastOf(last),
+      lease: lid, ...(r.held ? { held: true } : {}), role, team: mates(live, lid), notes: notesOf(notes), last_note: lastOf(last),
       ...(withBoard ? { board: boardOf(board, live) } : {}),
     };
   };

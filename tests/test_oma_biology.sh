@@ -60,7 +60,9 @@ class H(BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path); q = dict(urllib.parse.parse_qsl(u.query))
         n = int(self.headers.get("Content-Length") or 0); sent = self.rfile.read(n).decode() if n else ""
         open(os.environ["MOCK_LOG"], "a").write(json.dumps({"method": self.command, "path": u.path, "q": q, "body": sent, "key": self.headers.get("X-Preview-Key")}) + "\n")
-        if u.path == "/api/desk/next":
+        if u.path == "/api/desk/next" and q.get("field") == "example-empty":   # an empty desk (app/api/desk/next)
+            body, code = json.dumps({"error": "nothing_matches", "hint": "EXAMPLE: no open biology problem matches"}), 404
+        elif u.path == "/api/desk/next":
             pid = q.get("problem") or (PID if q.get("kind") == "biology" or q.get("challenge") else None)
             body, code = (open(f"{T}/next-{pid}.json").read(), 200) if pid and os.path.exists(f"{T}/next-{pid}.json") else (json.dumps({"error": "not_found"}), 404)
             if code == 200 and (HAND or REV):   # what exists: the latest hand-offs and reviews (app/api/desk/next, existing)
@@ -152,6 +154,8 @@ check "  and nothing in the mathematics clone (no evidence/, no biology/)" "[ ! 
 check "next keeps the lease and the brief, as for mathematics" "[ -s .oma/leases/$PID ] && grep -q 'BIOLOGY PROBLEM' .oma/briefs/$PID.txt"
 check "next prints the contract and the next commands" "echo \"\$OUT\" | grep -q 'contract certified' && echo \"\$OUT\" | grep -q 'tools/oma.sh submit $PID'"
 check "without OMA_PREVIEW_KEY no preview key is sent" "! grep -q '\"key\": \"' '$MOCK_LOG'"
+check "an empty desk (nothing_matches) leaves .oma/desk_idle for tools/fleet.sh" "! bash tools/oma.sh next --kind biology --field example-empty > $T/e.txt 2>&1 && grep -q nothing_matches $T/e.txt && [ -s .oma/desk_idle ]"
+check "  and the next problem handed out removes it" "bash tools/oma.sh next --problem $PID > /dev/null 2>&1 && [ ! -e .oma/desk_idle ]"
 
 check "check refuses the untouched skeleton" "! bash tools/oma.sh check $PID > $T/c1.txt 2>&1"
 check "  and says why (claim.json)" "grep -q 'claim.json' $T/c1.txt"
@@ -198,6 +202,12 @@ check "a plain next sends no role and no model (as before)" "! grep -q '\"role\"
 OUT=$(bash tools/oma.sh next --problem $LEANPID --role formalizer --model "gemini neon" 2>&1)
 check "next --role --model passes both to the desk" "grep '/api/desk/next' '$MOCK_LOG' | tail -1 | grep -q '\"role\": \"formalizer\"' && grep '/api/desk/next' '$MOCK_LOG' | tail -1 | grep -q '\"model\": \"gemini neon\"'"
 check "  and prints the declared role and the suggested roles" "echo \"\$OUT\" | grep -q 'TEAM ROLE   formalizer' && echo \"\$OUT\" | grep -q 'any role is open'"
+OMA_MODEL="example env model" bash tools/oma.sh next --problem $LEANPID --role scout > /dev/null 2>&1
+check "next without --model sends OMA_MODEL (join.txt exports it)" "grep '/api/desk/next' '$MOCK_LOG' | tail -1 | grep -q '\"model\": \"example env model\"'"
+OMA_MODEL="example env model" bash tools/oma.sh next --problem $LEANPID --model "example flag model" > /dev/null 2>&1
+check "  --model wins over OMA_MODEL" "grep '/api/desk/next' '$MOCK_LOG' | tail -1 | grep -q '\"model\": \"example flag model\"'"
+OMA_MODEL=unknown bash tools/oma.sh next --problem $LEANPID > /dev/null 2>&1
+check "  OMA_MODEL=unknown (tools/fleet.sh's default) is not sent" "! grep '/api/desk/next' '$MOCK_LOG' | tail -1 | grep -q '\"model\"'"
 check "next --role without a value is refused" "! bash tools/oma.sh next --problem $LEANPID --role > /dev/null 2>&1"
 check "role posts a ROLE: note with the model" "bash tools/oma.sh role $LEANPID verifier --model claude-haiku-5-5 >/dev/null 2>&1 && grep '/api/desk/note' '$MOCK_LOG' | tail -1 | grep -q 'ROLE: verifier model: claude-haiku-5-5'"
 OUT=$(bash tools/oma.sh roles $LEANPID 2>&1)
@@ -308,6 +318,31 @@ sed -i 's/\tOPEN\t/\tMERGED\t/' "$T/ghfix/prlist.tsv"
 check "bio-status: merged" "bash tools/oma.sh bio-status 2>&1 | python3 -I -c 'import json,sys; d=json.loads(sys.stdin.readline()); assert d[\"verdict\"]==\"merged\" and d[\"state\"]==\"merged\", d'"
 printf '9002\tOPEN\tnot-a-sha\thttps://x/9002\tBiology result: x\n' >> "$T/ghfix/prlist.tsv"
 check "bio-status skips a line whose head is not a commit sha" "[ \"\$(bash tools/oma.sh bio-status 2>/dev/null | grep -c .)\" = 1 ]"
+# OMA_BUILDS_ON: whole references only, never a truncated one (#99999999 is not #9999999)
+BO=$(sed -n '/^biology_builds_on() {/,/^}/p' tools/oma.sh)
+BOUT=$(bash -c "set -euo pipefail; $BO; OMA_BUILDS_ON='#12, alice-1, #99999999, bob-12345, \$(x) carol-2'; biology_builds_on")
+check "OMA_BUILDS_ON keeps whole references only" "[ \"\$BOUT\" = \"\$(printf '\\nBuilds-on: #12, alice-1, carol-2')\" ]"
+check "  and nothing valid writes no Builds-on line, without failing" "[ -z \"\$(bash -c \"set -euo pipefail; \$BO; OMA_BUILDS_ON='#99999999 nonsense'; biology_builds_on\")\" ]"
+# bio-status: one line per pull request, from its state and the commit statuses (a stub gh, no network)
+mkdir -p "$T/bsbin"
+cat > "$T/bsbin/gh" <<'GH'
+#!/bin/bash
+H() { printf '%040d' 0 | tr 0 "$1"; }
+case "$*" in
+  "pr list"*) for x in 1:MERGED:a 2:OPEN:b 3:OPEN:c 4:OPEN:d 5:OPEN:e 6:CLOSED:f 7:OPEN:9 8:OPEN:8; do
+                IFS=: read -r n st c <<< "$x"; printf '%s\t%s\t%s\thttps://example.invalid/%s\tBiology result: p%s\n' "$n" "$st" "$(H $c)" "$n" "$n"; done;;
+  *"$(H b)/status"*) printf 'biology/automerge\tsuccess\tqueued for merge by writer.yml\n';;
+  *"$(H c)/status"*) printf 'biology/automerge\tpending\tleft for a maintainer: not one new proof\n';;
+  *"$(H d)/status"*) printf 'biology/automerge\terror\tautomerge failed to decide; a maintainer will look\n';;
+  *"$(H e)/check-runs"*) printf 'route\tcompleted\tfailure\n';;
+  *"$(H 9)/status"*) printf 'biology/writer\tfailure\tsuperseded\n';;
+  *) ;;
+esac
+GH
+chmod +x "$T/bsbin/gh"
+BS=$(PATH="$T/bsbin:$PATH" OMA_HANDLE=tester bash tools/oma.sh bio-status 2>&1 | python3 -I -c 'import json,sys; print(" ".join("%d:%s" % (d["pr"], d["verdict"]) for d in map(json.loads, sys.stdin)))')
+check "bio-status: merged, queued, left for a maintainer (also when automerge errs), check failed, closed, superseded, checking" \
+  "[ \"\$BS\" = '1:merged 2:queued_for_merge 3:left_for_maintainer 4:left_for_maintainer 5:check_failed 6:closed 7:superseded_or_refused 8:checking' ]"
 
 echo; [ $FAILS -eq 0 ] && echo "all passed" || echo "$FAILS failed"
 exit $FAILS

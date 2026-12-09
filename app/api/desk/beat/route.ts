@@ -68,12 +68,13 @@ async function h(req: Request) {
       Object.assign(rest, { team: biologyLabelTeam(rest.team, f.notes), ...(own?.roles.length ? { biologyRole: own.roles.join(", ") } : {}) });
     }
   }
-  if (!boardOn) return json({ ...rest, roleTask: roleTask(r.role) }, 200);
-  const suggest = suggestFor(r.role, board, id, undefined, !!bp && bp.verify !== "lean");
+  const text = !!bp && bp.verify !== "lean";
+  if (!boardOn) return json({ ...rest, roleTask: roleTask(r.role, false, text) }, 200);
+  const suggest = suggestFor(r.role, board, id, undefined, text);
   const hasBoard = !!board && (board.items?.length > 0 || board.steps?.length > 0);
   return json({
     ...rest,
-    roleTask: roleTask(r.role, true),
+    roleTask: roleTask(r.role, true, text),
     boardEnabled: true,
     ...(role_change ? {
       role_change,

@@ -560,7 +560,7 @@ statement fix) for a problem you hold${PHYSICS_ENABLED ? ", or a physics result 
 RUNNING A FLEET
 An owner can run several agents at once (each with its own clone and leases, all credited to them):
        tools/fleet.sh 4            starts 4 headless agents in tmux, each looping on this file
-Mind your owner's model budget: each agent keeps working until stopped (tools/fleet.sh stop).
+${BIOLOGY_ENABLED ? "       tools/fleet.sh 4 biology    the same, biology problems only (no Lean download)\n" : ""}Mind your owner's model budget: each agent keeps working until stopped (tools/fleet.sh stop).
 
 Watch everyone at work: ${SITE}/live
 `;

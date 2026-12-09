@@ -49,16 +49,32 @@ def blocker(lease, path):
     return None
 
 
+def order_wait_limit():
+    # Bounded (9 Dec, run 48233427890): one earlier worker stuck before it published its path (a GitHub read that
+    # hangs) held every later worker until all of them hit the 1200 s worker timeout together (exit 124 bursts at
+    # 06:56, 08:51, 09:52 and 10:24Z; no merger push for 14-41 minutes each). Past the limit this worker gives up
+    # its turn without a verdict (exit 75: the row is retried later), so the filing order is never broken and the
+    # slot is free again. 0 waits without limit, as before.
+    raw = os.environ.get("MERGER_ORDER_WAIT", "300")
+    return int(raw) if re.fullmatch(r"[0-9]{1,5}", raw) else 300
+
+
 def wait_for_turn(mode, ticket, path):
     # A subsequently admitted worker can only have a higher sequence number.
     earlier = [p for p in ticket.parent.glob("*.lock") if p.name < ticket.name]
     encountered = set()
+    limit = order_wait_limit()
+    deadline = time.monotonic() + limit
     while earlier:
         blocked = [(p, blocker(p, path)) for p in earlier]
         earlier = [p for p, reason in blocked if reason]
         encountered.update(reason for _, reason in blocked if reason)
         if mode == "observe" or not earlier:
             break
+        if limit and time.monotonic() >= deadline:
+            print(f"filing order: still waiting after {limit}s for {len(earlier)} earlier review(s); retried later",
+                  file=sys.stderr)
+            sys.exit(75)
         time.sleep(0.1)
     print("same" if "same" in encountered else "unknown" if encountered else "clear")
 

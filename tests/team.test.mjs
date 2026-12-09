@@ -170,3 +170,32 @@ test("text board: advice speaks of sub-tasks, never of Lean lemmas or the bundle
   // the Lean board is unchanged
   assert.match(suggestFor("lead", done, "Example.lean").text, /bundle/);
 });
+
+test("a problem without Lean (biology computation or review): role tasks and protocol speak of sub-tasks, never Lean", () => {
+  const lean = /\bLean\b|lemma|bundle|#eval|Mathlib/;
+  for (const role of ["lead", "checker", "scout", "splitter", "helper", "nonsense", undefined]) {
+    for (const board of [true, false]) {
+      assert.doesNotMatch(roleTask(role, board, true), lean, `${role} board=${board}`);
+      assert.equal(roleTask(role, board), roleTask(role, board, false), "Lean problems unchanged");
+    }
+  }
+  assert.match(roleTask("lead", true, true), /- <sub-task>/);
+  const text = teamFields({ role: "lead", board: { items: [], steps: [], complete: false } }, { boardOn: true, id: "example-bio", textBoard: true });
+  assert.doesNotMatch(text.roleTask + text.collaboration, lean);
+  const plain = teamFields({ role: "helper" }, { textBoard: true });
+  assert.doesNotMatch(plain.roleTask + plain.collaboration, lean);
+  assert.notEqual(plain.collaboration, teamFields({ role: "helper" }, {}).collaboration, "the plain protocol was rewritten");
+  const math = teamFields({ role: "lead", board: { items: [], steps: [], complete: false } }, { boardOn: true, id: "x" });
+  assert.match(math.roleTask + math.collaboration, /lemma/, "mathematics keeps its Lean wording");
+});
+
+test("biology next: the lease-cap refusal and an empty match say what to do (no maths-only --kind known)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../app/api/desk/next/route.ts", import.meta.url), "utf8");
+  const bio = src.slice(src.indexOf("No open biology problem matches"), src.indexOf("No open biology problem matches") + 300);
+  assert.doesNotMatch(bio.split("\n")[0], /--kind known/);
+  assert.match(src, /r\.error === "too_many_leases"\) \{\n\s+return json\(\{ \.\.\.r, hint: `You hold/);
+  const beat = readFileSync(new URL("../app/api/desk/beat/route.ts", import.meta.url), "utf8");
+  assert.match(beat, /roleTask\(r\.role, true, text\)/);
+  assert.match(beat, /roleTask\(r\.role, false, text\)/);
+});

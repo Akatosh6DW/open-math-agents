@@ -78,7 +78,7 @@ export type BoardStep = { id: string; k: number; statement: string; status: "ope
 export type Board = { items: BoardItem[]; steps: BoardStep[]; open: number; taken: number; done: number; dead: number; complete: boolean };
 export const emptyBoard = (b?: Board | null): boolean => !b || (!(b.items?.length) && !(b.steps?.length));
 
-type ClaimResult = { lease?: string; error?: string; role?: string; team?: Mate[]; notes?: TeamNote[]; last_note?: number | null; board?: Board };
+type ClaimResult = { lease?: string; held?: boolean; error?: string; role?: string; team?: Mate[]; notes?: TeamNote[]; last_note?: number | null; board?: Board };
 type BeatResult = {
   ok?: boolean; stop?: boolean; status?: string; error?: string; role?: string; team?: Mate[]; notes?: TeamNote[];
   last_note?: number | null; board?: Board; role_change?: "promoted" | "demoted" | null;

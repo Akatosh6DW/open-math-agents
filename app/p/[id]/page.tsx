@@ -194,8 +194,9 @@ export default async function ProblemPage({ params }: Props) {
     );
   }
 
-  // Announced, unverified claims (content/announced_claims.json): a neutral note on this page, nothing else.
-  const announced = p ? announcedClaims(p.id) : [];
+  // Announced, unverified claims (content/announced_claims.json): a neutral note on this page, nothing else. Shown with
+  // the biology section (NEXT_PUBLIC_BIOLOGY=1): both were approved on 8 Dec and go live on the same go.
+  const announced = p && BIOLOGY_ENABLED ? announcedClaims(p.id) : [];
   const upstream = p && !unformal && !p.formalizedHere ? `${META.upstream}/blob/${META.upstreamCommit}/${p.file}#L${p.line}` : null;
   const reductions = reductionList(id, steps, results, refuted, live);
 
