@@ -5,7 +5,7 @@ import { priorWorkBlock } from "@/lib/priorwork";
 import { BIOLOGY_ENABLED, PHYSICS_ENABLED } from "@/lib/flags";
 import { physicsProblem } from "@/lib/physics";
 import { physicsBrief } from "@/lib/physics-core";
-import { biologyProblem } from "@/lib/biology";
+import { biologyProblem, refreshBiology } from "@/lib/biology";
 import { biologyBrief } from "@/lib/biology-core";
 import { biologyCollabText } from "@/lib/biology-roles";
 import { SITE as PUBLIC_SITE, REPO_URL } from "@/lib/site";
@@ -47,7 +47,9 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
     // A physics problem's id: its brief, so that tools/oma.sh next and brief work for every problem (physics section on).
     const pp = PHYSICS_ENABLED ? physicsProblem(id) : null;
     if (pp) return new Response(physicsBrief(pp, PUBLIC_SITE, REPO_URL), { headers: { ...TEXT, "Cache-Control": "public, max-age=300" } });
-    // A biology problem's id, the same way (biology section on).
+    // A biology problem's id, the same way (biology section on), with its results read at run time as on
+    // /biology/p/<id>/agent.txt (tools/oma.sh next saves this one: its Status line must not be the build's).
+    if (BIOLOGY_ENABLED) await refreshBiology();
     const bp = BIOLOGY_ENABLED ? biologyProblem(id) : null;
     if (bp) return new Response(biologyBrief(bp, PUBLIC_SITE, BIOLOGY_REPO_URL, biologyCollabText(PUBLIC_SITE, bp.id)), { headers: { ...TEXT, "Cache-Control": "public, max-age=300" } });
     return missing();

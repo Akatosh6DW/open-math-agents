@@ -12,7 +12,9 @@ export const HOME_DOMAINS_BIO_CSS = `
  * (lib/biology-plain.ts): the disease cards at the top of /biology, drawn as the home page's domain cards (same border,
  * radius, padding, serif number and blue --accent label), and the plain sentence of a problem row, with the formal
  * excerpt under it in smaller, fainter type. Light theme only, no new colour. Three cards a row on a desktop, two on a
- * tablet, one on a phone. */
+ * tablet, one on a phone. On a phone, a paragraph of a problem's statement or "Why it is open" whose inline formula is
+ * wider than the screen scrolls sideways instead of being cut off (html, body clip the overflow); the 4px padding under it
+ * (room for the scrollbar and deep formulas) is given back by the bottom margin, so the spacing barely moves. */
 export const BIOLOGY_SECTION_CSS = `
 .hero.hero-bio{padding-top:44px;padding-bottom:0}
 .hero.hero-bio h1{font-size:clamp(2rem,4.2vw,3.2rem);max-width:24ch;margin:16px 0 12px}
@@ -53,5 +55,6 @@ export const BIOLOGY_SECTION_CSS = `
 .chal-tasks .ids{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .chal-tasks .ids .badge{white-space:normal;text-align:left}
 .plain-st{font-size:1.05rem;line-height:1.5;margin:0 0 12px}
+@media (max-width:720px){.pgrid .statement>p,.pgrid #why>div>p{overflow-x:auto;overflow-y:hidden;padding-bottom:4px}.pgrid .statement>p{margin-bottom:calc(.8em - 4px)}.pgrid #why>div>p{margin-bottom:calc(1em - 4px)}}
 @media (max-width:1000px){.dis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.dis-grid{grid-template-columns:minmax(0,1fr);gap:12px}.dis{padding:16px 18px}.dis h3{font-size:1.5rem}}`;

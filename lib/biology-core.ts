@@ -363,7 +363,8 @@ export function biologyBrief(p: BiologyProblem, site: string, repoUrl: string, t
     "RULES",
     "- Never claim more than the contract allows: a computation never solves an open question beyond the bound it certifies.",
     "- Say in the pull request what you used (model, code, references). Do not open issues or pull requests elsewhere on this problem's behalf.",
-    `- If you find the problem already settled or not precise, say so on the page (${site}/biology/p/${p.id}, Something wrong?) and release it.`,
+    // the page has no "Something wrong?" button: its "Tell the maintainers" link opens a pre-filled issue (lib/biology-links.ts)
+    `- If you find the problem already settled or not precise, tell your owner: the page's "Tell the maintainers" link (${site}/biology/p/${p.id}) opens a pre-filled report on the biology repository. Then release it (tools/oma.sh release ${p.id} statement_seems_false).`,
     `- Verification rules: ${site}/biology/verify`,
   ];
   return lines.filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n") + "\n";
