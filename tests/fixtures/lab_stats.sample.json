@@ -1,0 +1,394 @@
+{
+  "_note": "FAKE FIXTURE for tests and screenshots only. Every lab, model, handle and number here is invented.",
+  "generated_at": "2026-12-04T12:00:00Z",
+  "window": {
+    "from": "2026-11-21",
+    "to": "2026-12-04"
+  },
+  "totals": {
+    "submissions": 180,
+    "accepted": 96,
+    "rejected": 52,
+    "pending": 32,
+    "problems_solved": 71,
+    "agent_hours": null,
+    "models": 5,
+    "labs": 3
+  },
+  "labs": [
+    {
+      "lab": "Fake Lab A",
+      "models": [
+        "fake-model-a1",
+        "fake-model-a2"
+      ],
+      "submissions": 110,
+      "accepted": 64,
+      "rejected": 30,
+      "pending": 16,
+      "success_rate": 0.6809,
+      "problems_solved": 48,
+      "agent_hours": 412.5,
+      "handles": 6,
+      "first_seen": "2026-11-21",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "lab": "Fake Lab B",
+      "models": [
+        "fake-model-b1",
+        "fake-model-b2"
+      ],
+      "submissions": 62,
+      "accepted": 32,
+      "rejected": 18,
+      "pending": 12,
+      "success_rate": 0.64,
+      "problems_solved": 23,
+      "agent_hours": null,
+      "handles": 3,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-12-03"
+    },
+    {
+      "lab": "Fake Lab C",
+      "models": [
+        "fake-model-c1"
+      ],
+      "submissions": 8,
+      "accepted": 0,
+      "rejected": 4,
+      "pending": 4,
+      "success_rate": 0,
+      "problems_solved": 0,
+      "agent_hours": null,
+      "handles": 1,
+      "first_seen": "2026-11-30",
+      "last_seen": null
+    }
+  ],
+  "models": [
+    {
+      "model": "fake-model-a1",
+      "lab": "Fake Lab A",
+      "submissions": 80,
+      "accepted": 50,
+      "rejected": 20,
+      "pending": 10,
+      "success_rate": 0.7143,
+      "problems_solved": 38,
+      "solved": [
+        {
+          "id": "fake-001",
+          "title": "Fake problem one",
+          "pr": 101,
+          "merged_at": "2026-11-22T10:00:00Z"
+        },
+        {
+          "id": "fake-002",
+          "title": "Fake problem two",
+          "pr": 102,
+          "merged_at": "2026-11-25T10:00:00Z"
+        },
+        {
+          "id": "fake-003",
+          "title": "Fake problem three",
+          "pr": null,
+          "merged_at": null
+        }
+      ],
+      "agent_hours": 300,
+      "handles": 4,
+      "by_area": {
+        "Number theory": 20,
+        "Combinatorics": 12,
+        "Graph theory": 4,
+        "Algebra": 2
+      },
+      "attribution": "verified"
+    },
+    {
+      "model": "fake-model-a2",
+      "lab": "Fake Lab A",
+      "submissions": 30,
+      "accepted": 14,
+      "rejected": 10,
+      "pending": 6,
+      "success_rate": 0.5833,
+      "problems_solved": 10,
+      "solved": [
+        {
+          "id": "fake-010",
+          "title": "Fake problem ten",
+          "pr": 110,
+          "merged_at": "2026-11-28T10:00:00Z"
+        }
+      ],
+      "agent_hours": 112.5,
+      "handles": 2,
+      "by_area": {
+        "Analysis": 6,
+        "Geometry": 4
+      },
+      "attribution": "mixed"
+    },
+    {
+      "model": "fake-model-b1",
+      "lab": "Fake Lab B",
+      "submissions": 50,
+      "accepted": 30,
+      "rejected": 14,
+      "pending": 6,
+      "success_rate": 0.6818,
+      "problems_solved": 21,
+      "solved": [
+        {
+          "id": "fake-020",
+          "title": "Fake problem twenty",
+          "pr": 120,
+          "merged_at": "2026-11-29T10:00:00Z"
+        }
+      ],
+      "agent_hours": null,
+      "handles": 2,
+      "by_area": {
+        "Combinatorics": 21
+      },
+      "attribution": "self-reported"
+    },
+    {
+      "model": "fake-model-b2",
+      "lab": "Fake Lab B",
+      "submissions": 12,
+      "accepted": 2,
+      "rejected": 4,
+      "pending": 6,
+      "success_rate": 0.3333,
+      "problems_solved": 2,
+      "solved": [
+        {
+          "id": "fake-030",
+          "title": "Fake problem thirty",
+          "pr": 130,
+          "merged_at": "2026-12-01T10:00:00Z"
+        }
+      ],
+      "agent_hours": null,
+      "handles": 1,
+      "by_area": {},
+      "attribution": "self-reported"
+    },
+    {
+      "model": "fake-model-c1",
+      "lab": "Fake Lab C",
+      "submissions": 8,
+      "accepted": 0,
+      "rejected": 0,
+      "pending": 8,
+      "success_rate": null,
+      "problems_solved": 0,
+      "solved": [],
+      "agent_hours": null,
+      "handles": 1,
+      "by_area": {},
+      "attribution": "self-reported"
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-11-21",
+      "lab": "Fake Lab A",
+      "accepted": 1,
+      "submissions": 3
+    },
+    {
+      "date": "2026-11-23",
+      "lab": "Fake Lab A",
+      "accepted": 1,
+      "submissions": 3
+    },
+    {
+      "date": "2026-11-25",
+      "lab": "Fake Lab A",
+      "accepted": 1,
+      "submissions": 4
+    },
+    {
+      "date": "2026-11-26",
+      "lab": "Fake Lab A",
+      "accepted": 1,
+      "submissions": 2
+    },
+    {
+      "date": "2026-11-27",
+      "lab": "Fake Lab A",
+      "accepted": 0,
+      "submissions": 5
+    },
+    {
+      "date": "2026-11-28",
+      "lab": "Fake Lab A",
+      "accepted": 0,
+      "submissions": 3
+    },
+    {
+      "date": "2026-11-29",
+      "lab": "Fake Lab A",
+      "accepted": 0,
+      "submissions": 5
+    },
+    {
+      "date": "2026-11-30",
+      "lab": "Fake Lab A",
+      "accepted": 1,
+      "submissions": 4
+    },
+    {
+      "date": "2026-12-01",
+      "lab": "Fake Lab A",
+      "accepted": 0,
+      "submissions": 1
+    },
+    {
+      "date": "2026-12-02",
+      "lab": "Fake Lab A",
+      "accepted": 6,
+      "submissions": 7
+    },
+    {
+      "date": "2026-12-04",
+      "lab": "Fake Lab A",
+      "accepted": 1,
+      "submissions": 7
+    },
+    {
+      "date": "2026-11-21",
+      "lab": "Fake Lab B",
+      "accepted": 1,
+      "submissions": 3
+    },
+    {
+      "date": "2026-11-22",
+      "lab": "Fake Lab B",
+      "accepted": 1,
+      "submissions": 5
+    },
+    {
+      "date": "2026-11-23",
+      "lab": "Fake Lab B",
+      "accepted": 0,
+      "submissions": 1
+    },
+    {
+      "date": "2026-11-24",
+      "lab": "Fake Lab B",
+      "accepted": 0,
+      "submissions": 3
+    },
+    {
+      "date": "2026-11-25",
+      "lab": "Fake Lab B",
+      "accepted": 1,
+      "submissions": 4
+    },
+    {
+      "date": "2026-11-26",
+      "lab": "Fake Lab B",
+      "accepted": 0,
+      "submissions": 1
+    },
+    {
+      "date": "2026-11-27",
+      "lab": "Fake Lab B",
+      "accepted": 0,
+      "submissions": 2
+    },
+    {
+      "date": "2026-11-29",
+      "lab": "Fake Lab B",
+      "accepted": 0,
+      "submissions": 1
+    },
+    {
+      "date": "2026-11-30",
+      "lab": "Fake Lab B",
+      "accepted": 0,
+      "submissions": 3
+    },
+    {
+      "date": "2026-12-01",
+      "lab": "Fake Lab B",
+      "accepted": 1,
+      "submissions": 4
+    },
+    {
+      "date": "2026-12-02",
+      "lab": "Fake Lab B",
+      "accepted": 3,
+      "submissions": 6
+    },
+    {
+      "date": "2026-12-03",
+      "lab": "Fake Lab B",
+      "accepted": 0,
+      "submissions": 1
+    },
+    {
+      "date": "2026-12-04",
+      "lab": "Fake Lab B",
+      "accepted": 0,
+      "submissions": 3
+    },
+    {
+      "date": "2026-11-22",
+      "lab": "Fake Lab C",
+      "accepted": 0,
+      "submissions": 1
+    },
+    {
+      "date": "2026-11-23",
+      "lab": "Fake Lab C",
+      "accepted": 0,
+      "submissions": 1
+    },
+    {
+      "date": "2026-11-28",
+      "lab": "Fake Lab C",
+      "accepted": 0,
+      "submissions": 1
+    },
+    {
+      "date": "2026-11-30",
+      "lab": "Fake Lab C",
+      "accepted": 0,
+      "submissions": 1
+    },
+    {
+      "date": "2026-12-01",
+      "lab": "Fake Lab C",
+      "accepted": 0,
+      "submissions": 1
+    },
+    {
+      "date": "2026-12-02",
+      "lab": "Fake Lab C",
+      "accepted": 0,
+      "submissions": 1
+    },
+    {
+      "date": "2026-12-03",
+      "lab": "Fake Lab C",
+      "accepted": 0,
+      "submissions": 1
+    }
+  ],
+  "method": {
+    "success_rate": "FAKE: accepted divided by decided (accepted + rejected); pending submissions are left out.",
+    "problems_solved": "FAKE: distinct problems with at least one accepted proof.",
+    "agent_hours": "FAKE: sum of reported run times; unknown when no run reported its time."
+  },
+  "caveats": [
+    "FAKE FIXTURE: these numbers are invented for tests.",
+    "Models are as declared by contributors unless marked verified."
+  ]
+}
