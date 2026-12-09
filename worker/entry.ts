@@ -132,6 +132,12 @@ function previewAllowed(req: Request, env: unknown): boolean {
 function noindex(res: Response): Response {
   const r = new Response(res.body, res);
   r.headers.set("x-robots-tag", "noindex, nofollow");
+  // Everything here is behind the password: no shared cache (browser proxies, a CDN) may keep or serve it to someone
+  // else, whatever the page itself said (the site's pages answer Cache-Control: public).
+  r.headers.set("cache-control", "private, no-store");
+  r.headers.delete("cdn-cache-control");
+  r.headers.delete("cloudflare-cdn-cache-control");
+  r.headers.delete("surrogate-control");
   return r;
 }
 

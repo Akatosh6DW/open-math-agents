@@ -46,3 +46,23 @@ test("unset or short secrets open nothing", () => {
   assert.equal(previewAllowed(req({ authorization: basic("a", "short") }), { PREVIEW_PASSWORD: "short", PREVIEW_AGENT_KEY: "short" }), false);
   assert.equal(previewAllowed(req({ "x-preview-key": "short-key" }), { PREVIEW_AGENT_KEY: "short-key" }), false);
 });
+
+// Behind the password nothing may be cached by a shared cache: every answer of the preview Worker (pages, API, static
+// files, redirects) goes through noindex, which sets Cache-Control: private, no-store.
+const noindex = new Function(`${grab("noindex").replace(/\(res: Response\): Response/, "(res)")}\nreturn noindex;`)();
+
+test("preview answers are private and never stored", () => {
+  for (const cc of ["public, max-age=300, s-maxage=3600", "public, max-age=86400", null]) {
+    const h = new Headers({ "content-type": "text/html", "cdn-cache-control": "max-age=600", "cloudflare-cdn-cache-control": "max-age=600" });
+    if (cc) h.set("cache-control", cc);
+    const r = noindex(new Response("x", { status: 200, headers: h }));
+    assert.equal(r.headers.get("cache-control"), "private, no-store");
+    assert.equal(r.headers.get("cdn-cache-control"), null);
+    assert.equal(r.headers.get("cloudflare-cdn-cache-control"), null);
+    assert.equal(r.headers.get("x-robots-tag"), "noindex, nofollow");
+    assert.equal(r.headers.get("content-type"), "text/html");
+  }
+  const body = src.slice(src.indexOf("export default {"), src.indexOf("async function site("));
+  assert.match(body, /return noindex\(await assets\.fetch\(req\)\)/);
+  assert.match(body, /return noindex\(await site\(req, env, ctx\)\)/);
+});
