@@ -1,6 +1,7 @@
 import { PROBLEMS, getProblem, getFull, skeleton, proofPath, statementSkeleton, type Problem } from "@/lib/catalog";
 import CLEARED from "@/data/elsewhere_cleared.json";
-import { biologyCrowd, biologyExisting } from "@/lib/biology-pending";
+import { biologyCrowd, biologyExisting, withOpenPrs } from "@/lib/biology-pending";
+import { getOpenPrs } from "@/lib/biology-openprs";
 import type { BioPending } from "@/lib/db";
 import { addNote, deskDown, deskOnline, deskOnlineFor, getBioExisting, getBioPending, getElsewhereReports, getLiveMap, getStats, getSteps, hashIp, touchProblem, type Stats, type Step } from "@/lib/db";
 import { claimTeam, deadEnds } from "@/lib/team";
@@ -185,8 +186,9 @@ async function handle(req: Request) {
   // Database down (breaker open): the recent offline handouts count as crowding too, so agents still spread out
   // (lib/deskoffline.ts). Up: the live map alone, as always.
   const crowd = deskDown(bioReq ? "bio" : "main") ? await offlineScores(live) : live;
-  // biology: the pull requests reported open lately (empty without the biology desk's own database)
-  const bioPending = bioReq ? await getBioPending() : new Map<string, BioPending>();
+  // biology: the pull requests reported open lately (empty without the biology desk's own database), with every pull
+  // request open on the biology repository (open-prs.json, lib/biology-openprs.ts: those opened by hand too)
+  const bioPending = bioReq ? withOpenPrs(...(await Promise.all([getBioPending(), getOpenPrs()]))) : new Map<string, BioPending>();
   // a problem with a proof waiting for its verdict is not handed out (lib/pending.ts); asking for it by name answers
   // proof_pending unless force=1
   const force = get("force") === "1";

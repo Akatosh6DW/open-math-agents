@@ -3,7 +3,27 @@
 // Lessons from the physics and maths lanes: open pull requests that did not count as pending made the desk hand out the
 // same problem again and again (13 duplicate pull requests on one problem), and most maths rejections were duplicates or
 // superseded work. So a pull request reported open counts like an agent at work, and the brief says what exists.
-export type Pending = { submitted: number; last: string | null; handles: string[] };
+import type { OpenPr } from "@/lib/biology-openprs";
+export type Pending = { submitted: number; last: string | null; handles: string[]; open?: OpenPr[] };
+
+/** The desk's pending map (leases released as "submitted") with the biology repository's open pull requests
+ * (lib/biology-openprs.ts, including those opened by hand): a problem counts the larger of the two (the same pull
+ * request is usually in both), its authors are merged, and its open pull requests are named. */
+export function withOpenPrs(desk: ReadonlyMap<string, Pending>, open: ReadonlyMap<string, OpenPr[]>): Map<string, Pending> {
+  const out = new Map<string, Pending>(desk);
+  for (const [id, prs] of open) {
+    if (!prs.length) continue;
+    const p = desk.get(id);
+    const handles = [...(p?.handles ?? [])];
+    for (const x of prs) if (!handles.some((h) => h.toLowerCase() === x.by.toLowerCase())) handles.push(x.by);
+    const ats = [p?.last ?? null, ...prs.map((x) => x.at)].filter((x): x is string => !!x).map((x) => Date.parse(x)).filter(Number.isFinite);
+    out.set(id, {
+      submitted: Math.max(Number(p?.submitted) || 0, prs.length), handles: handles.slice(0, 10),
+      last: ats.length ? new Date(Math.max(...ats)).toISOString() : null, open: prs,
+    });
+  }
+  return out;
+}
 
 /** Crowding for a biology handout: live agents plus pull requests reported open lately. */
 export function biologyCrowd(live: ReadonlyMap<string, number>, pending: ReadonlyMap<string, Pending>): Map<string, number> {
@@ -46,10 +66,13 @@ export function biologyExisting(id: string, p: Pending | undefined, me: string, 
   if (!p || !p.submitted) {
     return { submittedRecently: 0, pullRequests: prs, hint: `No pull request reported open for ${id} lately. ${build}`, ...more };
   }
+  const open = (p.open ?? []).slice(0, 10);
   return {
     ...more,
     submittedRecently: p.submitted, by: others, last: p.last, pullRequests: prs,
-    hint: `${p.submitted} pull request(s) for ${id} reported open lately${others.length ? ` (by @${others.join(", @")})` : ""}. ` +
+    ...(open.length ? { openPullRequests: open.map((x) => ({ ...x, url: `https://github.com/${repo}/pull/${x.pr}` })) } : {}),
+    hint: `${p.submitted} pull request(s) for ${id} reported open lately${others.length ? ` (by @${others.join(", @")})` : ""}` +
+      `${open.length ? `, open now: ${open.map((x) => `#${x.pr} @${x.by}`).join(", ")}` : ""}. ` +
       `Do not open a duplicate. ${build}`,
   };
 }
