@@ -36,9 +36,14 @@ test("agents: the agent key as X-Preview-Key, or as the Basic auth password (pro
   assert.equal(previewAllowed(req({ "x-preview-key": ` ${ENV.PREVIEW_AGENT_KEY}\n` }), ENV), true);
   assert.equal(previewAllowed(req({ authorization: basic("agent", ENV.PREVIEW_AGENT_KEY) }), ENV), true);
   assert.equal(previewAllowed(req({ "x-preview-key": "example-agent-key-0123456789abcdeX" }), ENV), false);
-  // a wrong header is not rescued by Basic auth, and the password is no agent key
+  // a wrong header is not rescued by Basic auth
   assert.equal(previewAllowed(req({ "x-preview-key": "nope", authorization: basic("a", ENV.PREVIEW_PASSWORD) }), ENV), false);
-  assert.equal(previewAllowed(req({ "x-preview-key": ENV.PREVIEW_PASSWORD }), ENV), false);
+});
+
+test("testers: the page password works as X-Preview-Key too (what tools/oma.sh sends from OMA_PREVIEW_KEY)", () => {
+  assert.equal(previewAllowed(req({ "x-preview-key": ENV.PREVIEW_PASSWORD }), ENV), true);
+  assert.equal(previewAllowed(req({ "x-preview-key": ` ${ENV.PREVIEW_PASSWORD}\n` }), ENV), true);
+  assert.equal(previewAllowed(req({ "x-preview-key": "example-password-123X" }), ENV), false);
 });
 
 test("unset or short secrets open nothing", () => {

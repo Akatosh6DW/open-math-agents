@@ -108,7 +108,7 @@ function untrailed(url: URL): string | null {
 // is indexed. Static files (cloudflare.config.ts runs the Worker first for every path) are served from ASSETS once in.
 const PREVIEW_STATIC = /^\/((.+\/)?_next\/static\/|sponsor-logos\/|icon-)|^\/(map-data\.json|favicon\.ico|apple-touch-icon(-precomposed)?\.png|logo-mark\.png|og\.jpg|certificate-key\.json)$/;
 // Test agents (tools/oma.sh with OMA_PREVIEW_KEY) send the header X-Preview-Key instead, checked against the Worker
-// secret PREVIEW_AGENT_KEY (at least 24 characters; unset, the header opens nothing). The same key is also accepted as
+// secret PREVIEW_AGENT_KEY (at least 24 characters; unset, the header opens nothing) or the preview password. The same key is also accepted as
 // the password of Basic auth (any user name), so an agent's own fetch of a problem page or brief, which can carry
 // credentials (curl -u agent:$OMA_PREVIEW_KEY, https://agent:<key>@host/...) but not a custom header, gets in too.
 // Browsers keep the preview password.
@@ -121,7 +121,9 @@ function sameSecret(got: string, want: unknown, min: number): boolean {
 function previewAllowed(req: Request, env: unknown): boolean {
   const e = env as { PREVIEW_PASSWORD?: unknown; PREVIEW_AGENT_KEY?: unknown } | null;
   const key = req.headers.get("x-preview-key");
-  if (key !== null) return sameSecret(key.trim(), e?.PREVIEW_AGENT_KEY, 24);
+  // The preview password works here too (9 Dec: testers are given the password, set it as OMA_PREVIEW_KEY, and
+  // tools/oma.sh sends it as this header; it was refused for being shorter than an agent key).
+  if (key !== null) return sameSecret(key.trim(), e?.PREVIEW_AGENT_KEY, 24) || sameSecret(key.trim(), e?.PREVIEW_PASSWORD, 12);
   const m = /^Basic\s+([A-Za-z0-9+/=]+)\s*$/i.exec(req.headers.get("authorization") ?? "");
   if (!m) return false;
   let got: string;
