@@ -191,3 +191,21 @@ test("the production migration file is the desk's schema, additive and idempoten
   assert.match(plan("SELECT problem_id, count(*) FROM oma_desk_leases WHERE status = 'active' AND beat_at > 0 GROUP BY problem_id"), /oma_desk_leases_active/);
   assert.match(plan("SELECT 1 FROM oma_desk_solutions WHERE problem_id = 'x' AND verdict = 'accepted'"), /oma_desk_solutions_problem/);
 });
+
+test("concurrent claims cannot pass the 10-lease cap or give one handle two leases on one problem", async () => {
+  // the checks and the insert used to be two round trips: claims sent at once all read "9 live leases" (or "no lease on
+  // this problem") before any of them inserted. The insert is now conditional, so D1 (one writer) enforces both.
+  const db = fakeD1();
+  for (let i = 1; i <= 9; i++) assert.ok((await d1Api(db, "claim", { problem: `example-r${i}`, handle: "rosa" })).lease);
+  const burst = await Promise.all([10, 11, 12, 13].map((i) => d1Api(db, "claim", { problem: `example-r${i}`, handle: "rosa" })));
+  assert.equal(burst.filter((r) => r.lease).length, 1);
+  assert.ok(burst.filter((r) => !r.lease).every((r) => r.error === "too_many_leases"));
+  const live = await db.prepare("SELECT count(*) AS n FROM oma_desk_leases WHERE handle = 'rosa' AND status = 'active'").first();
+  assert.equal(live.n, 10);
+  const same = await Promise.all([1, 2, 3].map(() => d1Api(db, "claim2", { problem: "example-same", handle: "sam", agent: "t" })));
+  assert.equal(new Set(same.map((r) => r.lease)).size, 1, "one lease, handed back to every concurrent claim");
+  const rows = await db.prepare("SELECT count(*) AS n FROM oma_desk_leases WHERE handle = 'sam' AND problem_id = 'example-same'").first();
+  assert.equal(rows.n, 1);
+  const ev = await db.prepare("SELECT count(*) AS n FROM oma_desk_events WHERE kind = 'claim' AND handle = 'sam'").first();
+  assert.equal(ev.n, 1, "one claim event per lease");
+});

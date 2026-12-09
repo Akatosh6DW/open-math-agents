@@ -187,7 +187,7 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
     return boardOf(rows, liveOf(live), full);
   };
 
-  const claim = async (): Promise<{ lease?: string; error?: string; [k: string]: unknown }> => {
+  const claim = async (retry = true): Promise<{ lease?: string; error?: string; [k: string]: unknown }> => {
     const problem = String(a.problem ?? ""), handle = String(a.handle ?? ""), ip = str(a.ip_hash);
     if (!HANDLE.test(handle)) return { error: "bad_handle" };
     if (!problem || problem.length > 200) return { error: "bad_problem" };
@@ -210,10 +210,19 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
     }
     const id = (opts.leaseId ?? (() => crypto.randomUUID()))();
     const agent = str(a.agent)?.slice(0, 64) ?? null;
-    await many(
-      st("INSERT INTO oma_desk_leases (id, problem_id, handle, agent, ip_hash, created_at, beat_at) VALUES (?, ?, ?, ?, ?, ?, ?)", id, problem, handle, agent, ip, now, now),
-      st(EVENT_SQL, "claim", problem, handle, agent, now),
+    // The reads above and this insert are two round trips: claims sent at once would all pass the checks. So the insert
+    // repeats the cap and the one-lease-per-problem check inside the statement (D1 has one writer: atomic), the event
+    // follows only if the lease went in, and a claim that lost the race reads again (its existing lease or the cap).
+    const [, , got] = await many(
+      st("INSERT INTO oma_desk_leases (id, problem_id, handle, agent, ip_hash, created_at, beat_at) SELECT ?, ?, ?, ?, ?, ?, ? " +
+        "WHERE (SELECT count(*) FROM oma_desk_leases WHERE handle = ? AND status = 'active') < 10 " +
+        "AND NOT EXISTS (SELECT 1 FROM oma_desk_leases WHERE handle = ? AND problem_id = ? AND status = 'active')",
+        id, problem, handle, agent, ip, now, now, handle, handle, problem),
+      st("INSERT INTO oma_desk_events (kind, problem_id, handle, detail, created_at) SELECT ?, ?, ?, ?, ? " +
+        "WHERE EXISTS (SELECT 1 FROM oma_desk_leases WHERE id = ?)", "claim", problem, handle, agent, now, id),
+      st("SELECT id FROM oma_desk_leases WHERE id = ?", id),
     );
+    if (!got.length) return retry ? claim(false) : { error: "too_many_leases", limit: 10 };
     return { lease: id };
   };
 
