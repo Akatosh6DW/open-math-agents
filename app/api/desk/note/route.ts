@@ -8,6 +8,7 @@ import { ROLES, biologyOtherLeads } from "@/lib/biology-roles";
 import { parseTagged } from "@/lib/biology-roles-core";
 import { biologyProblem } from "@/lib/biology";
 import { textItems } from "@/lib/textboard";
+import { elsewhereReportUrl } from "@/lib/deskelsewhere";
 
 /**
  * POST /api/desk/note?lease=<lease> with the note as the body (plain text, or JSON {"note": "..."}).
@@ -62,13 +63,12 @@ async function post(req: Request) {
   }
   if (r.error) return json(r, 409);
   await touchProblem(r.problem);
-  // "SOLVED ELSEWHERE: <url>" (tools/oma.sh solved-elsewhere): off the desk at once, pending a review.
-  const elsewhere = /^SOLVED ELSEWHERE:\s*(https?:\/\/\S+)/i.exec(note);
-  // This site's repository, or any fork of it, is a submission here, not prior work elsewhere: ignored as a report.
-  const ownRepo = elsewhere && /github\.com\/[^/]+\/open-math-agents\b/i.test(elsewhere[1]);
-  if (elsewhere && r.problem && !ownRepo) await reportElsewhere(r.problem, elsewhere[1]).catch((e) => console.error("elsewhere", e));
   // On a biology problem without Lean (a computation or a review) the PLAN: note's "- <sub-task>" lines are the items.
   const bp = BIOLOGY_ENABLED && r.problem ? biologyProblem(r.problem) : null;
+  // "SOLVED ELSEWHERE: <url>" (tools/oma.sh solved-elsewhere): off the mathematics desk at once, pending a review. Never
+  // for a biology problem or lease: that store is the mathematics lane's (lib/deskelsewhere.ts).
+  const elsewhere = elsewhereReportUrl(note, !!bp || isBioLease(lease) || (!!r.problem && !!biologyProblem(r.problem)));
+  if (elsewhere && r.problem) await reportElsewhere(r.problem, elsewhere).catch((e) => console.error("elsewhere", e));
   const text = !!bp && bp.verify !== "lean";
   const items = text ? (/^\s*PLAN\s*:/i.test(note) ? textItems(note, "plan") : []) : planItems(note);
   if (items.length) {
