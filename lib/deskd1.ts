@@ -99,6 +99,13 @@ const MAX_TEAM = 200;
 const MAX_BOARD = 300;
 
 const MIN = 60_000;
+/** Hand-offs (a lease handed back with partial progress) shown to the next agents: the latest 3 of the last 14 days. */
+const HANDOFF_MAX = 4000;
+const HANDOFF_DAYS = 14;
+const HANDOFFS_SHOWN = 3;
+/** Peer reviews: up to 2000 characters each, the latest 20 (one per reviewer and pull request) in a handout. */
+const REVIEW_MAX = 2000;
+const REVIEWS_SHOWN = 20;
 const LIVE = 15 * MIN;
 const iso = (ms: number | null | undefined) => (ms == null ? null : new Date(Number(ms)).toISOString());
 const str = (x: unknown) => (x == null ? null : String(x));
@@ -303,6 +310,22 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
     return { ok: true, problem: l.problem_id, id };
   };
 
+  /** A peer review of a pull request on the lease's problem (biology): stored and shown, never a merge right. The lease
+   * names the problem and the reviewer, as for a note (held, or handed back within 2 hours); 12 reviews per lease. */
+  const review = async () => {
+    const pr = int(a.pr), v = String(a.verdict ?? ""), text = String(a.text ?? "").replace(/\u0000/g, "").trim();
+    if (!pr || pr < 1 || pr > 9_999_999) return { error: "bad_pr", hint: "pr=<the pull request's number on the biology repository>" };
+    if (v !== "ok" && v !== "issue") return { error: "bad_verdict", allowed: ["ok", "issue"] };
+    if (text.length < 20) return { error: "review_too_short", min: 20 };
+    const l = UUID.test(String(a.lease ?? "")) ? await one<Lease & { reviews: number }>(
+      "SELECT l.*, (SELECT count(*) FROM oma_desk_events e WHERE e.problem_id = l.problem_id AND e.handle = l.handle AND e.kind = 'review' " +
+      "AND e.created_at >= l.created_at) AS reviews FROM oma_desk_leases l WHERE l.id = ?", String(a.lease)) : null;
+    if (!l || !(l.status === "active" || (l.ended_at != null && l.ended_at > now - 120 * MIN))) return { error: "unknown_or_old_lease" };
+    if (Number(l.reviews) >= 12) return { error: "too_many_reviews", limit: 12 };
+    const id = await event("review", l.problem_id, l.handle, JSON.stringify({ pr, verdict: v, text: text.slice(0, REVIEW_MAX) }));
+    return { ok: true, problem: l.problem_id, handle: l.handle, id, pr, verdict: v };
+  };
+
   const verdict = async () => {
     const problem = String(a.problem ?? ""), handle = String(a.handle ?? ""), pr = String(a.pr ?? ""), v = String(a.verdict ?? "");
     if (!problem || !pr || !["accepted", "rejected", "fault"].includes(v)) return { error: "bad_verdict" };
@@ -325,11 +348,52 @@ export async function d1Api(db: D1Like, fn: string, a: Record<string, unknown>, 
       const reason = String(a.reason ?? "other").slice(0, 40);
       const l = await lease(a.lease);
       if (!l || l.status !== "active") return { error: "not_active" };
+      // A hand-off (biology, 9 Dec): a lease handed back with partial progress (reason "partial", or a HANDOFF: note the
+      // route passes as `handoff`) leaves an event the next agent's handout shows (bio_existing), with author and time,
+      // so it continues from there instead of starting over. Never for a submission (the pull request is the record).
+      const text = typeof a.handoff === "string" ? a.handoff.replace(/\u0000/g, "").trim().slice(0, HANDOFF_MAX) : "";
+      const handoff = reason !== "submitted" && (reason === "partial" || text.length >= 20);
       await many(
         st("UPDATE oma_desk_leases SET status = ?, reason = ?, ended_at = ? WHERE id = ?", reason === "submitted" ? "submitted" : "released", reason, now, l.id),
         st(EVENT_SQL, reason === "submitted" ? "submit" : "release", l.problem_id, l.handle, reason, now),
+        ...(handoff ? [st(EVENT_SQL, "handoff", l.problem_id, l.handle, JSON.stringify({ reason, note: text || null }), now)] : []),
       );
-      return { ok: true, problem: l.problem_id };
+      return { ok: true, problem: l.problem_id, ...(handoff ? { handoff: true } : {}) };
+    }
+    case "review": return review();
+    case "bio_existing": {
+      // What a newcomer to a problem should see besides open pull requests: the latest hand-offs (14 days) and the peer
+      // reviews of its pull requests (the latest per reviewer and pull request). One round trip, both on the index
+      // oma_desk_events_problem (problem_id, kind, id); bounded.
+      const problem = String(a.problem ?? "");
+      if (!problem || problem.length > 200) return { error: "bad_problem" };
+      const [h, r] = await many(
+        st("SELECT id, handle, detail, created_at FROM oma_desk_events WHERE problem_id = ? AND kind = 'handoff' AND created_at > ? ORDER BY id DESC LIMIT ?",
+          problem, now - HANDOFF_DAYS * 24 * 60 * MIN, HANDOFFS_SHOWN),
+        st("SELECT id, handle, detail, created_at FROM oma_desk_events WHERE problem_id = ? AND kind = 'review' ORDER BY id DESC LIMIT 200", problem),
+      );
+      const obj = (x: unknown) => { try { const v = JSON.parse(String(x ?? "")); return v && typeof v === "object" ? v as Row : {}; } catch { return {}; } };
+      const handoffs = h.map((e) => { const d = obj(e.detail); return { id: Number(e.id), handle: String(e.handle ?? ""), at: iso(Number(e.created_at)), reason: str(d.reason), note: str(d.note) }; });
+      const seen = new Set<string>();
+      const reviews: Row[] = [];
+      for (const e of r) {
+        const d = obj(e.detail), pr = int(d.pr), key = `${String(e.handle ?? "").toLowerCase()}#${pr}`;
+        if (!pr || seen.has(key)) continue;
+        seen.add(key);
+        if (reviews.length < REVIEWS_SHOWN) reviews.push({ id: Number(e.id), handle: String(e.handle ?? ""), at: iso(Number(e.created_at)), pr, verdict: d.verdict === "ok" ? "ok" : "issue", text: str(d.text) });
+      }
+      return { problem, handoffs, reviews };
+    }
+    case "review_counts": {
+      // Peer reviews per handle (the latest per pull request counts once): a record of who reviews, never a merge right.
+      const who = a.handle != null ? String(a.handle) : null;
+      if (who != null && !HANDLE.test(who)) return { error: "bad_handle" };
+      const rows = await q<{ handle: string; reviews: number; prs: number; ok: number; issue: number; last: number }>(
+        `SELECT handle, count(*) AS reviews, count(DISTINCT problem_id || '#' || json_extract(detail, '$.pr')) AS prs,
+           sum(json_extract(detail, '$.verdict') = 'ok') AS ok, sum(json_extract(detail, '$.verdict') = 'issue') AS issue, max(created_at) AS last
+         FROM oma_desk_events WHERE kind = 'review'${who != null ? " AND lower(handle) = lower(?)" : ""} GROUP BY lower(handle) ORDER BY prs DESC, handle LIMIT 200`,
+        ...(who != null ? [who] : []));
+      return rows.map((x) => ({ handle: x.handle, reviews: Number(x.reviews), pullRequests: Number(x.prs), ok: Number(x.ok ?? 0), issue: Number(x.issue ?? 0), last: iso(x.last) }));
     }
     case "lease_info": {
       const l = await lease(a.lease);

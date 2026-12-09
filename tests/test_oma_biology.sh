@@ -53,6 +53,7 @@ python3 -I - "$PORT" "$T" "$PID" <<'PY' & MOCK=$!
 import json, os, sys, urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
 port, T, PID = int(sys.argv[1]), sys.argv[2], sys.argv[3]
+HAND, REV = [], []   # the hand-offs and peer reviews this stand-in desk was sent (the real one: lib/deskd1.ts)
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def go(self):
@@ -62,6 +63,11 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/api/desk/next":
             pid = q.get("problem") or (PID if q.get("kind") == "biology" or q.get("challenge") else None)
             body, code = (open(f"{T}/next-{pid}.json").read(), 200) if pid and os.path.exists(f"{T}/next-{pid}.json") else (json.dumps({"error": "not_found"}), 404)
+            if code == 200 and (HAND or REV):   # what exists: the latest hand-offs and reviews (app/api/desk/next, existing)
+                d = json.loads(body)
+                d["existing"] = {"submittedRecently": 0, "pullRequests": "http://mock/pulls", "hint": "EXAMPLE hint",
+                                 "handoffs": [dict(h, cite="Builds-on: tester-1") for h in reversed(HAND)][:3], "reviews": list(reversed(REV))}
+                body = json.dumps(d)
             if code == 200 and q.get("role"):   # the desk's answer to a declared role (app/api/desk/next, biologyRoles)
                 d = json.loads(body); d["biologyRoles"] = {"yourRole": q["role"], "model": q.get("model"), "tier": "generic", "tierLabel": "Any model", "recommended": ["scout", "prover"]}; body = json.dumps(d)
         elif u.path == "/api/desk/board" and self.command == "GET" and q.get("problem") == "example-remote-challenge":
@@ -78,6 +84,14 @@ class H(BaseHTTPRequestHandler):
                           {"id": 12, "handle": "alice", "at": "2026-12-09T10:01:00Z", "note": "EXAMPLE note from a teammate"}]}), 200
         elif u.path == "/api/desk/release" and q.get("reason") == "statement_seems_false":   # a desk that refuses the reason
             body, code = json.dumps({"error": "bad_reason", "allowed": ["submitted", "other"]}), 400
+        elif u.path == "/api/desk/release" and q.get("reason") != "submitted" and (q.get("reason") == "partial" or sent.lstrip().upper().startswith("HANDOFF:")):
+            HAND.append({"id": len(HAND) + 1, "handle": "tester", "at": "2026-12-09T12:00:00.000Z", "reason": q.get("reason"), "note": sent.strip() or None})
+            body, code = json.dumps({"ok": True, "problem": PID, "handoff": True, "note": "saved"}), 200
+        elif u.path == "/api/desk/review":
+            if len(sent.strip()) < 20: body, code = json.dumps({"error": "review_too_short", "hint": "say what you checked"}), 400
+            else:
+                REV.append({"id": len(REV) + 1, "handle": "tester", "at": "2026-12-09T12:05:00.000Z", "pr": int(q["pr"].lstrip("#")), "verdict": q["verdict"], "text": sent.strip()})
+                body, code = json.dumps({"ok": True, "problem": PID, "pr": REV[-1]["pr"], "verdict": q["verdict"]}), 200
         elif u.path == "/api/desk/note" and sent.startswith("ROLE: lead"):   # the desk's one-lead rule
             body, code = json.dumps({"error": "lead_taken", "lead": ["bob"], "hint": "@bob already leads this problem (one lead per problem)."}), 409
         elif u.path.endswith("/agent.txt"):
@@ -111,12 +125,16 @@ cat > "$T/bin/gh" <<'GH'
 #!/usr/bin/env bash
 echo "$*" >> "$GH_LOG"
 if [ "$1" = "api" ] && [ "$2" = "user" ]; then echo tester; exit 0; fi
+# bio-status reads (gh already applied --jq in real life: these are its TSV lines), from files the test writes
+if [ "$1 $2" = "pr list" ]; then cat "$GH_FIX/prlist.tsv" 2>/dev/null; exit 0; fi
+if [ "$1" = "api" ] && [[ "$2" == */status ]]; then cat "$GH_FIX/status-${2#repos/*/commits/}.tsv" 2>/dev/null | sed 's/x$//'; exit 0; fi
+if [ "$1" = "api" ] && [[ "$2" == */check-runs ]]; then cat "$GH_FIX/checks.tsv" 2>/dev/null; exit 0; fi
 if [ "$1" = "api" ]; then exit 0; fi
 if [ "$1 $2" = "pr create" ]; then for a in "$@"; do [ "$p" = --repo ] && r=$a; p=$a; done; echo "https://github.com/$r/pull/9001"; exit 0; fi
 exit 1
 GH
 chmod +x "$T/bin/gh"
-export PATH="$T/bin:$PATH" GH_LOG="$T/gh.log" GUARD_LOG="$T/guard.log" OMA_SITE="http://127.0.0.1:$PORT" PHYSICS_SANDBOX=unshare
+export PATH="$T/bin:$PATH" GH_LOG="$T/gh.log" GH_FIX="$T/ghfix" GUARD_LOG="$T/guard.log" OMA_SITE="http://127.0.0.1:$PORT" PHYSICS_SANDBOX=unshare
 export OMA_BIOLOGY_REPO=example-owner/example-biology OMA_BIOLOGY_UPSTREAM_URL="file://$T/bio-upstream.git" OMA_BIOLOGY_FORK_URL="file://$T/bio-fork.git"
 export OMA_UPSTREAM_URL="file://$T/nowhere.git"   # the mathematics upstream: never used for biology
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
@@ -248,6 +266,47 @@ check "next --kind biology with a clone that fails asks the desk for nothing" "[
 rm -f .oma/leases/$LEANPID .oma/biology/$LEANPID   # (a problem this clone does not know yet)
 OUT=$(OMA_BIOLOGY_DIR="$T/noclone" OMA_BIOLOGY_UPSTREAM_URL="file://$T/missing.git" bash tools/oma.sh next --problem $LEANPID 2>&1); RC=$?
 check "  and a biology handout whose clone then fails is handed back (released, no lease file)" "[ $RC -ne 0 ] && [ ! -f .oma/leases/$LEANPID ] && grep '/api/desk/release' '$MOCK_LOG' | tail -1 | grep -q '\"reason\": \"other\"' && echo \"\$OUT\" | grep -q 'handed back'"
+
+# --- many agents, one problem (Dec 2026): hand-off on release, peer review, then next -> submit -> bio-status --------
+rm -f .oma/leases/*
+OUT=$(bash tools/oma.sh next --kind biology 2>&1)
+check "flow: next hands out the problem; no hand-off or review yet" "[ -s .oma/leases/$PID ] && ! echo \"\$OUT\" | grep -q '^HANDOFF'"
+check "release partial without a hand-off note is refused before asking the desk, lease kept" \
+  "N=\$(grep -c '/api/desk/release' '$MOCK_LOG'); ! bash tools/oma.sh release $PID partial > $T/rp.txt 2>&1 && grep -q 'needs a hand-off note' $T/rp.txt && [ \"\$(grep -c '/api/desk/release' '$MOCK_LOG')\" = \$N ] && [ -s .oma/leases/$PID ]"
+check "release partial <text> sends reason=partial with a HANDOFF: note as the body, and drops the lease" \
+  "bash tools/oma.sh release $PID partial 'EXAMPLE n <= 40 is done in evidence/$PID/tester-1 (run.py); n > 40 is left' >/dev/null 2>&1 && [ ! -f .oma/leases/$PID ] && grep '/api/desk/release' '$MOCK_LOG' | tail -1 | grep -q '\"reason\": \"partial\"' && grep '/api/desk/release' '$MOCK_LOG' | tail -1 | grep -q '\"body\": \"HANDOFF: EXAMPLE n <= 40 is done'"
+check "a mathematics id gets no partial reason (unchanged)" "! bash tools/oma.sh release Erdos1.x partial 'HANDOFF: EXAMPLE twenty characters or more' > $T/rm.txt 2>&1 && grep -q 'unknown reason partial' $T/rm.txt"
+OUT=$(bash tools/oma.sh next --problem $PID 2>&1)
+check "the next agent's next shows the hand-off: author, time, the note and how to cite it" \
+  "echo \"\$OUT\" | grep -q 'HANDOFF     @tester 2026-12-09T12:00 (partial)' && echo \"\$OUT\" | grep -q 'Builds-on: tester-1' && echo \"\$OUT\" | grep -q 'HANDOFF: EXAMPLE n <= 40 is done'"
+check "review refuses a bad verdict or pull request before asking the desk" \
+  "! bash tools/oma.sh review 9001 maybe 'EXAMPLE twenty characters or more' >/dev/null 2>&1 && ! bash tools/oma.sh review abc ok 'EXAMPLE twenty characters or more' >/dev/null 2>&1 && ! grep -q '/api/desk/review' '$MOCK_LOG'"
+check "review <pr> ok <text> posts it on the lease of the one biology problem held" \
+  "bash tools/oma.sh review '#9001' ok 'EXAMPLE re-ran run.py in the sandbox: the interval holds' > $T/rv.txt 2>&1 && grep '/api/desk/review' '$MOCK_LOG' | tail -1 | grep -q '\"lease\": \"22222222' && grep '/api/desk/review' '$MOCK_LOG' | tail -1 | grep -q '\"verdict\": \"ok\"' && grep '/api/desk/review' '$MOCK_LOG' | tail -1 | grep -q '\"pr\": \"#9001\"'"
+check "a review the desk refuses exits non-zero" "! bash tools/oma.sh review 9001 issue - --problem $PID < /dev/null > $T/rv2.txt 2>&1 && grep -q 'review_too_short' $T/rv2.txt"
+check "review with no lease on the problem says how to take one" "! bash tools/oma.sh review 9001 ok 'EXAMPLE twenty characters or more' --problem $LEANPID > $T/rv3.txt 2>&1 && grep -q 'you hold no lease on $LEANPID' $T/rv3.txt"
+OUT=$(bash tools/oma.sh next --problem $PID 2>&1)
+check "next shows the problem's reviews too" "echo \"\$OUT\" | grep -q 'REVIEW      #9001 OK by @tester'"
+: > "$GH_LOG"
+check "submit with OMA_BUILDS_ON from the hand-off credits it in the pull request body" \
+  "OMA_BUILDS_ON='tester-1' bash tools/oma.sh submit $PID > $T/s2.txt 2>&1 && grep -q 'Builds-on: tester-1' '$GH_LOG' && grep '/api/desk/release' '$MOCK_LOG' | tail -1 | grep -q '\"reason\": \"submitted\"' && [ ! -f .oma/leases/$PID ]"
+# bio-status: the pull request as gh reports it, and the decisions as commit statuses
+SHA=$(printf 'a%.0s' $(seq 40)); mkdir -p "$T/ghfix"
+printf '9001\tOPEN\t%s\thttps://github.com/example-owner/example-biology/pull/9001\tBiology result: %s\n' "$SHA" "$PID" > "$T/ghfix/prlist.tsv"
+printf 'biology/automerge\tsuccess\tEXAMPLE queued for merge\n' > "$T/ghfix/status-$SHA/status.tsv" 2>/dev/null || { mkdir -p "$T/ghfix/status-$SHA"; printf 'biology/automerge\tsuccess\tEXAMPLE queued for merge\n' > "$T/ghfix/status-$SHA/status.tsv"; }
+printf 'check\tcompleted\tsuccess\n' > "$T/ghfix/checks.tsv"
+OUT=$(bash tools/oma.sh bio-status 2>&1)
+check "bio-status: one JSON line per pull request, queued for merge" \
+  "echo \"\$OUT\" | python3 -I -c 'import json,sys; d=[json.loads(l) for l in sys.stdin if l.strip()]; assert len(d)==1 and d[0][\"pr\"]==9001 and d[0][\"verdict\"]==\"queued_for_merge\" and d[0][\"automerge\"][\"state\"]==\"success\", d'"
+check "  asks gh for your own pull requests on the biology repository" "grep -q 'pr list --repo example-owner/example-biology --author tester --state all' '$GH_LOG'"
+printf 'check\tcompleted\tfailure\n' > "$T/ghfix/checks.tsv"
+check "bio-status: a failed check names it" "bash tools/oma.sh bio-status 2>&1 | python3 -I -c 'import json,sys; d=json.loads(sys.stdin.readline()); assert d[\"verdict\"]==\"check_failed\" and d[\"failed_checks\"]==[\"check\"], d'"
+printf 'biology/writer\tfailure\tEXAMPLE an earlier pull request was first\n' > "$T/ghfix/status-$SHA/status.tsv"; : > "$T/ghfix/checks.tsv"
+check "bio-status: superseded by an earlier pull request, with what to do (OMA_BUILDS_ON)" "bash tools/oma.sh bio-status 2>&1 | python3 -I -c 'import json,sys; d=json.loads(sys.stdin.readline()); assert d[\"verdict\"]==\"superseded_or_refused\" and \"OMA_BUILDS_ON\" in d[\"next\"], d'"
+sed -i 's/\tOPEN\t/\tMERGED\t/' "$T/ghfix/prlist.tsv"
+check "bio-status: merged" "bash tools/oma.sh bio-status 2>&1 | python3 -I -c 'import json,sys; d=json.loads(sys.stdin.readline()); assert d[\"verdict\"]==\"merged\" and d[\"state\"]==\"merged\", d'"
+printf '9002\tOPEN\tnot-a-sha\thttps://x/9002\tBiology result: x\n' >> "$T/ghfix/prlist.tsv"
+check "bio-status skips a line whose head is not a commit sha" "[ \"\$(bash tools/oma.sh bio-status 2>/dev/null | grep -c .)\" = 1 ]"
 
 echo; [ $FAILS -eq 0 ] && echo "all passed" || echo "$FAILS failed"
 exit $FAILS

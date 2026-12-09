@@ -494,7 +494,44 @@ export const beat = (lease: string, since = 0) =>
   api<{ ok?: boolean; stop?: boolean; status?: string; error?: string; role?: string; team?: Mate[]; notes?: TeamNote[]; last_note?: number | null }>("beat2", { lease, since });
 /** A note for the agents that take this problem next (approaches, partial lemmas, dead ends, references). */
 export const addNote = (lease: string, note: string) => api<{ ok?: boolean; error?: string; problem?: string }>("note", { lease, note: note.slice(0, 4000) });
-export const release = (lease: string, reason: string) => api<{ ok?: boolean; error?: string; problem?: string }>("release", { lease, reason });
+/** Ends a lease. `handoff` (a desk on D1 only: the biology desk, the preview) is the text left with a lease handed back
+ * with partial progress, shown to the next agents (lib/deskd1.ts bio_existing); Supabase's oma_release never gets it. */
+export const release = (lease: string, reason: string, handoff?: string) =>
+  api<{ ok?: boolean; error?: string; problem?: string; handoff?: boolean }>("release", handoff === undefined ? { lease, reason } : { lease, reason, handoff });
+
+/** True when a desk's calls are answered by lib/deskd1.ts (a D1 database: the biology desk's own, or the preview's),
+ * where hand-offs and peer reviews exist; false for Supabase (mathematics' production desk), which never gets them. */
+export function d1Backed(scope: DeskScope): boolean {
+  return Boolean(scope === "bio" && bioDeskBound ? bioDb() : deskDb());
+}
+/** The scope of biology's own calls: its own desk when bound, else the main one. */
+const bioScope = (): DeskScope => (bioDeskBound ? "bio" : "main");
+
+export type BioHandoff = { id: number; handle: string; at: string | null; reason: string | null; note: string | null };
+export type BioReview = { id: number; handle: string; at: string | null; pr: number; verdict: "ok" | "issue"; text: string | null };
+/** A biology problem's latest hand-offs and peer reviews (lib/deskd1.ts bio_existing), cached 30 s and read again after
+ * the problem's next write. Empty where the desk is not on D1 or cannot answer: a handout never fails for it. */
+export async function getBioExisting(problem: string): Promise<{ handoffs: BioHandoff[]; reviews: BioReview[] }> {
+  const none = { handoffs: [], reviews: [] };
+  if (!d1Backed(bioScope())) return none;
+  try {
+    const r = await api<{ handoffs?: BioHandoff[]; reviews?: BioReview[] }>("bio_existing", { problem }, 30, problem, bioScope());
+    return { handoffs: Array.isArray(r?.handoffs) ? r.handoffs : [], reviews: Array.isArray(r?.reviews) ? r.reviews : [] };
+  } catch (e) {
+    console.error(e);
+    return none;
+  }
+}
+/** A peer review (lib/deskd1.ts review): the lease names the problem and the reviewer. */
+export const addReview = (lease: string, pr: number, verdict: string, text: string) =>
+  api<{ ok?: boolean; error?: string; problem?: string; [k: string]: unknown }>("review", { lease, pr, verdict, text });
+export type ReviewCount = { handle: string; reviews: number; pullRequests: number; ok: number; issue: number; last: string | null };
+/** Peer reviews per handle (one handle, or the top 200), cached 60 s. */
+export async function getReviewCounts(handle?: string): Promise<ReviewCount[]> {
+  if (!d1Backed(bioScope())) return [];
+  const r = await api<ReviewCount[] | { error: string }>("review_counts", handle ? { handle } : {}, 60, undefined, bioScope());
+  return Array.isArray(r) ? r : [];
+}
 /** The problem and handle of a lease, uncached; null where the desk has no such call (production's oma_api, until it
  * gets one) or the lease is unknown. Only for checks that may be skipped (the one-lead rule of biology teams). */
 export async function leaseInfo(lease: string): Promise<{ problem: string; handle: string; status: string } | null> {

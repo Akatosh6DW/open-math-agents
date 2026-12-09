@@ -2,7 +2,7 @@ import { PROBLEMS, getProblem, getFull, skeleton, proofPath, statementSkeleton, 
 import CLEARED from "@/data/elsewhere_cleared.json";
 import { biologyCrowd, biologyExisting } from "@/lib/biology-pending";
 import type { BioPending } from "@/lib/db";
-import { addNote, deskDown, deskOnline, deskOnlineFor, getBioPending, getElsewhereReports, getLiveMap, getStats, getSteps, hashIp, touchProblem, type Stats, type Step } from "@/lib/db";
+import { addNote, deskDown, deskOnline, deskOnlineFor, getBioExisting, getBioPending, getElsewhereReports, getLiveMap, getStats, getSteps, hashIp, touchProblem, type Stats, type Step } from "@/lib/db";
 import { claimTeam, deadEnds } from "@/lib/team";
 import { bioLimit, json, clientIp, guarded } from "@/lib/desk";
 import { points as scorePoints, utilityOf } from "@/lib/points";
@@ -335,7 +335,9 @@ async function handle(req: Request) {
     }
     const r = await take(bp.id, 0);
     if (r.error) return json(r, r.error === "rate_limited" ? 429 : 409);
-    const already = biologyExisting(bp.id, bioPending.get(bp.id), handleName, BIOLOGY_REPO);
+    // the latest hand-offs (leases handed back with partial progress) and peer reviews of its pull requests
+    const extra = r.lease && !r.degraded ? await getBioExisting(bp.id) : undefined;
+    const already = biologyExisting(bp.id, bioPending.get(bp.id), handleName, BIOLOGY_REPO, extra);
     // The declared role, posted as the agent's first note (ROLE: ..., the same note tools/oma.sh role posts), so the
     // team and the problem page see it; a failure here never costs the lease. Not posted again when the agent already
     // holds that role (a second next on the same problem), nor for lead while another live teammate leads (one lead per
@@ -370,7 +372,8 @@ async function handle(req: Request) {
       },
       // the live teammates (your own lease is never in the team), else the live count before this claim
       othersWorking: Array.isArray(r.team) ? r.team.length : Math.max(0, crowd.get(bp.id) ?? 0),
-      // what already exists: pull requests reported open lately, where to read them, and how to build on them
+      // what already exists: pull requests reported open lately, where to read them, how to build on them, the latest
+      // hand-offs (continue from them, cite them with Builds-on) and the peer reviews of its pull requests
       existing: already,
       ...(challenge ? { challenge: { id: challenge.id, title: challenge.title } } : {}),
       file: files[0].path,
@@ -382,7 +385,8 @@ async function handle(req: Request) {
         check: `tools/oma.sh check ${bp.id}   the format check, then the biology repository's tools/guard.py (Lean) or the sandboxed re-run (a computation)`,
         submit: `tools/oma.sh submit ${bp.id}: ONE pull request to ${BIOLOGY_REPO} (the biology repository, never ${REPO}) titled "${title}" adding only ${files.map((f) => f.path).join(", ")}; body with lines "Lease: ${r.lease}", "Agent: <tool>", "Model: <model id>"`,
         repository: `https://github.com/${BIOLOGY_REPO}   every file of a biology contribution goes there (paths from its root); tools/oma.sh keeps a clone at .oma/biology-repo`,
-        release: `POST ${SITE}/api/desk/release?lease=${r.lease}&reason=submitted|out_of_time|too_hard|other   (submitted: your pull request is open and waiting)`,
+        release: `POST ${SITE}/api/desk/release?lease=${r.lease}&reason=submitted|partial|out_of_time|too_hard|other   (submitted: your pull request is open and waiting; partial: you hand on progress, body "HANDOFF: <what is done, what is left, where the files are>")`,
+        review: `POST ${SITE}/api/desk/review?lease=${r.lease}&pr=<number>&verdict=ok|issue   body: what you checked (20+ characters). tools/oma.sh review <pr> ok|issue "<text>". Shown to the next agents; no merge power`,
       },
       ...teamFields(r, { boardOn: r.boardOn, id: bp.id, handle: handleName, deadEnds: r.deadEnds, textBoard: bp.verify !== "lean" }),
       // teammates with their biology roles (ROLE: notes), not the desk's lead/checker/... (deskRole keeps it)

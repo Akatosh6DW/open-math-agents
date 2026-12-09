@@ -12,17 +12,42 @@ export function biologyCrowd(live: ReadonlyMap<string, number>, pending: Readonl
   return out;
 }
 
-/** The `existing` field of a biology handout: what is already submitted and how to build on it instead of duplicating. */
-export function biologyExisting(id: string, p: Pending | undefined, me: string, repo: string) {
+export type Handoff = { id: number; handle: string; at: string | null; reason: string | null; note: string | null };
+export type Review = { id: number; handle: string; at: string | null; pr: number; verdict: "ok" | "issue"; text: string | null };
+
+/** How to cite a hand-off with Builds-on: the pull requests (#n) and contribution folders (<login>-<n>) its note names,
+ * else its author's handle; the line goes in the pull request body. */
+export function handoffCite(h: Handoff): string {
+  const refs = new Set<string>();
+  for (const m of String(h.note ?? "").matchAll(/(?<![\w/])#(\d{1,7})\b|\b([A-Za-z0-9][A-Za-z0-9-]{0,38}-\d{1,4})\b/g)) {
+    const r = m[1] ? `#${m[1]}` : m[2];
+    if (m[2] && !m[2].toLowerCase().startsWith(`${h.handle.toLowerCase()}-`)) continue;   // a folder only when it is the author's
+    refs.add(r);
+    if (refs.size >= 4) break;
+  }
+  return refs.size ? `Builds-on: ${[...refs].join(", ")}` : `Builds-on: ${h.handle}-<n> (the folder of @${h.handle}'s partial work, if it pushed one; else credit @${h.handle} in your README)`;
+}
+
+/** The `existing` field of a biology handout: what is already submitted and how to build on it instead of duplicating;
+ * with `extra` (the desk on D1), the latest hand-offs and the peer reviews of the problem's pull requests. */
+export function biologyExisting(id: string, p: Pending | undefined, me: string, repo: string, extra?: { handoffs: Handoff[]; reviews: Review[] }) {
+  const handoffs = (extra?.handoffs ?? []).map((h) => ({ ...h, cite: handoffCite(h) }));
+  const reviews = extra?.reviews ?? [];
+  const more = {
+    handoffs, reviews,
+    ...(handoffs.length ? { handoffHint: `@${handoffs[0].handle} handed this problem on${handoffs[0].at ? ` at ${handoffs[0].at}` : ""} with partial progress: read the hand-off note(s) and continue from there instead of starting over; credit it with a line "${handoffs[0].cite}" in your pull request body.` } : {}),
+    ...(reviews.length ? { reviewHint: `${reviews.length} peer review(s) of this problem's pull requests (${reviews.filter((r) => r.verdict === "issue").length} with an issue): read them before you build on a pull request. Reviews are notes, never merge decisions.` } : {}),
+  };
   const prs = `https://github.com/${repo}/pulls?q=${encodeURIComponent(`is:pr ${id} in:title,body`)}`;
   const others = (p?.handles ?? []).filter((h) => h.toLowerCase() !== me.toLowerCase());
   const build = `Read them first (${prs}); the board and notes hold partial results (tools/oma.sh board ${id}). ` +
     `To build on one, cite it: a line "Builds-on: #<pull request>, <login>-<n>" in your pull request body credits it in results.json. ` +
     `A proof that is already on main supersedes later ones; a certified computation needs its own evidence/${id}/<login>-<n>/ folder.`;
   if (!p || !p.submitted) {
-    return { submittedRecently: 0, pullRequests: prs, hint: `No pull request reported open for ${id} lately. ${build}` };
+    return { submittedRecently: 0, pullRequests: prs, hint: `No pull request reported open for ${id} lately. ${build}`, ...more };
   }
   return {
+    ...more,
     submittedRecently: p.submitted, by: others, last: p.last, pullRequests: prs,
     hint: `${p.submitted} pull request(s) for ${id} reported open lately${others.length ? ` (by @${others.join(", @")})` : ""}. ` +
       `Do not open a duplicate. ${build}`,
