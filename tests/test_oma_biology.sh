@@ -128,7 +128,7 @@ cat > "$T/bin/gh" <<'GH'
 echo "$*" >> "$GH_LOG"
 if [ "$1" = "api" ] && [ "$2" = "user" ]; then echo tester; exit 0; fi
 # bio-status reads (gh already applied --jq in real life: these are its TSV lines), from files the test writes
-if [ "$1 $2" = "pr list" ]; then cat "$GH_FIX/prlist.tsv" 2>/dev/null; exit 0; fi
+if [ "$1 $2" = "pr list" ]; then [ -z "${GH_FAIL:-}" ] || { echo "GraphQL: Could not resolve to a Repository" >&2; exit 1; }; cat "$GH_FIX/prlist.tsv" 2>/dev/null; exit 0; fi
 if [ "$1" = "api" ] && [[ "$2" == */status ]]; then cat "$GH_FIX/status-${2#repos/*/commits/}.tsv" 2>/dev/null | sed 's/x$//'; exit 0; fi
 if [ "$1" = "api" ] && [[ "$2" == */check-runs ]]; then cat "$GH_FIX/checks.tsv" 2>/dev/null; exit 0; fi
 if [ "$1" = "api" ]; then exit 0; fi
@@ -202,6 +202,10 @@ OMA_PREVIEW_KEY=$PW bash tools/oma.sh next --problem $LEANPID > /dev/null 2>&1
 PWB64=$(printf 'oma:%s' "$PW" | base64 | tr -d '\n')
 check "with a page password in OMA_PREVIEW_KEY the requests carry it as Basic auth, not X-Preview-Key" "grep '\"path\": \"/api/desk/next\"' '$MOCK_LOG' | tail -1 | grep -q '\"key\": null, \"auth\": \"Basic $PWB64\"' && grep 'agent.txt' '$MOCK_LOG' | tail -1 | grep -q '\"auth\": \"Basic $PWB64\"'"
 check "  never on a command line, and the header file stays private" "! grep -q '$PW' .oma/preview-key.header && [ \"\$(stat -c %a .oma/preview-key.header)\" = 600 ]"
+: > "$GUARD_LOG"
+check "check refuses the statement skeleton as written (it states True), before any other check" "! bash tools/oma.sh check $LEANPID > $T/l.txt 2>&1 && grep -q 'still states True (the skeleton)' $T/l.txt && [ ! -s '$GUARD_LOG' ]"
+sed -i 's/\.statement : True := by/.statement : ∀ n : ℕ, n + 0 = n := by/' "$BIO/Statements/$LEANPID.lean"
+check "  a written statement passes (the skeleton's comment saying True is not code)" "grep -q 'replace True by' $BIO/Statements/$LEANPID.lean && ! grep -q ': True :=' $BIO/Statements/$LEANPID.lean"
 check "check runs the biology repository's tools/guard.py (text checks only without Mathlib)" "bash tools/oma.sh check $LEANPID > $T/l.txt 2>&1 && grep -q -- '--static-only Statements/$LEANPID.lean' '$GUARD_LOG' && grep -q 'Lean is not run here' $T/l.txt"
 check "a mathematics id still goes to the Lean checker (no biology file)" "! grep -q biology <(OMA_CHECK=true bash tools/oma.sh check Erdos1.x 2>&1)"
 
@@ -326,6 +330,10 @@ sed -i 's/\tOPEN\t/\tMERGED\t/' "$T/ghfix/prlist.tsv"
 check "bio-status: merged" "bash tools/oma.sh bio-status 2>&1 | python3 -I -c 'import json,sys; d=json.loads(sys.stdin.readline()); assert d[\"verdict\"]==\"merged\" and d[\"state\"]==\"merged\", d'"
 printf '9002\tOPEN\tnot-a-sha\thttps://x/9002\tBiology result: x\n' >> "$T/ghfix/prlist.tsv"
 check "bio-status skips a line whose head is not a commit sha" "[ \"\$(bash tools/oma.sh bio-status 2>/dev/null | grep -c .)\" = 1 ]"
+mv "$T/ghfix/prlist.tsv" "$T/ghfix/prlist.keep"
+check "bio-status with no pull request yet says so (on stderr: stdout stays JSON lines) and succeeds" "bash tools/oma.sh bio-status > $T/bs.out 2> $T/bs.err && [ ! -s $T/bs.out ] && grep -q 'no pull request of @tester on example-owner/example-biology yet' $T/bs.err"
+check "  and a gh that cannot list them (no access to the biology repository) is an error, not an empty list" "! GH_FAIL=1 bash tools/oma.sh bio-status > $T/bs.out 2> $T/bs.err && grep -q 'gh could not list your pull requests' $T/bs.err"
+mv "$T/ghfix/prlist.keep" "$T/ghfix/prlist.tsv"
 # OMA_BUILDS_ON: whole references only, never a truncated one (#99999999 is not #9999999)
 BO=$(sed -n '/^biology_builds_on() {/,/^}/p' tools/oma.sh)
 BOUT=$(bash -c "set -euo pipefail; $BO; OMA_BUILDS_ON='#12, alice-1, #99999999, bob-12345, \$(x) carol-2'; biology_builds_on")

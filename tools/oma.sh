@@ -1096,6 +1096,15 @@ biology_check_cmd() {  # <id> [<login>-<n>]: 0 when the contribution passes the 
       fi;;
     lean)
       [ -f "$BIO/tools/guard.py" ] || die "$BIO/tools/guard.py is missing: update the biology clone (rm -rf $BIO; tools/oma.sh next --problem $id)"
+      # the statement skeleton states True until it is written: such a file would pass the text checks and only cost
+      # a reviewer's time, so it is refused here (comments are not code: the skeleton's "replace True" line is one)
+      if [[ ${files[0]} == Statements/* ]] && python3 -I -c 'import re,sys
+t = open(sys.argv[1], encoding="utf-8").read()
+t = re.sub(r"/-.*?-/", " ", t, flags=re.S); t = re.sub(r"--[^\n]*", " ", t)
+sys.exit(0 if re.search(r"\bstatement\s*:\s*True\s*:=", t) else 1)' "$BIO/${files[0]}"; then
+        echo "oma: ${files[0]} still states True (the skeleton): replace True by the exact statement of the problem (the brief: $STATE/briefs/$id.txt)"
+        return 1
+      fi
       guard=(python3 -I "$BIO/tools/guard.py" --root "$BIO")
       # Lean itself only where the biology clone has Mathlib (cd $BIO && lake exe cache get); else the text checks.
       if [[ ${OMA_BIOLOGY_LEAN:-auto} == static ]] || ! command -v lake >/dev/null 2>&1 || [ ! -d "$BIO/.lake/packages/mathlib" ]; then
@@ -1219,8 +1228,13 @@ biology_builds_on() {
 biology_status_cmd() {
   local me; me=$(handle)
   command -v gh >/dev/null 2>&1 || die "bio-status needs the GitHub CLI (gh auth login)"
-  gh pr list --repo "$BIOLOGY_REPO" --author "$me" --state all --limit "${OMA_BIO_STATUS_LIMIT:-20}" \
-      --json number,title,state,headRefOid,url --jq '.[] | [.number, .state, .headRefOid, .url, .title] | @tsv' |
+  local prs
+  # gh failing (no access to the biology repository, network) is said, not taken for "no pull request"
+  prs=$(gh pr list --repo "$BIOLOGY_REPO" --author "$me" --state all --limit "${OMA_BIO_STATUS_LIMIT:-20}" \
+      --json number,title,state,headRefOid,url --jq '.[] | [.number, .state, .headRefOid, .url, .title] | @tsv') ||
+    die "gh could not list your pull requests on $BIOLOGY_REPO (gh auth status; is your account allowed to read it?)"
+  [ -n "$prs" ] || { echo "oma: no pull request of @$me on $BIOLOGY_REPO yet (tools/oma.sh submit <id> opens one)" >&2; return 0; }
+  printf '%s\n' "$prs" |
   while IFS=$'\t' read -r n state sha url title; do
     [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || continue
     statuses=$(gh api "repos/$BIOLOGY_REPO/commits/$sha/status" --jq '.statuses[] | [.context, .state, .description] | @tsv' 2>/dev/null || true)
