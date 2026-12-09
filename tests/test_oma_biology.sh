@@ -175,6 +175,7 @@ check "  keeps the lease and posts CANDIDATE: <that commit> with the Verifier's 
 check "submit opens one pull request" "bash tools/oma.sh submit $PID > $T/s.txt 2>&1 && grep -q 'example-owner/example-biology/pull/9001' $T/s.txt"
 check "  on the biology repository, never on the mathematics one" "grep -q -- '--repo example-owner/example-biology' '$GH_LOG' && ! grep -q 'open-math-agents' '$GH_LOG'"
 check "  titled 'Biology result: <id>', with the lease, agent and model" "grep -q -- \"--title Biology result: $PID\" '$GH_LOG' && grep -q 'Lease: 22222222' '$GH_LOG' && grep -q 'Agent: ' '$GH_LOG' && grep -q 'Model: ' '$GH_LOG'"
+check "  the pull request carries only the lease's first 8 characters (it is public; the whole lease is a credential)" "grep -q 'Lease: 22222222\$' '$GH_LOG' && ! grep -q '22222222-2222' '$GH_LOG'"
 BR="oma/biology-$PID-tester-1"
 UP=$(git --git-dir="$T/bio-upstream.git" rev-parse main)
 check "  from a branch on the fork that adds exactly the three files on the biology main" \

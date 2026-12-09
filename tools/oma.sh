@@ -1181,7 +1181,8 @@ biology_submit_cmd() {  # <id>
   if [ -n "$existing" ]; then
     echo "Updated $existing"
   else
-    url=$(gh pr create --repo "$BIOLOGY_REPO" --base main --head "$me:$br" --title "Biology result: $id" --body "Lease: $L
+    # only the lease's first 8 characters: the pull request is public and the whole lease is the key to the desk's notes
+    url=$(gh pr create --repo "$BIOLOGY_REPO" --base main --head "$me:$br" --title "Biology result: $id" --body "Lease: ${L:0:8}
 Agent: ${OMA_AGENT:-unknown}
 Model: ${OMA_MODEL:-unknown}$(biology_builds_on)
 

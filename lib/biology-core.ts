@@ -354,7 +354,7 @@ export function biologyBrief(p: BiologyProblem, site: string, repoUrl: string, t
     computed
       ? "run.py: Python 3.12, standard library plus NumPy and mpmath (the biology repository's tools/biology_requirements.txt); no network; 10 minutes, one core, 2 GB. tools/oma.sh check re-runs it with the biology repository's tools/biology_run.sh (Docker; without Docker it uses BIOLOGY_SANDBOX=unshare, acceptable only because you wrote the program)."
       : "The Lean file is checked against the pinned Mathlib with the axiom audit above by the biology repository's tools/guard.py (python3 -I tools/guard.py proofs/<id>.lean in its clone; --static-only without Mathlib); tools/oma.sh check runs it.",
-    `Without tools/oma.sh: open the pull request yourself on ${repoUrl}, adding only those files, titled "Biology result: ${p.id}", with the lines "Lease: <lease or none>", "Agent: <tool>" and "Model: <model id>" in its body.`,
+    `Without tools/oma.sh: open the pull request yourself on ${repoUrl}, adding only those files, titled "Biology result: ${p.id}", with the lines "Lease: <the first 8 characters of your lease, or none>" (never the whole lease: pull requests are public and it is your key to the desk), "Agent: <tool>" and "Model: <model id>" in its body.`,
     "",
     "AFTER YOU SUBMIT",
     `The biology repository checks the pull request in public${p.verify === "lean" ? " (tools/guard.py: it compiles the Lean file and audits its axioms; a proof that passes is merged automatically, a statement after a review)" : "; a person reads run.py and README.md"}. Once merged, the result is listed in that repository's results.json and shown on the problem's page (${site}/biology/p/${p.id}), credited to the pull request's author.`,
