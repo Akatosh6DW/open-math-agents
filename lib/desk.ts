@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { env as cfEnv } from "cloudflare:workers";
-import { BIO_LIMITS, BIO_RL_BINDINGS, Throttle, takeShared, throttled, type CounterDb, type RateLimiter } from "@/lib/deskthrottle";
+import { BIO_LIMITS, BIO_RL_BINDINGS, Throttle, clientIpOf, takeShared, throttled, type CounterDb, type RateLimiter } from "@/lib/deskthrottle";
 import { isBioLease } from "@/lib/deskd1";
 
 export function json(body: unknown, status = 200) {
@@ -28,9 +28,9 @@ export function guarded(h: (req: Request) => Promise<Response>) {
   };
 }
 
+/** The caller's address (lib/deskthrottle.ts clientIpOf: Cloudflare's own header first, never a client-set one). */
 export function clientIp(req: Request) {
-  const xf = req.headers.get("x-forwarded-for");
-  return xf ? xf.split(",")[0].trim() : req.headers.get("x-real-ip");
+  return clientIpOf(req.headers);
 }
 
 const BIO_THROTTLE = new Throttle();

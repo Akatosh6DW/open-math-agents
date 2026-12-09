@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { BIO_LIMITS, BIO_RL_BINDINGS, Throttle, takeDb, takeShared, throttled } from "../lib/deskthrottle.ts";
+import { BIO_LIMITS, BIO_RL_BINDINGS, Throttle, clientIpOf, takeDb, takeShared, throttled } from "../lib/deskthrottle.ts";
 
 test("a key over its limit waits until its oldest request leaves the window", () => {
   const t = new Throttle();
@@ -149,4 +149,15 @@ test("the database comes before the binding, and the binding counts when the dat
 test("takeDb rethrows errors other than a missing table", async () => {
   const bad = { prepare: () => ({ bind: () => ({ first: async () => { throw new Error("SQLITE_BUSY"); }, run: async () => ({}) }) }) };
   await assert.rejects(takeDb(bad, "k", BIO_LIMITS.next, 0), /SQLITE_BUSY/);
+});
+
+test("the per-address limit keys on Cloudflare's address, not a client-set X-Forwarded-For", () => {
+  const h = (o) => new Headers(o);
+  // a client that writes its own X-Forwarded-For on each request: Cloudflare appends, CF-Connecting-IP stays the same
+  assert.equal(clientIpOf(h({ "cf-connecting-ip": "192.0.2.7", "x-forwarded-for": "198.51.100.1, 192.0.2.7" })), "192.0.2.7");
+  assert.equal(clientIpOf(h({ "cf-connecting-ip": "192.0.2.7", "x-forwarded-for": "198.51.100.2, 192.0.2.7" })), "192.0.2.7");
+  // without Cloudflare (local runs) the old headers still answer
+  assert.equal(clientIpOf(h({ "x-forwarded-for": "192.0.2.9, 10.0.0.1" })), "192.0.2.9");
+  assert.equal(clientIpOf(h({ "x-real-ip": "192.0.2.10" })), "192.0.2.10");
+  assert.equal(clientIpOf(h({})), null);
 });

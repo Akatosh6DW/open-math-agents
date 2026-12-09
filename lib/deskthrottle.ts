@@ -150,3 +150,16 @@ export function throttled(what: string, retryAfter: number, limit: Limit) {
     hint: `Too many ${what} requests from this agent: wait ${retryAfter} s. tools/oma.sh beats every 7 minutes; poll the board at most once a minute.`,
   };
 }
+
+/**
+ * The caller's address, for the desk's per-address claim limit (30 a minute, hashed). On Cloudflare the client can send
+ * its own X-Forwarded-For (Cloudflare appends to it), so its first entry is whatever the caller wrote: a new value per
+ * request used to escape the limit. CF-Connecting-IP is set by Cloudflare itself; the old headers stay only as the
+ * fallback where it is absent (local runs, tests). Takes the headers only, so the unit tests share this copy.
+ */
+export function clientIpOf(h: { get(name: string): string | null }): string | null {
+  const cf = h.get("cf-connecting-ip")?.trim();
+  if (cf) return cf;
+  const xf = h.get("x-forwarded-for");
+  return xf ? xf.split(",")[0].trim() : h.get("x-real-ip");
+}
