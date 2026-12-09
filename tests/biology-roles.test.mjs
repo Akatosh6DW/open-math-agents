@@ -196,6 +196,10 @@ test("the protocol text says how to claim, hand off, sign off, and states the ex
   }
   for (const r of D.roles) assert.ok(t.includes(r.task), r.id);
   assert.ok(!/vote/i.test(t));
+  // --folder is for a computation's evidence folder (tools/oma.sh refuses it on a Lean problem): a Lean candidate is
+  // checked from the biology clone
+  assert.match(t, /a computation: tools\/oma\.sh check some-id --folder <login>-<n>/);
+  assert.match(t, /a Lean file: fetch that branch, put the file in \.oma\/biology-repo and run tools\/oma\.sh check some-id\)/);
 });
 
 test("several roles: in one ROLE: note or in several, a drop note gives roles up (desk test findings, Dec 2026)", () => {
