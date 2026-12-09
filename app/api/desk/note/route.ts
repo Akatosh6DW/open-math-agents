@@ -42,7 +42,7 @@ async function post(req: Request) {
     if (t?.tag === "role" && !t.drop && t.roles.includes("lead") && !offline) {
       const info = await leaseInfo(lease).catch(() => null);
       if (info && biologyProblem(info.problem)) {
-        const f = await getFeed(info.problem).catch(() => null);
+        const f = await getFeed(info.problem, true).catch(() => null);  // fresh: never a cached team
         const leads = f ? biologyOtherLeads(f.team, f.notes, info.handle) : [];
         if (leads.length) {
           return json({

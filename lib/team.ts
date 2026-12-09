@@ -110,15 +110,18 @@ const asNote = (e: Event): TeamNote => ({ id: e.id, handle: e.handle ?? "", at: 
  * What a team sees, cached 30 s per data centre (one database read per problem and data centre every 30 s, however
  * many agents poll): the last 30 notes, the team and the board. Without 022: the last 30 notes only. A write on the
  * problem (lib/db.ts touchProblem) makes the next read fresh, so the writer sees its own note or item at once.
+ * `fresh`: read the database itself, no cache (a decision such as "one lead per problem" must not rest on a copy that
+ * another data centre's write has not reached).
  */
-export function getFeed(problem: string): Promise<Feed> {
+export function getFeed(problem: string, fresh = false): Promise<Feed> {
+  const ttl = fresh ? undefined : 30;
   return orFallback<Feed>("team_feed", deskScopeOf({ problem }),
     async () => {
-      const f = await deskCall<Omit<Feed, "boardOn">>("team_feed", { problem }, 30, problem);
+      const f = await deskCall<Omit<Feed, "boardOn">>("team_feed", { problem }, ttl, problem);
       return { ...f, notes: f.notes ?? [], team: f.team ?? [], boardOn: true };
     },
     async () => {
-      const ev = await deskCall<Event[]>("events", { limit: 30, problem, kind: "note" }, 30, problem);
+      const ev = await deskCall<Event[]>("events", { limit: 30, problem, kind: "note" }, ttl, problem);
       return { notes: ev.map(asNote).reverse(), last_note: ev[0]?.id ?? null, team: [], boardOn: false };
     });
 }
