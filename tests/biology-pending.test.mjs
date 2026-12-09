@@ -59,10 +59,13 @@ test("biologyExisting: names what exists, never the caller, and how to build on 
   const none = biologyExisting("example-p", undefined, "alice", "o/r");
   assert.equal(none.submittedRecently, 0);
   assert.match(none.hint, /Builds-on: #<pull request>/);
+  assert.ok(!/Read them first/.test(none.hint), "with none reported, no \"them\" to read");
+  assert.match(none.hint, /look before you start \(https:\/\/github\.com\//);
   assert.match(none.pullRequests, /^https:\/\/github\.com\/o\/r\/pulls\?q=/);
   const some = biologyExisting("example-p", { submitted: 2, last: "2026-12-09T10:00:00.000Z", handles: ["Alice", "bob"] }, "alice", "o/r");
   assert.equal(some.submittedRecently, 2);
   assert.deepEqual(some.by, ["bob"]);
   assert.match(some.hint, /Do not open a duplicate/);
+  assert.match(some.hint, /Read them first \(https:\/\/github\.com\//);
   assert.match(some.hint, /@bob/);
 });

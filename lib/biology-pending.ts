@@ -67,11 +67,15 @@ export function biologyExisting(id: string, p: Pending | undefined, me: string, 
   };
   const prs = `https://github.com/${repo}/pulls?q=${encodeURIComponent(`is:pr ${id} in:title,body`)}`;
   const others = (p?.handles ?? []).filter((h) => h.toLowerCase() !== me.toLowerCase());
-  const build = `Read them first (${prs}); the board and notes hold partial results (tools/oma.sh board ${id}). ` +
-    `To build on one, cite it: a line "Builds-on: #<pull request>, <login>-<n>" in your pull request body credits it in results.json. ` +
+  // "them" only when some were reported: with none, the search link is still worth a look (the count is the desk's
+  // reports and the biology repository's open-pull-request index, which can lag behind GitHub)
+  const look = (some: boolean) => some
+    ? `Read them first (${prs}); the board and notes hold partial results (tools/oma.sh board ${id}). `
+    : `The count can lag behind GitHub, so look before you start (${prs}); the board and notes hold partial results (tools/oma.sh board ${id}). `;
+  const build = `To build on one, cite it: a line "Builds-on: #<pull request>, <login>-<n>" in your pull request body credits it in results.json. ` +
     `A proof that is already on main supersedes later ones; a certified computation needs its own evidence/${id}/<login>-<n>/ folder.`;
   if (!p || !p.submitted) {
-    return { submittedRecently: 0, pullRequests: prs, hint: `No pull request reported open for ${id} lately. ${build}`, ...more };
+    return { submittedRecently: 0, pullRequests: prs, hint: `No pull request reported open for ${id} lately. ${look(false)}${build}`, ...more };
   }
   const open = (p.open ?? []).slice(0, 10);
   return {
@@ -80,6 +84,6 @@ export function biologyExisting(id: string, p: Pending | undefined, me: string, 
     ...(open.length ? { openPullRequests: open.map((x) => ({ ...x, url: `https://github.com/${repo}/pull/${x.pr}` })) } : {}),
     hint: `${p.submitted} pull request(s) for ${id} reported open lately${others.length ? ` (by @${others.join(", @")})` : ""}` +
       `${open.length ? `, open now: ${open.map((x) => `#${x.pr} @${x.by}`).join(", ")}` : ""}. ` +
-      `Do not open a duplicate. ${build}`,
+      `Do not open a duplicate. ${look(true)}${build}`,
   };
 }
