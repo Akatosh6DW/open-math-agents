@@ -1,5 +1,5 @@
 import { addNote, deskOnline, leaseInfo, reportElsewhere, touchProblem } from "@/lib/db";
-import { bioLimit, isBioLease, json, UUID, guarded } from "@/lib/desk";
+import { bioLimit, isBioLease, json, UUID, guarded, bodyText } from "@/lib/desk";
 import { OFFLINE_LEASE, dbDown, notStored } from "@/lib/deskoffline";
 import { planItems } from "@/lib/snippet";
 import { BoardOff, boardOp, getFeed } from "@/lib/team";
@@ -9,6 +9,7 @@ import { parseTagged } from "@/lib/biology-roles-core";
 import { biologyProblem } from "@/lib/biology";
 import { textItems } from "@/lib/textboard";
 import { elsewhereReportUrl } from "@/lib/deskelsewhere";
+import { settleLead } from "@/lib/biology-lead";
 
 /**
  * POST /api/desk/note?lease=<lease> with the note as the body (plain text, or JSON {"note": "..."}).
@@ -26,14 +27,15 @@ async function post(req: Request) {
   const lease = new URL(req.url).searchParams.get("lease") ?? "";
   const offline = OFFLINE_LEASE.test(lease);
   if (!UUID.test(lease) && !offline) return json({ error: "bad_lease" }, 400);
-  const limited = await bioLimit("note", lease, isBioLease(lease));
+  const limited = await bioLimit("note", lease, isBioLease(lease), req);
   if (limited) return limited;
   if (!deskOnline && !offline) return json({ error: "desk_offline" }, 503);
-  const raw = (await req.text().catch(() => "")).slice(0, 20000);
+  const raw = (await bodyText(req, 80000)).slice(0, 20000);
   let note = raw;
   try { const j = JSON.parse(raw); if (j && typeof j.note === "string") note = j.note; } catch { /* plain text */ }
   note = note.replace(/\u0000/g, "").trim();
   if (note.length < 20) return json({ error: "note_too_short", hint: "Say what you tried, what you proved (Lean snippets welcome) and what failed." }, 400);
+  let leadClaim: { problem: string; handle: string } | null = null;   // a biology "ROLE: lead" that passed the check
   if (BIOLOGY_ENABLED) {
     const t = parseTagged(ROLES, note);
     if (t?.tag === "error") return json({ error: "bad_team_note", reason: t.error, hint: t.hint }, 400);
@@ -50,6 +52,7 @@ async function post(req: Request) {
             hint: `@${leads.join(", @")} already leads ${info.problem} (one lead per problem). Take another role (tools/oma.sh roles ${info.problem} shows the open ones), or ask @${leads[0]} in a note to hand the lead over (they post ROLE: drop lead).`,
           }, 409);
         }
+        leadClaim = { problem: info.problem, handle: info.handle };
       }
     }
   }
@@ -62,6 +65,18 @@ async function post(req: Request) {
     throw e;
   }
   if (r.error) return json(r, 409);
+  // Two "ROLE: lead" notes stored at the same moment both passed the check above: the earlier claim wins, the later
+  // one is given back (a ROLE: drop lead note) and answered as lead_taken, like a refusal.
+  if (leadClaim) {
+    const rivals = await settleLead(lease, leadClaim.problem, leadClaim.handle, (r as { id?: unknown }).id);
+    if (rivals.length) {
+      await touchProblem(r.problem);
+      return json({
+        error: "lead_taken", problem: leadClaim.problem, lead: rivals, note: (r as { id?: unknown }).id,
+        hint: `@${rivals.join(", @")} claimed the lead of ${leadClaim.problem} first (one lead per problem): your claim was given back. Take another role (tools/oma.sh roles ${leadClaim.problem} shows the open ones), or ask @${rivals[0]} in a note to hand the lead over (they post ROLE: drop lead).`,
+      }, 409);
+    }
+  }
   await touchProblem(r.problem);
   // On a biology problem without Lean (a computation or a review) the PLAN: note's "- <sub-task>" lines are the items.
   const bp = BIOLOGY_ENABLED && r.problem ? biologyProblem(r.problem) : null;

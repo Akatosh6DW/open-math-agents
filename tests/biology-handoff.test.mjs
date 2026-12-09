@@ -107,7 +107,7 @@ test("biologyExisting: the hand-offs with a Builds-on line, and the reviews; sta
 
 // ---- the routes, run for real on the D1 desk above (their other modules are small stubs) ------------------------------
 const DB = fakeD1();
-globalThis.__bio = { db: DB, d1: true, api: d1Api };
+globalThis.__bio = { db: DB, d1: true, api: d1Api, open: { map: new Map(), ok: false }, merged: {} };
 const STUBS = {
   "@/lib/db": `
     const S = globalThis.__bio;
@@ -117,9 +117,14 @@ const STUBS = {
     export const release = (lease, reason, handoff) => call("release", handoff === undefined ? { lease, reason } : { lease, reason, handoff });
     export const addReview = (lease, pr, verdict, text) => call("review", { lease, pr, verdict, text });
     export const getBioExisting = (problem) => call("bio_existing", { problem });
-    export const getReviewCounts = (handle) => call("review_counts", handle ? { handle } : {});`,
+    export const getReviewCounts = (handle) => call("review_counts", handle ? { handle } : {});
+    export const leaseInfo = async (lease) => { const r = await call("lease_info", { lease }); return r && r.problem ? r : null; };`,
+  // the pull requests a review may name (lib/biology-reviewpr.ts, real): the open index and the merged results, stubbed
+  "@/lib/biology-openprs": `export const getOpenIndex = async () => globalThis.__bio.open;`,
+  "@/lib/biology": `export const refreshBiology = async () => {}, biologyProblem = (id) => ({ results: globalThis.__bio.merged[id] ?? [] });`,
+  "@/lib/biology-reviewpr": `export * from ${JSON.stringify(new URL("../lib/biology-reviewpr.ts", import.meta.url).href)};`,
   "@/lib/desk": `
-    export const json = (b, status = 200) => new Response(JSON.stringify(b), { status }), guarded = (h) => h, bioLimit = async () => null, isBioLease = () => true;
+    export const json = (b, status = 200) => new Response(JSON.stringify(b), { status }), guarded = (h) => h, bioLimit = async () => null, isBioLease = () => true, bodyText = (req) => req.text();
     export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     export const REASONS = ["submitted", "reduced", "out_of_time", "statement_seems_false", "missing_lemma", "does_not_elaborate", "too_hard", "other"];`,
   "@/lib/deskoffline": `export const OFFLINE_LEASE = /^offline-/, dbDown = () => false, notStored = (o, w) => ({ stored: false, what: w });`,
@@ -177,6 +182,20 @@ test("review route: checks its input, stores the review, lists and counts them; 
   const counts = await get(REVIEWS, "/api/desk/review?handle=rita");
   assert.deepEqual(counts.body.reviewers.map((c) => [c.handle, c.pullRequests]), [["rita", 2]]);
   assert.equal((await get(REVIEWS, "/api/desk/review?handle=bad%20h")).body.error, "bad_handle");
+  // with the repository's open index readable: only a pull request on the lease's problem, open or merged, not one's own
+  globalThis.__bio.open = { ok: true, map: new Map([["example-rv", [{ pr: 80, by: "sam" }, { pr: 81, by: "Rita" }]], ["example-other", [{ pr: 82, by: "sam" }]]]) };
+  globalThis.__bio.merged = { "example-rv": [{ pr: 70, by: ["tom"] }] };
+  try {
+    const no = await post(REVIEW, `/api/desk/review?lease=${lease}&pr=9999999&verdict=ok`, text);
+    assert.equal(no.status, 400); assert.equal(no.body.error, "unknown_pr");
+    assert.equal((await post(REVIEW, `/api/desk/review?lease=${lease}&pr=82&verdict=ok`, text)).body.error, "other_problem");
+    const own = await post(REVIEW, `/api/desk/review?lease=${lease}&pr=81&verdict=ok`, text);
+    assert.equal(own.status, 403); assert.equal(own.body.error, "own_pr");
+    assert.equal((await post(REVIEW, `/api/desk/review?lease=${lease}&pr=80&verdict=ok`, text)).body.pr, 80);
+    assert.equal((await post(REVIEW, `/api/desk/review?lease=${lease}&pr=70&verdict=issue`, text)).body.pr, 70);
+    assert.equal((await post(REVIEW, `/api/desk/review?lease=00000000-0000-0000-0000-000000000000&pr=80&verdict=ok`, text)).body.error, "unknown_or_old_lease");
+    assert.equal((await get(REVIEWS, "/api/desk/review?handle=rita")).body.reviewers[0].pullRequests, 4, "the refused ones were not stored");
+  } finally { globalThis.__bio.open = { map: new Map(), ok: false }; globalThis.__bio.merged = {}; }
   globalThis.__bio.d1 = false;
   try {
     assert.equal((await post(REVIEW, `/api/desk/review?lease=${lease}&pr=79&verdict=ok`, text)).status, 404);

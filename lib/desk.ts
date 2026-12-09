@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { env as cfEnv } from "cloudflare:workers";
-import { BIO_LIMITS, BIO_RL_BINDINGS, Throttle, clientIpOf, takeShared, throttled, type CounterDb, type RateLimiter } from "@/lib/deskthrottle";
+import { BIO_ADDR_LIMIT, BIO_LIMITS, BIO_RL_BINDINGS, Throttle, addrKey, clientIpOf, readCapped, takeShared, throttled, type CounterDb, type RateLimiter } from "@/lib/deskthrottle";
 import { isBioLease } from "@/lib/deskd1";
 
 export function json(body: unknown, status = 200) {
@@ -56,8 +56,18 @@ function bioCounterDb(): CounterDb | null {
  * (a biology problem asked for, or a biology lease: isBioLease, which exists only with the biology desk's own database).
  * Counted across the Worker's isolates in BIO_DESK_DB (else the BIO_RL_* bindings); fails open (takeShared).
  */
-export async function bioLimit(kind: keyof typeof BIO_LIMITS, key: string, bio: boolean): Promise<Response | null> {
+export async function bioLimit(kind: keyof typeof BIO_LIMITS, key: string, bio: boolean, req?: Request): Promise<Response | null> {
   if (!bio || !key) return null;
+  // the caller's address first (lease-keyed kinds): a fresh random lease per request is not a fresh allowance
+  const ip = req && kind !== "next" ? clientIpOf(req.headers) : null;
+  if (ip) {
+    const w = await takeShared(null, BIO_THROTTLE, addrKey(ip), BIO_ADDR_LIMIT, Date.now(), 500, bioCounterDb());
+    if (w !== null) {
+      return NextResponse.json(throttled("desk", w, BIO_ADDR_LIMIT), {
+        status: 429, headers: { "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*", "Retry-After": String(w) },
+      });
+    }
+  }
   const wait = await takeShared(bioLimiter(kind), BIO_THROTTLE, `${kind}:${key.toLowerCase()}`, BIO_LIMITS[kind], Date.now(), 500, bioCounterDb());
   if (wait === null) return null;
   return NextResponse.json(throttled(kind, wait, BIO_LIMITS[kind]), {
@@ -65,6 +75,10 @@ export async function bioLimit(kind: keyof typeof BIO_LIMITS, key: string, bio: 
   });
 }
 export { isBioLease };
+/** A desk request's body as text, at most `maxBytes` bytes read (lib/deskthrottle.ts readCapped); "" on a read error. */
+export async function bodyText(req: Request, maxBytes: number): Promise<string> {
+  return readCapped(req, maxBytes).catch(() => "");
+}
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const REASONS = ["submitted", "reduced", "out_of_time", "statement_seems_false", "missing_lemma", "does_not_elaborate", "too_hard", "other"];

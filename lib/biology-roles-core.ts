@@ -244,6 +244,23 @@ export function declaredRoles(d: RolesData, notes: Note[], handle: string): { ro
 }
 
 /**
+ * Your own role on a biology problem as the plain API answers it (next and beat, field `role`): the biology roles you
+ * declared, else the ones your desk role stands for (desk_roles), with their tasks from roles.json. The desk's own
+ * lead/checker/scout/splitter/helper and its Lean-flavoured task are not biology roles: they stay in `deskRole`.
+ */
+export function ownRole(d: RolesData, deskRole: string | null | undefined, declared: string[] | null | undefined): { role: string; roleTask: string; deskRole: string } {
+  const desk = deskRole && (DESK_ROLES as readonly string[]).includes(deskRole) ? deskRole : "helper";
+  const known = [...new Set(declared ?? [])].filter((r) => d.roles.some((x) => x.id === r));
+  const ids = known.length ? known : (d.desk_roles[desk] ?? []);
+  const tasks = ids.map((r) => d.roles.find((x) => x.id === r)).filter((x): x is RoleDef => !!x).map((x) => `${x.label}: ${x.task}`);
+  return {
+    role: ids.join(", ") || desk,
+    roleTask: [...tasks, known.length ? "" : "(Your desk role's default: declare yours with a ROLE: note, any role is open.)"].filter(Boolean).join(" "),
+    deskRole: desk,
+  };
+}
+
+/**
  * Who holds which role on a problem now: each live teammate's declared roles (its ROLE: notes add up), else the biology
  * roles its desk role stands for (desk_roles). Without a team list (the board is not switched on), the ROLE: notes of the last three hours.
  * Candidates with their sign-offs: a VERIFIED: note counts only from someone other than the candidate's author, and a
@@ -308,6 +325,38 @@ export function otherLeads(d: RolesData, team: Mate[], notes: Note[], me: string
   // without a team list (the board is off): the ROLE: notes of the last three hours, as teamRoles reads them
   const r = team.length ? (others.length ? teamRoles(d, others, notes, now) : null) : teamRoles(d, [], notes, now);
   return r ? r.holders.filter((h) => h.handle.toLowerCase() !== k && h.roles.includes("lead")).map((h) => h.handle) : [];
+}
+
+/** The id of the ROLE: note from which `handle` holds the lead without a break (null when it does not hold it by note). */
+function leadSince(d: RolesData, notes: Note[], handle: string): number | null {
+  const k = handle.toLowerCase();
+  let since: number | null = null;
+  for (const n of [...notes].sort((a, b) => a.id - b.id)) {
+    if (n.handle.toLowerCase() !== k) continue;
+    const t = parseTagged(d, n.note);
+    if (!t || t.tag !== "role" || !t.roles.includes("lead")) continue;
+    if (t.drop) since = null;
+    else if (since === null) since = n.id;
+  }
+  return since;
+}
+
+/**
+ * One lead per problem when two agents claim it at the same moment: both pass the check before either ROLE: note is
+ * stored, so after storing yours (note `mine`) the team is read again and the earlier claim wins. Returns the other
+ * live leads that win over you: a lead by desk role (no claim to compare: it was there first), or one whose unbroken
+ * lead claim started at a note before yours. Empty: you keep the lead (a later rival finds you and gives way).
+ */
+export function leadRivals(d: RolesData, team: Mate[], notes: Note[], me: string, mine: number, now = Date.now()): string[] {
+  const k = me.toLowerCase();
+  const others = team.filter((m) => m.handle.toLowerCase() !== k);
+  const r = team.length ? (others.length ? teamRoles(d, others, notes, now) : null) : teamRoles(d, [], notes, now);
+  if (!r) return [];
+  return r.holders.filter((h) => h.handle.toLowerCase() !== k && h.roles.includes("lead")).filter((h) => {
+    if (h.source === "desk") return true;
+    const s = leadSince(d, notes, h.handle);
+    return s === null || s < mine;
+  }).map((h) => h.handle);
 }
 
 /** The team section of a biology brief and of join.txt: the roles, how to claim and hand off, the sign-off, the credit. */

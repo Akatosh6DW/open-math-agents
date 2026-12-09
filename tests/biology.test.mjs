@@ -141,3 +141,33 @@ test("desk skeletons: one per file of the contract, the Lean statement first, th
   assert.equal(pr[0].path, `proofs/${base.id}.lean`);
   assert.ok(pr[0].content.includes(`import Statements.«${base.id}»`) && pr[0].content.includes(`theorem Bio.${ident}.proof :\n    type_of% @Bio.${ident}.statement`));
 });
+
+test("desk skeletons: a finished proof that keeps the skeleton's comments passes the format check; a sorry in the code does not", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const ident = base.id.replace(/-/g, "_");
+  const pr = biologySkeletons({ id: base.id, title: "EXAMPLE ONLY", verify: "lean" }, "https://site.example", "alice", `theorem Bio.${ident}.statement : True := by\n  sorry\n`);
+  assert.ok(!/\b(sorry|native_decide)\b/.test(pr[0].content.replace(/\n  sorry\n$/, "\n")), "the skeleton's comments name no forbidden word");
+  // tools/biology_evidence_check.py (the fallback for an old biology clone), on the filled skeleton and on variants
+  const py = `import sys, json, tempfile, os
+sys.path.insert(0, "tools")
+import biology_evidence_check as e
+root = tempfile.mkdtemp(); os.makedirs(os.path.join(root, "Statements")); open(os.path.join(root, "Statements", sys.argv[1] + ".lean"), "w").write("x")
+out = {}
+for k, t in json.loads(sys.stdin.read()).items():
+    out[k] = e.check([("proofs/%s.lean" % sys.argv[1], len(t))], "alice", sys.argv[1], read=lambda p: t, problem={"verify": "lean"}, statements_root=root)
+print(json.dumps(out))`;
+  const filled = pr[0].content.replace(/\n  sorry\n$/, "\n  trivial\n");
+  const cases = {
+    filled,
+    comment: filled + "-- no sorry here\n/- nor native_decide /- nested -/ here -/\n",
+    sorry: pr[0].content,
+    native: filled.replace("trivial", "native_decide"),
+  };
+  const r = spawnSync("python3", ["-I", "-c", py, base.id], { input: JSON.stringify(cases), encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  const out = JSON.parse(r.stdout);
+  assert.deepEqual(out.filled, []);
+  assert.deepEqual(out.comment, [], "words in comments are not code");
+  assert.equal(out.sorry.length, 1, "the unfilled skeleton (sorry in the code) is refused");
+  assert.equal(out.native.length, 1);
+});

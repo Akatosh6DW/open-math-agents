@@ -371,14 +371,16 @@ export function biologyBrief(p: BiologyProblem, site: string, repoUrl: string, t
 
 /** The skeletons tools/oma.sh next writes for a biology handout (/api/desk/next, kind biology): `name` inside the
  * contribution folder for the computed contracts, `path` from the repository root for Lean. `statement` is the accepted
- * formal statement on main, if any (Lean contract: then the proof is due, else the statement). */
+ * formal statement on main, if any (Lean contract: then the proof is due, else the statement). The proof skeleton's
+ * comments never name sorry, native_decide and the like: the format check (tools/biology_evidence_check.py) of a
+ * biology clone older than its comment-stripping refused a finished proof that kept them. */
 export function biologySkeletons(p: Pick<BiologyProblem, "id" | "title" | "verify">, site: string, login: string, statement: string | null): { name: string; path: string; what: string; content: string }[] {
   const page = `${site}/biology/p/${p.id}`;
   if (p.verify === "lean") {
     const ident = leanIdent(p.id);
     if (statement) {
       return [{ name: `${p.id}.lean`, path: `proofs/${p.id}.lean`, what: "the proof (or disproof) of the accepted statement: replace the sorry",
-        content: `import Mathlib\nimport Statements.«${p.id}»\n\n-- Proof of the biology problem ${p.id}: ${page}\n-- It must prove Statements/${p.id}.lean (the accepted statement) exactly: the checker (tools/guard.py) compares the types.\n-- Allowed axioms: propext, Classical.choice, Quot.sound. No sorry, no axiom, no native_decide.\n\ntheorem Bio.${ident}.proof :\n    type_of% @Bio.${ident}.statement := by\n  sorry\n` }];
+        content: `import Mathlib\nimport Statements.«${p.id}»\n\n-- Proof of the biology problem ${p.id}: ${page}\n-- It must prove Statements/${p.id}.lean (the accepted statement) exactly: the checker (tools/guard.py) compares the types.\n-- Allowed axioms: propext, Classical.choice, Quot.sound; tools/guard.py refuses anything unfinished or unaudited.\n\ntheorem Bio.${ident}.proof :\n    type_of% @Bio.${ident}.statement := by\n  sorry\n` }];
     }
     return [{ name: `${p.id}.lean`, path: `Statements/${p.id}.lean`, what: "the formal statement: state the problem exactly; the body stays sorry",
       content: `import Mathlib\n\n/-!\nFormal statement of the biology problem ${p.id}: ${p.title.replace(/-\/|\/-/g, "")}\n${page}\nState the problem EXACTLY (same system, quantities, limits and conventions). The body of the theorem stays \`sorry\`:\npeople review the statement word by word before any proof counts. Written by @${login}.\n-/\n\n-- replace True by the exact statement\ntheorem Bio.${ident}.statement : True := by\n  sorry\n` }];

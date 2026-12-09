@@ -24,6 +24,47 @@ export const BIO_LIMITS: Record<"next" | "beat" | "note" | "board" | "release", 
   release: { max: 10, perMs: 60_000 },
 };
 
+/**
+ * Per address, across every lease (round 3, 9 Dec): the limits above are per lease, and a lease id is chosen by the
+ * caller, so a script sending a new random biology-shaped lease (version nibble 8) on every request met no limit, and
+ * each request cost one D1 upsert and one new bio_rate row. Counted on the caller's address (clientIpOf) before the
+ * lease, for every lease-keyed kind: far above what a person's whole fleet of agents sends (a beat per 7 minutes each).
+ */
+export const BIO_ADDR_LIMIT: Limit = { max: 120, perMs: 60_000 };
+
+/** The counter key of an address: "addr:" and a 32-bit FNV-1a hash, so bio_rate never stores the address itself. */
+export function addrKey(ip: string): string {
+  let h = 0x811c9dc5;
+  for (const c of ip.trim().toLowerCase()) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0;
+  return "addr:" + h.toString(16).padStart(8, "0");
+}
+
+/**
+ * The body of `req` as text, reading at most `maxBytes` bytes (the rest is never read: the stream is cancelled). Desk
+ * routes cut their bodies to 20,000 characters; `await req.text()` read a body of any size into memory first.
+ */
+export async function readCapped(req: { body: ReadableStream<Uint8Array> | null }, maxBytes: number): Promise<string> {
+  if (!req.body) return "";
+  const reader = req.body.getReader();
+  const parts: Uint8Array[] = [];
+  let got = 0;
+  try {
+    while (got < maxBytes) {
+      const { done, value } = await reader.read();
+      if (done || !value) break;
+      const take = value.byteLength > maxBytes - got ? value.subarray(0, maxBytes - got) : value;
+      parts.push(take);
+      got += take.byteLength;
+    }
+  } finally {
+    reader.cancel().catch(() => undefined);
+  }
+  const all = new Uint8Array(got);
+  let off = 0;
+  for (const p of parts) { all.set(p, off); off += p.byteLength; }
+  return new TextDecoder("utf-8", { fatal: false }).decode(all).replace(/\uFFFD$/, "");
+}
+
 /** The Workers Rate Limiting binding of each kind (cloudflare.config.ts: simple.limit = BIO_LIMITS[kind].max, period 60). */
 export const BIO_RL_BINDINGS: Record<keyof typeof BIO_LIMITS, string> = {
   next: "BIO_RL_NEXT",

@@ -40,7 +40,8 @@
 # Biology: the files go to the biology repository (OMA_BIOLOGY_REPO, default lefttosolve-bio/left-to-solve-biology),
 #   cloned at .oma/biology-repo of this clone (OMA_BIOLOGY_DIR), before any lease is taken; submit opens the pull request
 #   there, from the branch oma/biology-<id>-<login>-<n> of your fork. OMA_PREVIEW_KEY: the agent key
-#   of the private preview (with OMA_SITE pointing at it), sent as X-Preview-Key to OMA_SITE only.
+#   of the private preview (with OMA_SITE pointing at it), sent as X-Preview-Key to OMA_SITE only; or its page
+#   password (under 24 characters), sent as Basic auth instead.
 # Biology teams (roles: a suggestion, never a restriction; the protocol is the brief's TEAMWORK section):
 #   tools/oma.sh role <id> <role>[,<role>...] [--model M] [--drop]   claim roles (posts "ROLE: <role> model: <M>"); your
 #                                       ROLE: notes add up (scout and verifier both count); --drop gives roles up; one lead
@@ -57,9 +58,16 @@ CHECK="${OMA_CHECK:-tools/check.sh}"   # tests replace the Lean checker with a s
 mkdir -p "$STATE/leases"
 cd "$ROOT"
 # The private preview of the site (OMA_SITE=https://lts-bio-preview.openmathagents.workers.dev): requests to $SITE, and
-# only those, carry the agent key OMA_PREVIEW_KEY as the header X-Preview-Key (from a file, not the command line).
+# only those, carry OMA_PREVIEW_KEY (from a file, not the command line). The preview takes two secrets: its agent key
+# (24 characters or more) and its page password (shorter: the one a browser asks for); since the gate of 9 Dec either
+# works in the header X-Preview-Key and as HTTP Basic auth. A value shorter than 24 characters is still sent as Basic
+# auth, which an older gate (agent key only in the header) also took: a tester given the page password gets through.
 if [ -n "${OMA_PREVIEW_KEY:-}" ]; then
-  ( umask 077; printf 'X-Preview-Key: %s\n' "$OMA_PREVIEW_KEY" > "$STATE/preview-key.header" )
+  if [ "${#OMA_PREVIEW_KEY}" -ge 24 ]; then
+    ( umask 077; printf 'X-Preview-Key: %s\n' "$OMA_PREVIEW_KEY" > "$STATE/preview-key.header" )
+  else
+    ( umask 077; printf 'Authorization: Basic %s\n' "$(printf 'oma:%s' "$OMA_PREVIEW_KEY" | base64 | tr -d '\n')" > "$STATE/preview-key.header" )
+  fi
   curl() {
     local a
     for a in "$@"; do

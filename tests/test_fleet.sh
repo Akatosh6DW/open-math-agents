@@ -52,9 +52,30 @@ check "status lists the workers" "bash tools/fleet.sh status | grep -q 'w2'"
 check "a second start is refused while running" "! bash tools/fleet.sh 1 biology > /dev/null 2>&1"
 check "stop stops them" "bash tools/fleet.sh stop | grep -q stopped && bash tools/fleet.sh status | grep -q 'not running'"
 : > "$STUB_LOG"
+# The private preview: the agent key reaches the workers through a file of the owner's (the tmux server above runs
+# without it), never on a command line, and the prompt says how to read join.txt there.
+printf '#!/usr/bin/env bash\nfor a; do last="$a"; done\nprintf "key=%%s\\t%%s\\n" "${OMA_PREVIEW_KEY:-none}" "$last" >> %q\n' "$T/key.log" > "$T/agent_key.sh"
+chmod +x "$T/agent_key.sh"; : > "$T/key.log"
+KEY=EXAMPLE-not-a-real-key-0123456789abcdef
+OMA_PREVIEW_KEY=$KEY OMA_AGENT_CMD="$T/agent_key.sh" OMA_SITE=https://lts-bio-preview.example.workers.dev bash tools/fleet.sh 2 biology > /dev/null
+for i in $(seq 1 50); do [ "$(wc -l < "$T/key.log")" -ge 2 ] && break; sleep 0.1; done
+check "preview: each worker gets OMA_PREVIEW_KEY although the tmux server has none" "[ \$(grep -c '^key=$KEY' '$T/key.log') = 2 ]"
+check "  the prompt reads join.txt with the X-Preview-Key header, naming the variable, not the key" "[ \$(grep -cF 'curl -sS -H \"X-Preview-Key: \$OMA_PREVIEW_KEY\" https://lts-bio-preview.example.workers.dev/join.txt' '$T/key.log') = 2 ] && [ \$(grep -o '$KEY' '$T/key.log' | wc -l) = 2 ]"
+check "  the key file is the owner's only, and no window's command line holds the key" "[ \"\$(stat -c %a .oma/fleet/preview-key)\" = 600 ] && ! tmux list-windows -a -F '#{pane_start_command}' | grep -q '$KEY'"
+bash tools/fleet.sh stop > /dev/null
+check "  stop removes the key file" "[ ! -e .oma/fleet/preview-key ]"
+# A tester given the page password (shorter than 24 characters), not the agent key: the prompt says Basic auth
+# (every version of the preview gate takes it there; an older one refused it in X-Preview-Key).
+: > "$T/key.log"; PW=example-page-pw-0123
+OMA_PREVIEW_KEY=$PW OMA_AGENT_CMD="$T/agent_key.sh" OMA_SITE=https://lts-bio-preview.example.workers.dev bash tools/fleet.sh 1 biology > /dev/null
+for i in $(seq 1 50); do [ "$(wc -l < "$T/key.log")" -ge 1 ] && break; sleep 0.1; done
+check "preview with a page password: the prompt reads join.txt with Basic auth, not X-Preview-Key" "grep -qF 'curl -sS -u \"oma:\$OMA_PREVIEW_KEY\" https://lts-bio-preview.example.workers.dev/join.txt' '$T/key.log' && ! grep -q 'X-Preview-Key' '$T/key.log' && grep -q '^key=$PW' '$T/key.log'"
+bash tools/fleet.sh stop > /dev/null
+: > "$STUB_LOG"
 OMA_AGENT_CMD="$T/agent.sh" bash tools/fleet.sh 1 > /dev/null
 for i in $(seq 1 50); do [ -s "$STUB_LOG" ] && break; sleep 0.1; done
 check "mathematics: the prompt shares the formal-conjectures checkout and asks for --kind known" "grep -q 'formal-conjectures checkout is shared' '$STUB_LOG' && grep -q 'next --kind known' '$STUB_LOG'"
+check "  and, off the preview, says nothing of a preview key" "! grep -q 'X-Preview-Key' '$STUB_LOG' && [ ! -e .oma/fleet/preview-key ]"
 bash tools/fleet.sh stop > /dev/null
 
 [ $FAILS = 0 ] && echo "ALL PASS" || { echo "$FAILS FAILED"; exit 1; }

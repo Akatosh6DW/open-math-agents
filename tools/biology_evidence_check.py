@@ -43,6 +43,36 @@ LEAN_FORBIDDEN = re.compile(r"\bsorry\b|^\s*axiom\b|\bnative_decide\b|^\s*#eval\
 LEAN_FORBIDDEN_STATEMENT = re.compile(r"^\s*axiom\b|\bnative_decide\b|^\s*#eval\b|\bimplemented_by\b|\bextern\b", re.M)
 
 
+def lean_code(src):
+    """The Lean text with comments (-- ..., nested /- ... -/) and string literals blanked, newlines kept: the words
+    above are refused in the code, not in a comment that names them (the proof skeleton's header did, and a finished
+    proof that kept it was refused here while tools/guard.py, which strips comments too, accepted it)."""
+    out, i, n, depth = [], 0, len(src), 0
+    while i < n:
+        c, two = src[i], src[i:i + 2]
+        if depth:
+            if two == "/-":
+                depth, i = depth + 1, i + 2
+            elif two == "-/":
+                depth, i = depth - 1, i + 2
+            else:
+                out.append("\n" if c == "\n" else " "); i += 1
+        elif two == "/-":
+            depth, i = 1, i + 2
+        elif two == "--":
+            while i < n and src[i] != "\n":
+                i += 1
+        elif c == '"':
+            i += 1
+            while i < n and src[i] != '"':
+                i += 2 if src[i] == "\\" else 1
+            i += 1
+            out.append('""')
+        else:
+            out.append(c); i += 1
+    return "".join(out)
+
+
 def load_problem(pid, directory=None):
     d = directory or biology_check.DIR
     p = os.path.join(d, f"{pid}.json")
@@ -94,7 +124,8 @@ def check(files, author, pid, read=None, problem=None, statements_root=ROOT):
         for p, t in texts.items():
             # a formal statement's theorem body is `sorry` (as for mathematics statements): sorry is refused in proofs only
             statement = p.startswith("Statements/")
-            bad = LEAN_FORBIDDEN_STATEMENT.search(t) if statement else LEAN_FORBIDDEN.search(t)
+            code = lean_code(t)
+            bad = LEAN_FORBIDDEN_STATEMENT.search(code) if statement else LEAN_FORBIDDEN.search(code)
             if bad:
                 errs.append(f"{p}: " + ("axiom, native_decide, #eval, implemented_by and extern are not accepted in a statement" if statement
                                        else "sorry, axiom, native_decide, #eval, implemented_by and extern are not accepted"))

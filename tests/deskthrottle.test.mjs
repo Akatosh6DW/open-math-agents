@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { BIO_LIMITS, BIO_RL_BINDINGS, Throttle, clientIpOf, takeDb, takeShared, throttled } from "../lib/deskthrottle.ts";
+import { BIO_ADDR_LIMIT, BIO_LIMITS, BIO_RL_BINDINGS, Throttle, addrKey, clientIpOf, readCapped, takeDb, takeShared, throttled } from "../lib/deskthrottle.ts";
 
 test("a key over its limit waits until its oldest request leaves the window", () => {
   const t = new Throttle();
@@ -160,4 +160,39 @@ test("the per-address limit keys on Cloudflare's address, not a client-set X-For
   assert.equal(clientIpOf(h({ "x-forwarded-for": "192.0.2.9, 10.0.0.1" })), "192.0.2.9");
   assert.equal(clientIpOf(h({ "x-real-ip": "192.0.2.10" })), "192.0.2.10");
   assert.equal(clientIpOf(h({})), null);
+});
+
+// Round 3 (9 Dec): bodies are read only up to a bound, and a fresh random lease per request is no fresh allowance.
+test("readCapped reads at most maxBytes and never the rest of the body", async () => {
+  let pulled = 0, cancelled = false;
+  const chunk = new TextEncoder().encode("x".repeat(1000));
+  const body = new ReadableStream({
+    pull(c) { pulled++; if (pulled > 10_000) c.close(); else c.enqueue(chunk); },
+    cancel() { cancelled = true; },
+  }, { highWaterMark: 0 });
+  const t = await readCapped({ body }, 2500);
+  assert.equal(t.length, 2500);
+  assert.ok(pulled <= 4, `read ${pulled} chunks of a 10 MB body`);
+  assert.ok(cancelled, "the rest of the stream is cancelled");
+  assert.equal(await readCapped({ body: null }, 10), "");
+  assert.equal(await readCapped(new Request("https://example.invalid/", { method: "POST", body: "short body" }), 100), "short body");
+  // a multi-byte character cut in half is dropped, not turned into a replacement character
+  assert.equal(await readCapped(new Request("https://example.invalid/", { method: "POST", body: "ab\u00e9" }), 3), "ab");
+});
+
+test("random leases from one address meet the per-address limit, counted in the database", async () => {
+  const db = new DatabaseSync(":memory:");
+  const wrap = { prepare(sql) { const st = db.prepare(sql); return { bind(...v) { return { first: async () => st.get(...v) ?? null, run: async () => st.run(...v) }; } }; } };
+  const key = addrKey("198.51.100.7");
+  assert.match(key, /^addr:[0-9a-f]{8}$/);
+  assert.ok(!key.includes("198"), "the address itself is not stored");
+  assert.equal(addrKey(" 198.51.100.7 "), key);
+  assert.notEqual(addrKey("198.51.100.8"), key);
+  let refused = 0;
+  for (let i = 0; i < BIO_ADDR_LIMIT.max + 5; i++) {
+    // a new isolate each time (fresh in-memory Throttle): only the shared count can refuse
+    if ((await takeShared(null, new Throttle(), key, BIO_ADDR_LIMIT, 1_000, 500, wrap)) !== null) refused++;
+  }
+  assert.equal(refused, 5);
+  assert.ok(BIO_ADDR_LIMIT.max >= 10 * BIO_LIMITS.beat.max / 12 * 12, "far above a fleet's normal traffic");
 });

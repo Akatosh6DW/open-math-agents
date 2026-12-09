@@ -21,14 +21,21 @@ const PER_PROBLEM = 20;
 export const openIndexUrl = () =>
   process.env.BIOLOGY_OPEN_INDEX_URL || `https://raw.githubusercontent.com/${BIOLOGY_REPO}/desk-index/open-prs.json`;
 
+/** Whether the file is well formed and fresh: only then does an empty map mean "no open pull request" (a review names
+ * a pull request this index must list, lib/biology-reviewpr.ts). Pure: tested. */
+export function openIndexValid(v: unknown, now = Date.now()): boolean {
+  const d = v as { version?: unknown; generated_at?: unknown; open?: unknown } | null;
+  if (!d || typeof d !== "object" || d.version !== 1 || typeof d.generated_at !== "string" || !ISO.test(d.generated_at)) return false;
+  const age = now - Date.parse(d.generated_at);
+  if (!(age < OPEN_INDEX_MAX_AGE_MS) || age < -10 * 60_000) return false;
+  return Boolean(d.open && typeof d.open === "object" && !Array.isArray(d.open));
+}
+
 /** The file's content as a map problem -> open pull requests; empty when malformed or stale. Pure: tested. */
 export function parseOpenIndex(v: unknown, now = Date.now()): Map<string, OpenPr[]> {
   const out = new Map<string, OpenPr[]>();
-  const d = v as { version?: unknown; generated_at?: unknown; open?: unknown } | null;
-  if (!d || typeof d !== "object" || d.version !== 1 || typeof d.generated_at !== "string" || !ISO.test(d.generated_at)) return out;
-  const age = now - Date.parse(d.generated_at);
-  if (!(age < OPEN_INDEX_MAX_AGE_MS) || age < -10 * 60_000) return out;
-  if (!d.open || typeof d.open !== "object" || Array.isArray(d.open)) return out;
+  if (!openIndexValid(v, now)) return out;
+  const d = v as { open: Record<string, unknown> };
   for (const [id, list] of Object.entries(d.open as Record<string, unknown>)) {
     if (out.size >= MAX_PROBLEMS) break;
     if (!ID.test(id) || !Array.isArray(list)) continue;
@@ -43,8 +50,9 @@ export function parseOpenIndex(v: unknown, now = Date.now()): Map<string, OpenPr
   return out;
 }
 
-let mem: { at: number; map: Map<string, OpenPr[]> } | null = null;
-let inflight: Promise<Map<string, OpenPr[]>> | null = null;
+type OpenIndex = { map: Map<string, OpenPr[]>; ok: boolean };
+let mem: { at: number; map: Map<string, OpenPr[]>; ok: boolean } | null = null;
+let inflight: Promise<OpenIndex> | null = null;
 
 function edgeCache(): Cache | null {
   try {
@@ -55,8 +63,13 @@ function edgeCache(): Cache | null {
 }
 
 /** The open pull requests per problem (never throws; at most one read per 2 minutes per instance). */
-export function getOpenPrs(): Promise<Map<string, OpenPr[]>> {
-  if (mem && Date.now() - mem.at < TTL_MS) return Promise.resolve(mem.map);
+export async function getOpenPrs(): Promise<Map<string, OpenPr[]>> {
+  return (await getOpenIndex()).map;
+}
+
+/** The same, and whether the file was read, well formed and fresh (ok false: the map is empty for want of data). */
+export function getOpenIndex(): Promise<OpenIndex> {
+  if (mem && Date.now() - mem.at < TTL_MS) return Promise.resolve({ map: mem.map, ok: mem.ok });
   if (inflight) return inflight;
   inflight = (async () => {
     const url = openIndexUrl();
@@ -76,13 +89,13 @@ export function getOpenPrs(): Promise<Map<string, OpenPr[]>> {
       }
       let v: unknown = null;
       try { v = text ? JSON.parse(text) : null; } catch { v = null; }
-      const map = parseOpenIndex(v);
-      mem = { at: Date.now(), map };
-      return map;
+      const map = parseOpenIndex(v), ok = openIndexValid(v);
+      mem = { at: Date.now(), map, ok };
+      return { map, ok };
     } catch (e) {
       console.error("biology: open pull requests", e);
-      mem = { at: Date.now(), map: new Map() };
-      return mem.map;
+      mem = { at: Date.now(), map: new Map(), ok: false };
+      return { map: mem.map, ok: false };
     } finally {
       inflight = null;
     }

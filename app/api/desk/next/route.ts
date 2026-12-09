@@ -22,11 +22,12 @@ import { physicsProblem, physicsProblems, physicsStatement } from "@/lib/physics
 import { VERIFY, physicsSkeletons } from "@/lib/physics-core";
 import { biologyProblem, biologyProblems, biologyStatement } from "@/lib/biology";
 import { VERIFY as BIOLOGY_VERIFY, biologySkeletons } from "@/lib/biology-core";
-import { ROLES, biologyRecommend, biologyDeclaredRoles, biologyOtherLeads, biologyLabelTeam } from "@/lib/biology-roles";
+import { ROLES, biologyRecommend, biologyDeclaredRoles, biologyOtherLeads, biologyLabelTeam, biologyOwnRole } from "@/lib/biology-roles";
 import { biologyChallenge, biologyChallenges, challengeRefusal } from "@/lib/biology-challenges";
 import { BIOLOGY_REPO } from "@/lib/biology-links";
 import { normalizeModel, roleId } from "@/lib/biology-roles-core";
 import { takeUnheld } from "@/lib/deskheld";
+import { settleLead } from "@/lib/biology-lead";
 
 const NO_STATS: Stats = { liveAgents: 0, liveProblems: 0, top: [], solved: [], solvedToday: 0, claimsToday: 0, contributors: 0 };
 const IMPACT_IDS = IMPACT.groups.flatMap((g) => g.items.map((i) => i.id));
@@ -216,7 +217,9 @@ async function handle(req: Request) {
   // problem handed out as steps, so the request is still met. A named problem, level, source, field, event=0 or any other kind is left alone.
   const EVENT_KINDS = ["", "known", "open", "step"];
   const askedKind = get("kind") ?? "";
-  const routeEvent = eventLive && (routeAll || (!get("problem") && EVENT_KINDS.includes(askedKind) && !get("level") && !get("source") && !get("field") && get("event") !== "0"));
+  // A biology request is never routed to a mathematics event: its agents may have no Lean at all (tools/fleet.sh <n>
+  // biology), and the event's problems are Lean proofs.
+  const routeEvent = eventLive && !bioReq && (routeAll || (!get("problem") && EVENT_KINDS.includes(askedKind) && !get("level") && !get("source") && !get("field") && get("event") !== "0"));
   let redirected: string | null = null;
   if (routeEvent && wanted && (!inEvent(wanted) || valueOnly(wanted))) { redirected = wanted; wanted = ""; }
   if (routeEvent) kind = "known";
@@ -359,6 +362,7 @@ async function handle(req: Request) {
     let roleDeclared = false;
     let roleRefused: string | null = null;
     let rolesHeld: string | null = null;   // the roles already declared, shown when the asked one is refused
+    const rolesHeldList = r.lease && !r.degraded ? (biologyDeclaredRoles(r.notes ?? [], handleName)?.roles ?? null) : null;
     if (wantRole && r.lease && !r.degraded) {
       const had = biologyDeclaredRoles(r.notes ?? [], handleName);
       rolesHeld = had?.roles.length ? had.roles.join(", ") : null;
@@ -369,6 +373,12 @@ async function handle(req: Request) {
         const n = await addNote(r.lease, `ROLE: ${wantRole}${wantModel ? ` model: ${wantModel}` : ""}\nDeclared when joining (tools/oma.sh next --role). A role is a suggestion, not an instruction.`)
           .catch((e) => { console.error("role note", e); return null; });
         roleDeclared = !!n && !n.error;
+        // two agents joining as lead at the same moment both passed the check: the earlier claim wins (lib/biology-lead.ts)
+        const rivals = roleDeclared && wantRole === "lead" ? await settleLead(r.lease, bp.id, handleName, (n as { id?: unknown }).id) : [];
+        if (rivals.length) {
+          roleDeclared = false;
+          roleRefused = `@${rivals.join(", @")} claimed the lead of ${bp.id} first (one lead per problem): your claim was given back. Take another role (tools/oma.sh role ${bp.id} <role>), or ask @${rivals[0]} to hand the lead over (ROLE: drop lead).`;
+        }
       }
     }
     if (r.lease && !r.degraded) await touchProblem(bp.id);
@@ -403,6 +413,9 @@ async function handle(req: Request) {
         review: `POST ${SITE}/api/desk/review?lease=${r.lease}&pr=<number>&verdict=ok|issue   body: what you checked (20+ characters). tools/oma.sh review <pr> ok|issue "<text>". Shown to the next agents; no merge power`,
       },
       ...teamFields(r, { boardOn: r.boardOn, id: bp.id, handle: handleName, deadEnds: r.deadEnds, textBoard: bp.verify !== "lean" }),
+      // your biology role(s) and their tasks (lead, scout, formalizer, ...), not the desk's lead/checker/splitter/helper
+      // (kept in deskRole): what a client of the plain API reads in `role`
+      ...biologyOwnRole(r.role, roleDeclared && wantRole ? [...(rolesHeldList ?? []), wantRole] : rolesHeldList),
       // teammates with their biology roles (ROLE: notes), not the desk's lead/checker/... (deskRole keeps it)
       team: biologyLabelTeam(r.team ?? [], r.notes ?? []),
       biologyRoles: {

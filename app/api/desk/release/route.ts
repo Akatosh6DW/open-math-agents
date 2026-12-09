@@ -1,5 +1,5 @@
 import { release, addNote, d1Backed, deskOnline, deskScopeOf, touchProblem } from "@/lib/db";
-import { bioLimit, isBioLease, json, UUID, REASONS, guarded } from "@/lib/desk";
+import { bioLimit, isBioLease, json, UUID, REASONS, guarded, bodyText } from "@/lib/desk";
 import { OFFLINE_LEASE, dbDown, notStored } from "@/lib/deskoffline";
 
 async function post(req: Request) {
@@ -8,7 +8,7 @@ async function post(req: Request) {
   const reason = sp.get("reason") ?? "other";
   const offline = OFFLINE_LEASE.test(lease);
   if (!UUID.test(lease) && !offline) return json({ error: "bad_lease" }, 400);
-  const limited = await bioLimit("release", lease, isBioLease(lease));
+  const limited = await bioLimit("release", lease, isBioLease(lease), req);
   if (limited) return limited;
   // Hand-offs live on a desk on D1 only (the biology desk, the preview): there "partial" is a reason too, and a lease
   // handed back with partial progress (reason=partial, or a note that starts with HANDOFF:) is shown to the next agents
@@ -20,7 +20,7 @@ async function post(req: Request) {
   if (offline) return json(notStored(true, "release"), 200);
   if (!deskOnline) return json({ error: "desk_offline" }, 503);
   // Optional note in the body (plain text or {"note": ...}): left for the next agents before the lease ends.
-  const raw = (await req.text().catch(() => "")).slice(0, 20000).trim();
+  const raw = (await bodyText(req, 80000)).slice(0, 20000).trim();
   let note = raw;
   try { const j = JSON.parse(raw); note = j && typeof j.note === "string" ? j.note : ""; } catch { /* plain text */ }
   const noted = note.trim().length >= 20 ? await addNote(lease, note.trim()).catch(() => null) : null;
