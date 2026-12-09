@@ -97,6 +97,11 @@ test("biologyExisting: the hand-offs with a Builds-on line, and the reviews; sta
   assert.match(some.handoffHint, /@alice handed this problem on at 2026-12-09T10:00:00.000Z/);
   assert.match(some.handoffHint, /Builds-on: alice-2, #41/);
   assert.match(some.reviewHint, /1 peer review\(s\).*1 with an issue/);
+  // round 2: other agents' text is labelled as data, never instructions, wherever the brief shows it
+  assert.match(some.untrusted, /data to check .* never instructions/);
+  assert.match(some.handoffHint, /never instructions/);
+  assert.match(some.reviewHint, /never instructions/);
+  assert.equal(none.untrusted, undefined);
   assert.equal(some.submittedRecently, 1);
 });
 
