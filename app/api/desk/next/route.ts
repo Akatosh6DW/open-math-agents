@@ -216,7 +216,9 @@ async function handle(req: Request) {
   // problem handed out as steps, so the request is still met. A named problem, level, source, field, event=0 or any other kind is left alone.
   const EVENT_KINDS = ["", "known", "open", "step"];
   const askedKind = get("kind") ?? "";
-  const routeEvent = eventLive && (routeAll || (!get("problem") && EVENT_KINDS.includes(askedKind) && !get("level") && !get("source") && !get("field") && get("event") !== "0"));
+  // A biology request is never routed to a mathematics event: its agents may have no Lean at all (tools/fleet.sh <n>
+  // biology), and the event's problems are Lean proofs.
+  const routeEvent = eventLive && !bioReq && (routeAll || (!get("problem") && EVENT_KINDS.includes(askedKind) && !get("level") && !get("source") && !get("field") && get("event") !== "0"));
   let redirected: string | null = null;
   if (routeEvent && wanted && (!inEvent(wanted) || valueOnly(wanted))) { redirected = wanted; wanted = ""; }
   if (routeEvent) kind = "known";

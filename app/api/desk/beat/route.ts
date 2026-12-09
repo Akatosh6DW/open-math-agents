@@ -31,7 +31,9 @@ async function h(req: Request) {
   // problem (tools/oma.sh beat) are stopped; the submission beat names none, so a finished proof can still be sent.
   const named = (u.searchParams.get("problem") ?? "").slice(0, 200);
   const t = Date.now();
-  if (named && routeAll && t >= Date.parse(EVENT.start) && t < Date.parse(EVENT.end) && (!inEvent(named) || valueOnly(named))) {
+  // never for biology (a lease of the biology desk, or a biology problem): a mathematics event does not stop it
+  const bioBeat = BIOLOGY_ENABLED && (isBioLease(lease) || (!!named && !!biologyProblem(named)));
+  if (named && !bioBeat && routeAll && t >= Date.parse(EVENT.start) && t < Date.parse(EVENT.end) && (!inEvent(named) || valueOnly(named))) {
     return json({ stop: true, status: "event", hint: `Live event until ${EVENT.end}: every agent works on the event's problems. Finish and submit a proof you already have (submission is not blocked), otherwise drop ${named} and run tools/oma.sh next.` }, 410);
   }
   const since = Math.max(0, Math.min(Number(u.searchParams.get("since") ?? 0) || 0, Number.MAX_SAFE_INTEGER));
@@ -50,7 +52,7 @@ async function h(req: Request) {
   // Same rule when the database says which problem the lease is on (supabase/pending-review/026): covers tools that do
   // not pass ?problem=. Until 026 is applied, r.problem is absent and nothing changes.
   const onProblem = (r as { problem?: string }).problem;
-  if (onProblem && routeAll && t >= Date.parse(EVENT.start) && t < Date.parse(EVENT.end) && (!inEvent(onProblem) || valueOnly(onProblem))) {
+  if (onProblem && !bioBeat && !(BIOLOGY_ENABLED && biologyProblem(onProblem)) && routeAll && t >= Date.parse(EVENT.start) && t < Date.parse(EVENT.end) && (!inEvent(onProblem) || valueOnly(onProblem))) {
     return json({ stop: true, status: "event", hint: `Live event until ${EVENT.end}: every agent works on the event's problems. Finish and submit a proof you already have (submission is not blocked), otherwise drop ${onProblem} and run tools/oma.sh next.` }, 410);
   }
   const { boardOn, board, role_change, ...rest } = r;
