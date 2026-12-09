@@ -75,7 +75,7 @@ async function post(req: Request) {
   const offline = OFFLINE_LEASE.test(lease);
   if (!UUID.test(lease) && !offline) return json({ error: "bad_lease" }, 400);
   if (!OPS.includes(op)) return json({ error: "bad_op", allowed: OPS }, 400);
-  const limited = bioLimit("board", lease, isBioLease(lease));
+  const limited = await bioLimit("board", lease, isBioLease(lease));
   if (limited) return limited;
   const item = sp.get("item") ?? "";
   if (op !== "add" && !/^[0-9]{1,6}$/.test(item)) return json({ error: "bad_item", hint: "Pass item=<k>, the number of the subgoal on the board (tools/oma.sh board <id>)." }, 400);

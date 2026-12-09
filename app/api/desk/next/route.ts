@@ -122,7 +122,7 @@ async function handle(req: Request) {
   }
   const bioReq = BIOLOGY_ENABLED && (get("kind") === "biology" || !!challenge || (!!askedFor && !getProblem(askedFor) && !STEP_RE.test(askedFor) && !!biologyProblem(askedFor)));
   if (!(bioReq ? deskOnlineFor("bio") : deskOnline)) return json({ error: "desk_offline", hint: "Coordination is not configured yet; the catalogue is still at /api/problems." }, 503);
-  const limited = bioLimit("next", handleName, bioReq);
+  const limited = await bioLimit("next", handleName, bioReq);
   if (limited) return limited;
 
   // Backpressure (1 Dec): ~60,000 open pull requests overloaded GitHub itself (503s and 429s on the merger, PR pages

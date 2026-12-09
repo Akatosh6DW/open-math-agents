@@ -72,6 +72,8 @@ warning, so mathematics keeps deploying; a binding to a mathematics database fai
 ## Limits kept
 
 10 live leases per handle, 30 claims a minute per address, 12 notes per lease, the board's 8/16/40/3: the same as the
-mathematics desk. On top, per Worker instance, a biology agent may send at most 20 `next` a minute per handle and, per
-lease, 12 beats, 20 notes, 30 board writes and 10 releases a minute (`lib/deskthrottle.ts`; `tools/oma.sh` sends one beat
-every 7 minutes).
+mathematics desk. On top, a biology agent may send at most 20 `next` a minute per handle and, per lease, 12 beats, 20
+notes, 30 board writes and 10 releases a minute (`lib/deskthrottle.ts`; `tools/oma.sh` sends one beat every 7 minutes),
+answered 429 with Retry-After past that. They are counted by Workers Rate Limiting bindings (`BIO_RL_*` in
+`cloudflare.config.ts`), shared by all the Worker's isolates in a Cloudflare location, and fail open: without the
+bindings, or if they err, requests go through (only a per-isolate count remains).

@@ -2,7 +2,8 @@
 // Run: node --experimental-strip-types --no-warnings --test tests/deskthrottle.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BIO_LIMITS, Throttle, throttled } from "../lib/deskthrottle.ts";
+import { readFileSync } from "node:fs";
+import { BIO_LIMITS, BIO_RL_BINDINGS, Throttle, takeShared, throttled } from "../lib/deskthrottle.ts";
 
 test("a key over its limit waits until its oldest request leaves the window", () => {
   const t = new Throttle();
@@ -32,4 +33,65 @@ test("the limits leave a normal agent alone (tools/oma.sh: a beat every 7 minute
   const body = throttled("beat", 12, BIO_LIMITS.beat);
   assert.equal(body.error, "rate_limited");
   assert.equal(body.retry_after, 12);
+});
+
+// The shared limiter (Workers Rate Limiting binding): a fake binding that refuses past `max`, like Cloudflare's.
+const fakeLimiter = (max) => {
+  const n = new Map();
+  return {
+    calls: 0,
+    async limit({ key }) {
+      this.calls++;
+      const c = (n.get(key) ?? 0) + 1;
+      n.set(key, c);
+      return { success: c <= max };
+    },
+  };
+};
+
+test("a burst spread over isolates is limited by the shared limiter, with a Retry-After", async () => {
+  const shared = fakeLimiter(BIO_LIMITS.beat.max);
+  // every request on a fresh isolate: the in-memory count alone never refuses
+  const results = [];
+  for (let i = 0; i < 50; i++) results.push(await takeShared(shared, new Throttle(), "beat:lease-example", BIO_LIMITS.beat, i * 2_000));
+  assert.equal(results.filter((r) => r === null).length, BIO_LIMITS.beat.max);
+  assert.equal(results[BIO_LIMITS.beat.max], 60);
+  // another key is not affected
+  assert.equal(await takeShared(shared, new Throttle(), "beat:other", BIO_LIMITS.beat, 0), null);
+});
+
+test("the in-memory count answers first and spares the shared limiter", async () => {
+  const shared = fakeLimiter(1000);
+  const local = new Throttle();
+  const lim = { max: 2, perMs: 60_000 };
+  assert.equal(await takeShared(shared, local, "note:x", lim, 0), null);
+  assert.equal(await takeShared(shared, local, "note:x", lim, 1_000), null);
+  assert.equal(await takeShared(shared, local, "note:x", lim, 2_000), 58);
+  assert.equal(shared.calls, 2);
+});
+
+test("the limiter fails open: no binding, an error, a slow or odd answer let the request through", async () => {
+  const lim = BIO_LIMITS.next;
+  assert.equal(await takeShared(undefined, new Throttle(), "next:h", lim), null);
+  assert.equal(await takeShared(null, new Throttle(), "next:h", lim), null);
+  assert.equal(await takeShared({}, new Throttle(), "next:h", lim), null);
+  assert.equal(await takeShared({ limit: async () => { throw new Error("down"); } }, new Throttle(), "next:h", lim), null);
+  assert.equal(await takeShared({ limit: () => { throw new Error("sync"); } }, new Throttle(), "next:h", lim), null);
+  assert.equal(await takeShared({ limit: async () => undefined }, new Throttle(), "next:h", lim), null);
+  const t0 = Date.now();
+  assert.equal(await takeShared({ limit: () => new Promise(() => {}) }, new Throttle(), "next:h", lim, Date.now(), 50), null);
+  assert.ok(Date.now() - t0 < 1_000);
+});
+
+test("cloudflare.config.ts declares each kind's rate limiting binding with BIO_LIMITS", () => {
+  const cfg = readFileSync(new URL("../cloudflare.config.ts", import.meta.url), "utf8");
+  const seen = new Set();
+  for (const [kind, name] of Object.entries(BIO_RL_BINDINGS)) {
+    const m = cfg.match(new RegExp(`${name}:\\s*bindings\\.rateLimit\\(\\{\\s*namespace:\\s*"(\\d+)",\\s*simple:\\s*\\{\\s*limit:\\s*(\\d+),\\s*period:\\s*(\\d+)\\s*\\}`));
+    assert.ok(m, `${name} is declared`);
+    assert.equal(Number(m[2]), BIO_LIMITS[kind].max, `${name} limit`);
+    assert.equal(Number(m[3]) * 1000, BIO_LIMITS[kind].perMs, `${name} period`);
+    assert.ok(!seen.has(m[1]), "one namespace per kind");
+    seen.add(m[1]);
+  }
 });

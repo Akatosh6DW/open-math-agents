@@ -8,7 +8,7 @@ async function post(req: Request) {
   const reason = sp.get("reason") ?? "other";
   const offline = OFFLINE_LEASE.test(lease);
   if (!UUID.test(lease) && !offline) return json({ error: "bad_lease" }, 400);
-  const limited = bioLimit("release", lease, isBioLease(lease));
+  const limited = await bioLimit("release", lease, isBioLease(lease));
   if (limited) return limited;
   if (!REASONS.includes(reason)) return json({ error: "bad_reason", allowed: REASONS, hint: `reason=<one of: ${REASONS.join(", ")}> (submitted: your pull request is open and waiting for its check).` }, 400);
   // an offline lease (lib/deskoffline.ts) is recorded nowhere: nothing to hand back

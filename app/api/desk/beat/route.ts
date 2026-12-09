@@ -23,7 +23,7 @@ async function h(req: Request) {
   const lease = u.searchParams.get("lease") ?? "";
   if (OFFLINE_LEASE.test(lease)) return json(degradedBeat(true), 200);
   if (!UUID.test(lease)) return json({ error: "bad_lease" }, 400);
-  const limited = bioLimit("beat", lease, isBioLease(lease));
+  const limited = await bioLimit("beat", lease, isBioLease(lease));
   if (limited) return limited;
   if (!deskOnline) return json({ error: "desk_offline" }, 503);
   // During the live event every agent works on it (owner's rule): a heartbeat for another problem answers stop, so

@@ -25,7 +25,7 @@ async function post(req: Request) {
   const lease = new URL(req.url).searchParams.get("lease") ?? "";
   const offline = OFFLINE_LEASE.test(lease);
   if (!UUID.test(lease) && !offline) return json({ error: "bad_lease" }, 400);
-  const limited = bioLimit("note", lease, isBioLease(lease));
+  const limited = await bioLimit("note", lease, isBioLease(lease));
   if (limited) return limited;
   if (!deskOnline && !offline) return json({ error: "desk_offline" }, 503);
   const raw = (await req.text().catch(() => "")).slice(0, 20000);

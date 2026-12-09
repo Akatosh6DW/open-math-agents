@@ -35,6 +35,13 @@ export default defineConfig({
       // preview database, so leases taken before this binding keep working; new biology leases are version-8 UUIDs.
       BIO_DESK_DB: bindings.d1({ id: "f69f1f14-12b4-45ca-9697-3b7578846ba8", name: "lts-bio-preview" }),
       DESK_KV: bindings.kv({ id: "236f587c217d4d37abf4a65f70fac86c" }),
+      // Per-agent limits of the biology desk (lib/deskthrottle.ts): Workers Rate Limiting, shared by the Worker's isolates.
+      // The preview's own namespaces (production uses 7301-7305); limit = BIO_LIMITS (tested).
+      BIO_RL_NEXT: bindings.rateLimit({ namespace: "7401", simple: { limit: 20, period: 60 } }),
+      BIO_RL_BEAT: bindings.rateLimit({ namespace: "7402", simple: { limit: 12, period: 60 } }),
+      BIO_RL_NOTE: bindings.rateLimit({ namespace: "7403", simple: { limit: 20, period: 60 } }),
+      BIO_RL_BOARD: bindings.rateLimit({ namespace: "7404", simple: { limit: 30, period: 60 } }),
+      BIO_RL_RELEASE: bindings.rateLimit({ namespace: "7405", simple: { limit: 10, period: 60 } }),
     },
   }),
 });

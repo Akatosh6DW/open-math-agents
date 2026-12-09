@@ -1,10 +1,14 @@
 /**
  * Per-agent request limits of the biology desk (launch, 9 Dec): a looping or misconfigured agent is answered 429 by the
- * Worker before it reaches the biology database, so one agent cannot take the desk's capacity from the others. Counted
- * per Worker instance (memory only: no KV write, no Cache API call, nothing billed), which is where a loop lands: one
- * client's requests keep their connection and mostly reach the same instance. Far above what tools/oma.sh sends (a beat
- * every 7 minutes, a few notes and board writes an hour), so a normal agent never meets them. The database's own limits
- * stay as they were (10 live leases per handle, 30 claims a minute per address, 12 notes per lease).
+ * Worker before it reaches the biology database, so one agent cannot take the desk's capacity from the others.
+ * Counted by Cloudflare's Workers Rate Limiting binding, one per kind (BIO_RL_BINDINGS, declared in cloudflare.config.ts
+ * with the same limits): its counters are shared by every Worker isolate of a Cloudflare location, where one agent's
+ * requests land, so a burst spread over isolates is limited too (an in-memory count alone never saw it, 9 Dec). Free,
+ * no database write. A per-isolate count (Throttle) stays in front of it and gives the exact wait when it refuses. The
+ * limiter fails open: no binding, an error or a slow answer lets the request through, so the desk never goes down
+ * because of it. Far above what tools/oma.sh sends (a beat every 7 minutes, a few notes and board writes an hour), so a
+ * normal agent never meets them. The database's own limits stay as they were (10 live leases per handle, 30 claims a
+ * minute per address, 12 notes per lease).
  * No imports, so the routes and the unit tests (tests/deskthrottle.test.mjs) share one copy.
  */
 
@@ -18,6 +22,18 @@ export const BIO_LIMITS: Record<"next" | "beat" | "note" | "board" | "release", 
   board: { max: 30, perMs: 60_000 },
   release: { max: 10, perMs: 60_000 },
 };
+
+/** The Workers Rate Limiting binding of each kind (cloudflare.config.ts: simple.limit = BIO_LIMITS[kind].max, period 60). */
+export const BIO_RL_BINDINGS: Record<keyof typeof BIO_LIMITS, string> = {
+  next: "BIO_RL_NEXT",
+  beat: "BIO_RL_BEAT",
+  note: "BIO_RL_NOTE",
+  board: "BIO_RL_BOARD",
+  release: "BIO_RL_RELEASE",
+};
+
+/** The part of Cloudflare's rate limiting binding used here. */
+export type RateLimiter = { limit(options: { key: string }): Promise<{ success: boolean }> };
 
 /** Sliding window counters, bounded in memory (the oldest keys go first past maxKeys). */
 export class Throttle {
@@ -45,6 +61,35 @@ export class Throttle {
       }
     }
     return null;
+  }
+}
+
+/**
+ * Counts one request of `key` against `limit`: first in this isolate's memory (`local`), then with the shared limiter
+ * when one is bound. null when allowed, else the seconds to wait. Fails open: a missing limiter, an error or an answer
+ * slower than `timeoutMs` allows the request.
+ */
+export async function takeShared(
+  limiter: RateLimiter | null | undefined,
+  local: Throttle,
+  key: string,
+  limit: Limit,
+  now = Date.now(),
+  timeoutMs = 500,
+): Promise<number | null> {
+  const wait = local.take(key, limit, now);
+  if (wait !== null) return wait;
+  if (!limiter || typeof limiter.limit !== "function") return null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const slow = new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), timeoutMs); });
+    const res = await Promise.race([limiter.limit({ key }), slow]);
+    if (!res || res.success !== false) return null;
+    return Math.max(1, Math.ceil(limit.perMs / 1000));
+  } catch {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 
