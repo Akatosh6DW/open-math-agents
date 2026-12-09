@@ -3,7 +3,7 @@
  * and the unit tests (node --experimental-strip-types) share one copy. A mirror of lib/physics-core.ts (the same
  * contracts, statuses, brief and skeletons), with its own field vocabulary and a longer verify_note limit.
  *
- * The catalogue is curated by the maintainers in the biology repository (GuillaumeBAUD-coder/left-to-solve-biology:
+ * The catalogue is curated by the maintainers in the biology repository (lefttosolve-bio/left-to-solve-biology:
  * problems/<id>.json, one file per problem), which is also where every contribution goes; content/biology/problems/ is
  * the site's copy of it (scripts/sync_biology.mjs). tools/biology_check.py applies the same format rules on the
  * maintainers' side; tests/biology_fixtures.json holds the cases both implementations must agree on. "proposer" in a

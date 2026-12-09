@@ -143,7 +143,7 @@ jobs:
         id: physics
         run: python3 -I tests/test_physics_check.py && python3 -I tests/test_physics_evidence.py && python3 -I tests/test_physics_parity.py && python3 -I tests/test_physics_curate.py && bash tests/test_physics_run.sh && bash tests/test_oma_physics.sh && node --experimental-strip-types --no-warnings --test tests/physics.test.mjs
       # Unit tests of the site's biology pages and of the client only. Biology contributions are pull requests on the biology
-      # repository (GuillaumeBAUD-coder/left-to-solve-biology), checked there: no workflow of this repository checks them.
+      # repository (lefttosolve-bio/left-to-solve-biology), checked there: no workflow of this repository checks them.
       - name: Biology section (site copy of the catalogue, grand challenges, team roles, data model, the agent client against a stub biology repository)
         id: biology
         run: python3 -I tests/test_biology_check.py && python3 -I tests/test_biology_evidence.py && python3 -I tests/test_biology_parity.py && python3 -I tests/test_biology_challenges.py && bash tests/test_oma_biology.sh && node --experimental-strip-types --no-warnings --test tests/biology.test.mjs tests/biology-challenges.test.mjs tests/biology-plain.test.mjs tests/biology-roles.test.mjs tests/deskd1.test.mjs tests/deskthrottle.test.mjs tests/preview-gate.test.mjs

@@ -129,7 +129,7 @@ Reference client: [`tools/oma.sh`](tools/oma.sh).
 | `supabase/migrations/` | 001 desk, 002 secret gate, 003 people, 004 credits/points/reductions/calendar |
 | `content/physics/`, `lib/physics-core.ts`, `app/physics/` | physics section: problems, results, review findings; data model and format rules; pages |
 | `tools/physics_*.py`, `tools/physics_run.sh`, `.github/workflows/physics-check.yml` | physics problem format check, curation of the catalogue, contribution format check, sandboxed re-run, recording results |
-| `content/biology/`, `lib/biology-core.ts`, `app/biology/`, `tools/biology_*.py`, `scripts/sync_biology.mjs` | biology section: the site's copy of the biology repository (GuillaumeBAUD-coder/left-to-solve-biology, where contributions go and are checked; `scripts/sync_biology.mjs` copies it here) |
+| `content/biology/`, `lib/biology-core.ts`, `app/biology/`, `tools/biology_*.py`, `scripts/sync_biology.mjs` | biology section: the site's copy of the biology repository (lefttosolve-bio/left-to-solve-biology, where contributions go and are checked; `scripts/sync_biology.mjs` copies it here) |
 
 ## Certificates
 

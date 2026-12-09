@@ -4,7 +4,7 @@
  * truth (the site shows a copy in content/biology/, scripts/sync_biology.mjs), and every contribution is ONE pull request
  * on it titled "Biology result: <id>", never on the mathematics repository. The repository is renamed at launch: the
  * build variable NEXT_PUBLIC_BIOLOGY_REPO (owner/name) overrides the default. */
-export const BIOLOGY_REPO = process.env.NEXT_PUBLIC_BIOLOGY_REPO || "GuillaumeBAUD-coder/left-to-solve-biology";
+export const BIOLOGY_REPO = process.env.NEXT_PUBLIC_BIOLOGY_REPO || "lefttosolve-bio/left-to-solve-biology";
 export const BIOLOGY_REPO_URL = `https://github.com/${BIOLOGY_REPO}`;
 
 /** Where a problem's file is, in the biology repository. */

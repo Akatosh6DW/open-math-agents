@@ -3,7 +3,7 @@
 
     python3 -I tools/biology_evidence_check.py --root <biology clone> [--problems <dir>] --author <login> --problem <id> <file> ...
 
-Biology contributions go to the biology repository (GuillaumeBAUD-coder/left-to-solve-biology, its own pull requests and
+Biology contributions go to the biology repository (lefttosolve-bio/left-to-solve-biology, its own pull requests and
 checks), never to this one. Files are paths relative to --root, a clone of the biology repository (tools/oma.sh keeps one
 at .oma/biology-repo); the problem is read from --problems (default: <root>/problems, else content/biology/problems,
 the site's copy), the accepted statements from <root>/Statements. It never runs anything: it checks where the files

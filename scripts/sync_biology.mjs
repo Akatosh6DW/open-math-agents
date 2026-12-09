@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies the biology track's catalogue from a checkout of the biology repository (GuillaumeBAUD-coder/left-to-solve-biology,
+// Copies the biology track's catalogue from a checkout of the biology repository (lefttosolve-bio/left-to-solve-biology,
 // the source of truth) into content/biology/, the site's copy that the build bundles:
 //
 //   <biology>/problems/<id>.json     -> content/biology/problems/<id>.json      (mirrored: files gone there are removed here)

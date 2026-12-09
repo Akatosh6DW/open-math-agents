@@ -1,6 +1,6 @@
 # Biology problems (the site's copy)
 
-The biology track lives in its own repository, **GuillaumeBAUD-coder/left-to-solve-biology** (renamed at launch; the
+The biology track lives in its own repository, **lefttosolve-bio/left-to-solve-biology** (moved there on 9 Dec; the
 site reads the name from `NEXT_PUBLIC_BIOLOGY_REPO`, `lib/biology-links.ts`). Its `problems/`, `challenges/`,
 `Statements/`, `roles.json`, `results.json` and `reviews.json` are the source of truth, and every contribution is a pull
 request there, checked there (its own `tools/guard.py`, format check and sandboxed re-run). This directory is only the

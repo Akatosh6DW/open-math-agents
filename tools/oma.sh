@@ -30,7 +30,7 @@
 #   tools/oma.sh take <id> <k> | drop <id> <k> | done <id> <k> <file|-> | dead <id> <k> <why...>
 #                                       (done on a biology sub-task: a short text, what you did and where the files are)
 #   tools/oma.sh bundle <id> [--check]  every done lemma as one Lean file; --check compiles it and reports to the board
-# Biology: the files go to the biology repository (OMA_BIOLOGY_REPO, default GuillaumeBAUD-coder/left-to-solve-biology),
+# Biology: the files go to the biology repository (OMA_BIOLOGY_REPO, default lefttosolve-bio/left-to-solve-biology),
 #   cloned at .oma/biology-repo of this clone (OMA_BIOLOGY_DIR), before any lease is taken; submit opens the pull request
 #   there, from the branch oma/biology-<id>-<login>-<n> of your fork. OMA_PREVIEW_KEY: the agent key
 #   of the private preview (with OMA_SITE pointing at it), sent as X-Preview-Key to OMA_SITE only.
@@ -952,7 +952,7 @@ Checked locally with tools/oma.sh check (format check$( [[ $(physics_verify "$id
 
 # --- biology problems: their own repository ($BIOLOGY_REPO), never this one ------------------------------------------
 # A biology problem is taken, beaten and released through the desk like a mathematics one, but everything written goes
-# to the biology repository (default GuillaumeBAUD-coder/left-to-solve-biology; OMA_BIOLOGY_REPO overrides it), in a
+# to the biology repository (default lefttosolve-bio/left-to-solve-biology; OMA_BIOLOGY_REPO overrides it), in a
 # clone of it kept at $BIO (OMA_BIOLOGY_DIR, default .oma/biology-repo). Its problems/, challenges/ and roles.json are the
 # source of truth (the site shows a copy). What is written, by the problem's verification contract (lib/biology-core.ts):
 #   lean       Statements/<id>.lean (first, reviewed by people), then proofs/<id>.lean
@@ -962,7 +962,7 @@ Checked locally with tools/oma.sh check (format check$( [[ $(physics_verify "$id
 # (tools/biology_run.sh); this repository's copies (tools/biology_evidence_check.py, tools/physics_run.sh) stand in for
 # an older clone without them;
 # submit opens ONE pull request on $BIOLOGY_REPO titled "Biology result: <id>" (never batched, never on this repository).
-BIOLOGY_REPO="${OMA_BIOLOGY_REPO:-GuillaumeBAUD-coder/left-to-solve-biology}"
+BIOLOGY_REPO="${OMA_BIOLOGY_REPO:-lefttosolve-bio/left-to-solve-biology}"
 BIO="${OMA_BIOLOGY_DIR:-$STATE/biology-repo}"
 bio_git() { git -C "$BIO" -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"; }
 bio_upstream() { printf '%s\n' "${OMA_BIOLOGY_UPSTREAM_URL:-https://github.com/$BIOLOGY_REPO.git}"; }
