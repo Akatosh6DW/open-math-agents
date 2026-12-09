@@ -1,6 +1,6 @@
 {
  "matrix": {
-  "accepted->accepted": 100
+  "accepted->accepted": 146
  },
  "false_rejects": [],
  "skipped": [],
@@ -58,6 +58,17 @@
    "notes": [
     "server busy: 33 queued, 8 running, room 87"
    ]
+  },
+  {
+   "when": "2026-12-08T23:31:08Z",
+   "run": "48187319365",
+   "oma_commit": "7a38ee928219b6761c04a6775c6bc1aa269bb959",
+   "new": 402,
+   "answered": 46,
+   "backlog": 4516,
+   "skipped": 0,
+   "wall_s": 2400.4,
+   "notes": []
   }
  ],
  "since": "2026-12-07T16:29:40Z",

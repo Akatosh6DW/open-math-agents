@@ -1,236 +1,6 @@
 {
- "cursor": "51c8e485ac8feeba3e54cdb67d79ccf0d900a8eb",
+ "cursor": "7a38ee928219b6761c04a6775c6bc1aa269bb959",
  "backlog": [
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R3.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R3.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H1.R1.H1.R3.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H1.R1.H1.R3.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H1.R1.H1.R3.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H1.R1.H1.R3.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R2.H1.R2.H3.R1.H3.R1.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R2.H1.R2.H3.R1.H3.R1.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R2.H2.R2.H3.R1.H3.R1.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R2.H2.R2.H3.R1.H3.R1.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R3.H1.R1.H3.R3.H3.R41.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H1.R1.H3.R3.H3.R41.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R1.H3.R1.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R1.H3.R1.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R1.H3.R41.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R1.H3.R41.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R3.H1.R3.H3.R3.H3.R1.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H1.R3.H3.R3.H3.R1.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H2.R3.H3.R2.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H2.R3.H3.R2.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R3.H3.R3.H3.R3.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R3.H3.R3.H3.R3.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R3.H3.R3.H3.R3.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R3.H3.R3.H3.R3.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R2.H1.R2.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R2.H1.R2.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H2.R2.H2.R3.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H2.R2.H2.R3.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H2.R3.H1.R3.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H2.R3.H1.R3.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H2.R3.H2.R3.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H2.R3.H2.R3.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R2.H1.R2.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R2.H1.R2.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H2.R2.H2.R2.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H2.R2.H2.R2.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H2.R1.H2.R2.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H2.R1.H2.R2.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H2.R1.H2.R3.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H2.R1.H2.R3.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H1.R2.H2.R2.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H1.R2.H2.R2.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R1.H2.R3.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R1.H2.R3.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R1.H1.R1.H2.R3.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R1.H1.R1.H2.R3.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R1.H2.R3.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R1.H2.R3.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R3.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R2.H2.R3.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R2.H2.R3.H2.R3.H2.R1.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R2.H2.R3.H2.R3.H2.R1.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R1.H2.R2.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R1.H2.R2.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R2.H2.R3.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R2.H2.R3.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R2.H3.R1.H2.R3.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R2.H3.R1.H2.R3.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R3.H3.R1.H2.R3.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R3.H3.R1.H2.R3.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4.R1.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4.R1.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H3.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.lean"
-  },
-  {
-   "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H3.lean",
-   "kind": "pos",
-   "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H3.lean"
-  },
   {
    "key": "pos:proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H4.lean",
    "kind": "pos",
@@ -8628,7 +8398,8 @@
   {
    "key": "pos:proofs/mo-282050.lean",
    "kind": "pos",
-   "path": "proofs/mo-282050.lean"
+   "path": "proofs/mo-282050.lean",
+   "attempts": 0
   },
   {
    "key": "pos:proofs/mo-282457.lean",
@@ -20826,8 +20597,2008 @@
    "key": "pos:statements/wp-characterize-all-algebraic-number-fields-that-have-some-power-basis.lean",
    "kind": "pos",
    "path": "statements/wp-characterize-all-algebraic-number-fields-that-have-some-power-basis.lean"
+  },
+  {
+   "key": "pos:proofs/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.H2.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R3.H2.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/Arxiv.2605.02731.dean_conjecture.variants.five.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Arxiv.2605.02731.dean_conjecture.variants.five.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos10.erdos_10.variants.gallagher.R1.H2.R2.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos10.erdos_10.variants.gallagher.R1.H2.R2.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos10.erdos_10.variants.gallagher.R1.H2.R2.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos10.erdos_10.variants.gallagher.R1.H2.R2.H2.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos10.erdos_10.variants.gallagher.R1.H2.R2.H3.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos10.erdos_10.variants.gallagher.R1.H2.R2.H3.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos10.erdos_10.variants.gallagher.R1.H2.R2.H4.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos10.erdos_10.variants.gallagher.R1.H2.R2.H4.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos101.erdos_101.R2.H1.R3.H2.R3.H4.R3.H1.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos101.erdos_101.R2.H1.R3.H2.R3.H4.R3.H1.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R2.H3.R1.H1.R1.H1.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R2.H3.R1.H1.R1.H1.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R2.H4.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R2.H4.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R3.H3.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R2.H1.R2.H2.R3.H3.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R2.H1.R1.H4.R2.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R2.H1.R1.H4.R2.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R2.H2.R3.H4.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R2.H2.R3.H4.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H1.R1.H1.R2.H2.R3.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H1.R1.H1.R2.H2.R3.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R3.H2.R4.H2.R1.H2.R3.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R3.H2.R4.H2.R1.H2.R3.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R2.H2.R1.H2.R2.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R2.H2.R1.H2.R2.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H1.R1.H2.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H1.R1.H2.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R4.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R4.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H1.R2.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H1.R2.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R1.H2.R3.H3.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R1.H2.R3.H3.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R1.H2.R3.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R1.H2.R3.H2.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R2.H2.R3.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R2.H2.R3.H2.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R3.H3.R1.H2.R3.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R2.H2.R3.H3.R1.H2.R3.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R3.H3.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R3.H3.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos218.erdos_218.variants.le.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos218.erdos_218.variants.le.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos329.exists_sidon_pos_density.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos329.exists_sidon_pos_density.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos366.erdos_366.variants.weaker.R2.H1.R1.H1.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos366.erdos_366.variants.weaker.R2.H1.R1.H1.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos375.erdos_375.variants.log.R1.H3.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos375.erdos_375.variants.log.R1.H3.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos425.erdos_425.parts.ii.R4.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos425.erdos_425.parts.ii.R4.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H4.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H4.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos542.erdos_542.variants.only_two.R3.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos542.erdos_542.variants.only_two.R3.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos542.erdos_542.variants.only_two.R3.H3.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos542.erdos_542.variants.only_two.R3.H3.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos64.erdos_64.R1.H1.R1.H2.R1.H1.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos64.erdos_64.R1.H1.R1.H2.R1.H1.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos7.erdos_7.R3.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos7.erdos_7.R3.H2.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos7.erdos_7.R3.H3.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos7.erdos_7.R3.H3.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos821.erdos_821.variants.erdos.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos821.erdos_821.variants.erdos.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos920.erdos_920.variants.lower_bound_k_eq_4.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos920.erdos_920.variants.lower_bound_k_eq_4.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos920.erdos_920.variants.lower_bound_k_ge_5.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos920.erdos_920.variants.lower_bound_k_ge_5.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Erdos950.erdos_950.variants.weaker_pi.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Erdos950.erdos_950.variants.weaker_pi.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/GracefulLabeling.graceful_tree_conjecture.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/GracefulLabeling.graceful_tree_conjecture.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Green14.W_3_15.R2.H2.R2.H2.R9.H1.R9.H3.R9.H3.R9.H4.lean",
+   "kind": "pos",
+   "path": "proofs/Green14.W_3_15.R2.H2.R2.H2.R9.H1.R9.H3.R9.H3.R9.H4.lean"
+  },
+  {
+   "key": "pos:proofs/Green14.W_3_32_lower.lean",
+   "kind": "pos",
+   "path": "proofs/Green14.W_3_32_lower.lean"
+  },
+  {
+   "key": "pos:proofs/Green75.green_75.variants.exists_constant.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/Green75.green_75.variants.exists_constant.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H2.R1.H3.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H2.R1.H3.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/NLSCritical.NLS_apriori.R1.H2.R1.H1.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/NLSCritical.NLS_apriori.R1.H2.R1.H1.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/NLSCritical.NLS_apriori.R1.H2.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/NLSCritical.NLS_apriori.R1.H2.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/OeisA182126.conjecture3.R2.H3.lean",
+   "kind": "pos",
+   "path": "proofs/OeisA182126.conjecture3.R2.H3.lean"
+  },
+  {
+   "key": "pos:proofs/OeisA245211.conjecture.R2.H3.R1.H2.R1.H2.R1.H2.R1.H3.lean",
+   "kind": "pos",
+   "path": "proofs/OeisA245211.conjecture.R2.H3.R1.H2.R1.H2.R1.H2.R1.H3.lean"
+  },
+  {
+   "key": "pos:proofs/OeisA262813.conjecture_1.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/OeisA262813.conjecture_1.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/OeisA262813.conjecture_2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/OeisA262813.conjecture_2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/PartitionParity.subbarao.even.lean",
+   "kind": "pos",
+   "path": "proofs/PartitionParity.subbarao.even.lean"
+  },
+  {
+   "key": "pos:proofs/RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.H3.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.H3.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/RiemannZetaMoments.moment_isEquiv-109.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/RiemannZetaMoments.moment_isEquiv-109.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/arxiv-1803.05386.lean",
+   "kind": "pos",
+   "path": "proofs/arxiv-1803.05386.lean"
+  },
+  {
+   "key": "pos:proofs/arxiv-1804.03686.lean",
+   "kind": "pos",
+   "path": "proofs/arxiv-1804.03686.lean"
+  },
+  {
+   "key": "pos:proofs/arxiv-1807.06436.R1.H2.R1.H4.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/arxiv-1807.06436.R1.H2.R1.H4.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/arxiv-1807.06436.R1.H2.R1.H4.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/arxiv-1807.06436.R1.H2.R1.H4.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/arxiv-1809.05260.lean",
+   "kind": "pos",
+   "path": "proofs/arxiv-1809.05260.lean"
+  },
+  {
+   "key": "pos:proofs/arxiv-1811.10503.R2.H2.R1.H1.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/arxiv-1811.10503.R2.H2.R1.H1.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/arxiv-2411.07234.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/arxiv-2411.07234.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/arxiv-2412.13430.lean",
+   "kind": "pos",
+   "path": "proofs/arxiv-2412.13430.lean"
+  },
+  {
+   "key": "pos:proofs/arxiv-2602.20390.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/arxiv-2602.20390.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/arxiv-2608.27058.R1.H3.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/arxiv-2608.27058.R1.H3.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/mo-133780.lean",
+   "kind": "pos",
+   "path": "proofs/mo-133780.lean"
+  },
+  {
+   "key": "pos:proofs/mo-133905.lean",
+   "kind": "pos",
+   "path": "proofs/mo-133905.lean"
+  },
+  {
+   "key": "pos:proofs/mo-173664.lean",
+   "kind": "pos",
+   "path": "proofs/mo-173664.lean"
+  },
+  {
+   "key": "pos:proofs/mo-176050.lean",
+   "kind": "pos",
+   "path": "proofs/mo-176050.lean"
+  },
+  {
+   "key": "pos:proofs/mo-180305.lean",
+   "kind": "pos",
+   "path": "proofs/mo-180305.lean"
+  },
+  {
+   "key": "pos:proofs/mo-194922.lean",
+   "kind": "pos",
+   "path": "proofs/mo-194922.lean"
+  },
+  {
+   "key": "pos:proofs/mo-201951.lean",
+   "kind": "pos",
+   "path": "proofs/mo-201951.lean"
+  },
+  {
+   "key": "pos:proofs/mo-215207.lean",
+   "kind": "pos",
+   "path": "proofs/mo-215207.lean"
+  },
+  {
+   "key": "pos:proofs/mo-221236.lean",
+   "kind": "pos",
+   "path": "proofs/mo-221236.lean"
+  },
+  {
+   "key": "pos:proofs/mo-221415.lean",
+   "kind": "pos",
+   "path": "proofs/mo-221415.lean"
+  },
+  {
+   "key": "pos:proofs/mo-223525.lean",
+   "kind": "pos",
+   "path": "proofs/mo-223525.lean"
+  },
+  {
+   "key": "pos:proofs/mo-223780.lean",
+   "kind": "pos",
+   "path": "proofs/mo-223780.lean"
+  },
+  {
+   "key": "pos:proofs/mo-223869.lean",
+   "kind": "pos",
+   "path": "proofs/mo-223869.lean"
+  },
+  {
+   "key": "pos:proofs/mo-227246.lean",
+   "kind": "pos",
+   "path": "proofs/mo-227246.lean"
+  },
+  {
+   "key": "pos:proofs/mo-228526.lean",
+   "kind": "pos",
+   "path": "proofs/mo-228526.lean"
+  },
+  {
+   "key": "pos:proofs/mo-229106.lean",
+   "kind": "pos",
+   "path": "proofs/mo-229106.lean"
+  },
+  {
+   "key": "pos:proofs/mo-229434.lean",
+   "kind": "pos",
+   "path": "proofs/mo-229434.lean"
+  },
+  {
+   "key": "pos:proofs/mo-230591.lean",
+   "kind": "pos",
+   "path": "proofs/mo-230591.lean"
+  },
+  {
+   "key": "pos:proofs/mo-231263.lean",
+   "kind": "pos",
+   "path": "proofs/mo-231263.lean"
+  },
+  {
+   "key": "pos:proofs/mo-233082.lean",
+   "kind": "pos",
+   "path": "proofs/mo-233082.lean"
+  },
+  {
+   "key": "pos:proofs/mo-23369.lean",
+   "kind": "pos",
+   "path": "proofs/mo-23369.lean"
+  },
+  {
+   "key": "pos:proofs/mo-233788.lean",
+   "kind": "pos",
+   "path": "proofs/mo-233788.lean"
+  },
+  {
+   "key": "pos:proofs/mo-234062.R2.H1.lean",
+   "kind": "pos",
+   "path": "proofs/mo-234062.R2.H1.lean"
+  },
+  {
+   "key": "pos:proofs/mo-234062.R2.H3.R1.H3.lean",
+   "kind": "pos",
+   "path": "proofs/mo-234062.R2.H3.R1.H3.lean"
+  },
+  {
+   "key": "pos:proofs/mo-236354.lean",
+   "kind": "pos",
+   "path": "proofs/mo-236354.lean"
+  },
+  {
+   "key": "pos:proofs/mo-236709.lean",
+   "kind": "pos",
+   "path": "proofs/mo-236709.lean"
+  },
+  {
+   "key": "pos:proofs/mo-23946.lean",
+   "kind": "pos",
+   "path": "proofs/mo-23946.lean"
+  },
+  {
+   "key": "pos:proofs/mo-240116.lean",
+   "kind": "pos",
+   "path": "proofs/mo-240116.lean"
+  },
+  {
+   "key": "pos:proofs/mo-241754.lean",
+   "kind": "pos",
+   "path": "proofs/mo-241754.lean"
+  },
+  {
+   "key": "pos:proofs/mo-242796.lean",
+   "kind": "pos",
+   "path": "proofs/mo-242796.lean"
+  },
+  {
+   "key": "pos:proofs/mo-243633.lean",
+   "kind": "pos",
+   "path": "proofs/mo-243633.lean"
+  },
+  {
+   "key": "pos:proofs/mo-245214.lean",
+   "kind": "pos",
+   "path": "proofs/mo-245214.lean"
+  },
+  {
+   "key": "pos:proofs/mo-249050.lean",
+   "kind": "pos",
+   "path": "proofs/mo-249050.lean"
+  },
+  {
+   "key": "pos:proofs/mo-250387.lean",
+   "kind": "pos",
+   "path": "proofs/mo-250387.lean"
+  },
+  {
+   "key": "pos:proofs/mo-252059.lean",
+   "kind": "pos",
+   "path": "proofs/mo-252059.lean"
+  },
+  {
+   "key": "pos:proofs/mo-253899.R1.H3.lean",
+   "kind": "pos",
+   "path": "proofs/mo-253899.R1.H3.lean"
+  },
+  {
+   "key": "pos:proofs/mo-254397.lean",
+   "kind": "pos",
+   "path": "proofs/mo-254397.lean"
+  },
+  {
+   "key": "pos:proofs/mo-254465.lean",
+   "kind": "pos",
+   "path": "proofs/mo-254465.lean"
+  },
+  {
+   "key": "pos:proofs/mo-257538.lean",
+   "kind": "pos",
+   "path": "proofs/mo-257538.lean"
+  },
+  {
+   "key": "pos:proofs/mo-258016.lean",
+   "kind": "pos",
+   "path": "proofs/mo-258016.lean"
+  },
+  {
+   "key": "pos:proofs/mo-259261.lean",
+   "kind": "pos",
+   "path": "proofs/mo-259261.lean"
+  },
+  {
+   "key": "pos:proofs/mo-260431.lean",
+   "kind": "pos",
+   "path": "proofs/mo-260431.lean"
+  },
+  {
+   "key": "pos:proofs/mo-260700.lean",
+   "kind": "pos",
+   "path": "proofs/mo-260700.lean"
+  },
+  {
+   "key": "pos:proofs/mo-261287.lean",
+   "kind": "pos",
+   "path": "proofs/mo-261287.lean"
+  },
+  {
+   "key": "pos:proofs/mo-262061.lean",
+   "kind": "pos",
+   "path": "proofs/mo-262061.lean"
+  },
+  {
+   "key": "pos:proofs/mo-262348.lean",
+   "kind": "pos",
+   "path": "proofs/mo-262348.lean"
+  },
+  {
+   "key": "pos:proofs/mo-26365.lean",
+   "kind": "pos",
+   "path": "proofs/mo-26365.lean"
+  },
+  {
+   "key": "pos:proofs/mo-264161.lean",
+   "kind": "pos",
+   "path": "proofs/mo-264161.lean"
+  },
+  {
+   "key": "pos:proofs/mo-265286.lean",
+   "kind": "pos",
+   "path": "proofs/mo-265286.lean"
+  },
+  {
+   "key": "pos:proofs/mo-266040.lean",
+   "kind": "pos",
+   "path": "proofs/mo-266040.lean"
+  },
+  {
+   "key": "pos:proofs/mo-267237.lean",
+   "kind": "pos",
+   "path": "proofs/mo-267237.lean"
+  },
+  {
+   "key": "pos:proofs/mo-272500.lean",
+   "kind": "pos",
+   "path": "proofs/mo-272500.lean"
+  },
+  {
+   "key": "pos:proofs/mo-272574.lean",
+   "kind": "pos",
+   "path": "proofs/mo-272574.lean"
+  },
+  {
+   "key": "pos:proofs/mo-272639.lean",
+   "kind": "pos",
+   "path": "proofs/mo-272639.lean"
+  },
+  {
+   "key": "pos:proofs/mo-273394.lean",
+   "kind": "pos",
+   "path": "proofs/mo-273394.lean"
+  },
+  {
+   "key": "pos:proofs/mo-273693.lean",
+   "kind": "pos",
+   "path": "proofs/mo-273693.lean"
+  },
+  {
+   "key": "pos:proofs/mo-273758.lean",
+   "kind": "pos",
+   "path": "proofs/mo-273758.lean"
+  },
+  {
+   "key": "pos:proofs/mo-275093.lean",
+   "kind": "pos",
+   "path": "proofs/mo-275093.lean"
+  },
+  {
+   "key": "pos:proofs/mo-275621.lean",
+   "kind": "pos",
+   "path": "proofs/mo-275621.lean"
+  },
+  {
+   "key": "pos:proofs/mo-277662.lean",
+   "kind": "pos",
+   "path": "proofs/mo-277662.lean"
+  },
+  {
+   "key": "pos:proofs/mo-279514.lean",
+   "kind": "pos",
+   "path": "proofs/mo-279514.lean"
+  },
+  {
+   "key": "pos:proofs/mo-281987.lean",
+   "kind": "pos",
+   "path": "proofs/mo-281987.lean"
+  },
+  {
+   "key": "pos:proofs/mo-287773.lean",
+   "kind": "pos",
+   "path": "proofs/mo-287773.lean"
+  },
+  {
+   "key": "pos:proofs/mo-288187.lean",
+   "kind": "pos",
+   "path": "proofs/mo-288187.lean"
+  },
+  {
+   "key": "pos:proofs/mo-290399.lean",
+   "kind": "pos",
+   "path": "proofs/mo-290399.lean"
+  },
+  {
+   "key": "pos:proofs/mo-291030.lean",
+   "kind": "pos",
+   "path": "proofs/mo-291030.lean"
+  },
+  {
+   "key": "pos:proofs/mo-292506.lean",
+   "kind": "pos",
+   "path": "proofs/mo-292506.lean"
+  },
+  {
+   "key": "pos:proofs/mo-292843.lean",
+   "kind": "pos",
+   "path": "proofs/mo-292843.lean"
+  },
+  {
+   "key": "pos:proofs/mo-293034.lean",
+   "kind": "pos",
+   "path": "proofs/mo-293034.lean"
+  },
+  {
+   "key": "pos:proofs/mo-294407.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/mo-294407.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/mo-300436.lean",
+   "kind": "pos",
+   "path": "proofs/mo-300436.lean"
+  },
+  {
+   "key": "pos:proofs/mo-301754.lean",
+   "kind": "pos",
+   "path": "proofs/mo-301754.lean"
+  },
+  {
+   "key": "pos:proofs/mo-304315.lean",
+   "kind": "pos",
+   "path": "proofs/mo-304315.lean"
+  },
+  {
+   "key": "pos:proofs/mo-304776.lean",
+   "kind": "pos",
+   "path": "proofs/mo-304776.lean"
+  },
+  {
+   "key": "pos:proofs/mo-306305.lean",
+   "kind": "pos",
+   "path": "proofs/mo-306305.lean"
+  },
+  {
+   "key": "pos:proofs/mo-308811.lean",
+   "kind": "pos",
+   "path": "proofs/mo-308811.lean"
+  },
+  {
+   "key": "pos:proofs/mo-310284.lean",
+   "kind": "pos",
+   "path": "proofs/mo-310284.lean"
+  },
+  {
+   "key": "pos:proofs/mo-310887.lean",
+   "kind": "pos",
+   "path": "proofs/mo-310887.lean"
+  },
+  {
+   "key": "pos:proofs/mo-311348.lean",
+   "kind": "pos",
+   "path": "proofs/mo-311348.lean"
+  },
+  {
+   "key": "pos:proofs/mo-311790.lean",
+   "kind": "pos",
+   "path": "proofs/mo-311790.lean"
+  },
+  {
+   "key": "pos:proofs/mo-312145.lean",
+   "kind": "pos",
+   "path": "proofs/mo-312145.lean"
+  },
+  {
+   "key": "pos:proofs/mo-313863.lean",
+   "kind": "pos",
+   "path": "proofs/mo-313863.lean"
+  },
+  {
+   "key": "pos:proofs/mo-315142.lean",
+   "kind": "pos",
+   "path": "proofs/mo-315142.lean"
+  },
+  {
+   "key": "pos:proofs/mo-315477.lean",
+   "kind": "pos",
+   "path": "proofs/mo-315477.lean"
+  },
+  {
+   "key": "pos:proofs/mo-324647.lean",
+   "kind": "pos",
+   "path": "proofs/mo-324647.lean"
+  },
+  {
+   "key": "pos:proofs/mo-326843.lean",
+   "kind": "pos",
+   "path": "proofs/mo-326843.lean"
+  },
+  {
+   "key": "pos:proofs/mo-330700.lean",
+   "kind": "pos",
+   "path": "proofs/mo-330700.lean"
+  },
+  {
+   "key": "pos:proofs/mo-33666.lean",
+   "kind": "pos",
+   "path": "proofs/mo-33666.lean"
+  },
+  {
+   "key": "pos:proofs/mo-348570.lean",
+   "kind": "pos",
+   "path": "proofs/mo-348570.lean"
+  },
+  {
+   "key": "pos:proofs/mo-355698.lean",
+   "kind": "pos",
+   "path": "proofs/mo-355698.lean"
+  },
+  {
+   "key": "pos:proofs/mo-357196.lean",
+   "kind": "pos",
+   "path": "proofs/mo-357196.lean"
+  },
+  {
+   "key": "pos:proofs/mo-360037.lean",
+   "kind": "pos",
+   "path": "proofs/mo-360037.lean"
+  },
+  {
+   "key": "pos:proofs/mo-366210.lean",
+   "kind": "pos",
+   "path": "proofs/mo-366210.lean"
+  },
+  {
+   "key": "pos:proofs/mo-371030.lean",
+   "kind": "pos",
+   "path": "proofs/mo-371030.lean"
+  },
+  {
+   "key": "pos:proofs/mo-373240.lean",
+   "kind": "pos",
+   "path": "proofs/mo-373240.lean"
+  },
+  {
+   "key": "pos:proofs/mo-375536.lean",
+   "kind": "pos",
+   "path": "proofs/mo-375536.lean"
+  },
+  {
+   "key": "pos:proofs/mo-376078.lean",
+   "kind": "pos",
+   "path": "proofs/mo-376078.lean"
+  },
+  {
+   "key": "pos:proofs/mo-377575.lean",
+   "kind": "pos",
+   "path": "proofs/mo-377575.lean"
+  },
+  {
+   "key": "pos:proofs/mo-378117.lean",
+   "kind": "pos",
+   "path": "proofs/mo-378117.lean"
+  },
+  {
+   "key": "pos:proofs/mo-384904.lean",
+   "kind": "pos",
+   "path": "proofs/mo-384904.lean"
+  },
+  {
+   "key": "pos:proofs/mo-392409.lean",
+   "kind": "pos",
+   "path": "proofs/mo-392409.lean"
+  },
+  {
+   "key": "pos:proofs/mo-397016.lean",
+   "kind": "pos",
+   "path": "proofs/mo-397016.lean"
+  },
+  {
+   "key": "pos:proofs/mo-400698.lean",
+   "kind": "pos",
+   "path": "proofs/mo-400698.lean"
+  },
+  {
+   "key": "pos:proofs/mo-407923.lean",
+   "kind": "pos",
+   "path": "proofs/mo-407923.lean"
+  },
+  {
+   "key": "pos:proofs/mo-413726.lean",
+   "kind": "pos",
+   "path": "proofs/mo-413726.lean"
+  },
+  {
+   "key": "pos:proofs/mo-415040.lean",
+   "kind": "pos",
+   "path": "proofs/mo-415040.lean"
+  },
+  {
+   "key": "pos:proofs/mo-417847.lean",
+   "kind": "pos",
+   "path": "proofs/mo-417847.lean"
+  },
+  {
+   "key": "pos:proofs/mo-424382.lean",
+   "kind": "pos",
+   "path": "proofs/mo-424382.lean"
+  },
+  {
+   "key": "pos:proofs/mo-436095.lean",
+   "kind": "pos",
+   "path": "proofs/mo-436095.lean"
+  },
+  {
+   "key": "pos:proofs/mo-439519.lean",
+   "kind": "pos",
+   "path": "proofs/mo-439519.lean"
+  },
+  {
+   "key": "pos:proofs/mo-440755.lean",
+   "kind": "pos",
+   "path": "proofs/mo-440755.lean"
+  },
+  {
+   "key": "pos:proofs/mo-448377.lean",
+   "kind": "pos",
+   "path": "proofs/mo-448377.lean"
+  },
+  {
+   "key": "pos:proofs/mo-449460.lean",
+   "kind": "pos",
+   "path": "proofs/mo-449460.lean"
+  },
+  {
+   "key": "pos:proofs/mo-449485.lean",
+   "kind": "pos",
+   "path": "proofs/mo-449485.lean"
+  },
+  {
+   "key": "pos:proofs/mo-450392.lean",
+   "kind": "pos",
+   "path": "proofs/mo-450392.lean"
+  },
+  {
+   "key": "pos:proofs/mo-452206.lean",
+   "kind": "pos",
+   "path": "proofs/mo-452206.lean"
+  },
+  {
+   "key": "pos:proofs/mo-455109.lean",
+   "kind": "pos",
+   "path": "proofs/mo-455109.lean"
+  },
+  {
+   "key": "pos:proofs/mo-472626.lean",
+   "kind": "pos",
+   "path": "proofs/mo-472626.lean"
+  },
+  {
+   "key": "pos:proofs/mo-481323.lean",
+   "kind": "pos",
+   "path": "proofs/mo-481323.lean"
+  },
+  {
+   "key": "pos:proofs/mo-481782.lean",
+   "kind": "pos",
+   "path": "proofs/mo-481782.lean"
+  },
+  {
+   "key": "pos:proofs/mo-486745.lean",
+   "kind": "pos",
+   "path": "proofs/mo-486745.lean"
+  },
+  {
+   "key": "pos:proofs/mo-487937.lean",
+   "kind": "pos",
+   "path": "proofs/mo-487937.lean"
+  },
+  {
+   "key": "pos:proofs/mo-489520.lean",
+   "kind": "pos",
+   "path": "proofs/mo-489520.lean"
+  },
+  {
+   "key": "pos:proofs/mo-495572.lean",
+   "kind": "pos",
+   "path": "proofs/mo-495572.lean"
+  },
+  {
+   "key": "pos:proofs/mo-496887.lean",
+   "kind": "pos",
+   "path": "proofs/mo-496887.lean"
+  },
+  {
+   "key": "pos:proofs/mo-499881.lean",
+   "kind": "pos",
+   "path": "proofs/mo-499881.lean"
+  },
+  {
+   "key": "pos:proofs/mo-503992.lean",
+   "kind": "pos",
+   "path": "proofs/mo-503992.lean"
+  },
+  {
+   "key": "pos:proofs/mo-504412.lean",
+   "kind": "pos",
+   "path": "proofs/mo-504412.lean"
+  },
+  {
+   "key": "pos:proofs/mo-51370.lean",
+   "kind": "pos",
+   "path": "proofs/mo-51370.lean"
+  },
+  {
+   "key": "pos:proofs/mo-65487.R2.H1.lean",
+   "kind": "pos",
+   "path": "proofs/mo-65487.R2.H1.lean"
+  },
+  {
+   "key": "pos:proofs/mo-67489.lean",
+   "kind": "pos",
+   "path": "proofs/mo-67489.lean"
+  },
+  {
+   "key": "pos:proofs/mo-86401.lean",
+   "kind": "pos",
+   "path": "proofs/mo-86401.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a008621.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a008621.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a014197.R1.H1.R6.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a014197.R1.H1.R6.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a034878.R1.H1.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a034878.R1.H1.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a054639.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a054639.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a056927.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a056927.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a060324.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a060324.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a062368.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a062368.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a067843.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a067843.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a069198.R2.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a069198.R2.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a082512.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a082512.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a084261.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a084261.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a102880.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a102880.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a103141.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a103141.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a135406.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a135406.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a143225.R1.H2.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a143225.R1.H2.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a154417.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a154417.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a164736.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a164736.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a168317.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a168317.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a173817.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a173817.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a180460.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a180460.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a194433.R1.H1.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a194433.R1.H1.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a194433.R2.H3.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a194433.R2.H3.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a195562.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a195562.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a198900.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a198900.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a214758.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a214758.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a221981.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a221981.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a228730.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a228730.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a236417.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a236417.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a245219.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a245219.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a256119.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a256119.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a260929.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a260929.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a265099.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a265099.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a276136.R1.H1.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a276136.R1.H1.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a276136.R1.H3.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a276136.R1.H3.R1.H2.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a277273.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a277273.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a283875.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a283875.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a285901.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a285901.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a288524.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a288524.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a288530.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a288530.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a288596.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a288596.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a288663.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a288663.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a299322.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a299322.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a301680.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a301680.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a306225.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a306225.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a308950.R1.H2.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a308950.R1.H2.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a330521.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a330521.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a331859.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a331859.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a335412.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a335412.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a337020.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a337020.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a348840.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a348840.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a350085.R2.H1.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a350085.R2.H1.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a369871.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a369871.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a373321.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a373321.lean"
+  },
+  {
+   "key": "pos:proofs/oeis-a376868.lean",
+   "kind": "pos",
+   "path": "proofs/oeis-a376868.lean"
+  },
+  {
+   "key": "pos:proofs/opg-exact-colorings-of-graphs.R2.H1.R1.H1.lean",
+   "kind": "pos",
+   "path": "proofs/opg-exact-colorings-of-graphs.R2.H1.R1.H1.lean"
+  },
+  {
+   "key": "pos:proofs/wp-uniqueness-conjecture-for-markov-numbers.R1.H2.lean",
+   "kind": "pos",
+   "path": "proofs/wp-uniqueness-conjecture-for-markov-numbers.R1.H2.lean"
+  },
+  {
+   "key": "pos:reductions/AgohGiuga.agoh_giuga.variants.giuga.R2.H1.R1.H3.R1.H4.R1.H4.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/AgohGiuga.agoh_giuga.variants.giuga.R2.H1.R1.H3.R1.H4.R1.H4.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos10.erdos_10.variants.gallagher.R1.H2.R2.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos10.erdos_10.variants.gallagher.R1.H2.R2.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos1108.erdos_1108.parts.i.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos1108.erdos_1108.parts.i.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos263.erdos_263.parts.i.R5.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos263.erdos_263.parts.i.R5.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R2.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R2.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R2.H4.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R2.H4.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R2.H4.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R2.H4.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R2.H4.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R2.H4.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R2.H4.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R2.H4.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.H1.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.H1.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.H3.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.H3.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H3.R2.H2.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H3.R2.H2.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H3.R2.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H3.R2.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H4.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H2.R1.H1.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H2.R1.H1.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H2.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H2.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos542.erdos_542.variants.only_two.R3.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos542.erdos_542.variants.only_two.R3.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos542.erdos_542.variants.only_two.R3.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos542.erdos_542.variants.only_two.R3.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos583.erdos_583.R1.H2.R2.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos583.erdos_583.R1.H2.R2.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos827.erdos_827.variants.n_five_le.R3.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos827.erdos_827.variants.n_five_le.R3.lean"
+  },
+  {
+   "key": "pos:reductions/Erdos931.erdos_931.variants.exists_prime.R2.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/Erdos931.erdos_931.variants.exists_prime.R2.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/NLSCritical.NLS_apriori.R1.H2.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/NLSCritical.NLS_apriori.R1.H2.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/NLSCritical.NLS_apriori.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/NLSCritical.NLS_apriori.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/OeisA2326.conjecture2.R2.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/OeisA2326.conjecture2.R2.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/OeisA245211.conjecture.R2.H3.R1.H2.R1.H2.R1.H2.R1.H4.R1.lean",
+   "kind": "pos",
+   "path": "reductions/OeisA245211.conjecture.R2.H3.R1.H2.R1.H2.R1.H2.R1.H4.R1.lean"
+  },
+  {
+   "key": "pos:reductions/OeisA245211.conjecture.R2.H4.R4.lean",
+   "kind": "pos",
+   "path": "reductions/OeisA245211.conjecture.R2.H4.R4.lean"
+  },
+  {
+   "key": "pos:reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean",
+   "kind": "pos",
+   "path": "reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean"
+  },
+  {
+   "key": "pos:reductions/OeisA253187.conjecture_1.R2.H1.R2.lean",
+   "kind": "pos",
+   "path": "reductions/OeisA253187.conjecture_1.R2.H1.R2.lean"
+  },
+  {
+   "key": "pos:reductions/OeisA261307.conjecture.R1.H1.R2.lean",
+   "kind": "pos",
+   "path": "reductions/OeisA261307.conjecture.R1.H1.R2.lean"
+  },
+  {
+   "key": "pos:reductions/OeisA261307.conjecture.R1.H1.R3.lean",
+   "kind": "pos",
+   "path": "reductions/OeisA261307.conjecture.R1.H1.R3.lean"
+  },
+  {
+   "key": "pos:reductions/OeisA38098.conjecture2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/OeisA38098.conjecture2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/arxiv-1807.06436.R1.H2.R1.H4.R1.lean",
+   "kind": "pos",
+   "path": "reductions/arxiv-1807.06436.R1.H2.R1.H4.R1.lean"
+  },
+  {
+   "key": "pos:reductions/arxiv-2009.06565.R1.lean",
+   "kind": "pos",
+   "path": "reductions/arxiv-2009.06565.R1.lean"
+  },
+  {
+   "key": "pos:reductions/mo-155196.R2.lean",
+   "kind": "pos",
+   "path": "reductions/mo-155196.R2.lean"
+  },
+  {
+   "key": "pos:reductions/mo-234062.R2.H3.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/mo-234062.R2.H3.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/mo-234062.R2.H3.R1.H4.R1.lean",
+   "kind": "pos",
+   "path": "reductions/mo-234062.R2.H3.R1.H4.R1.lean"
+  },
+  {
+   "key": "pos:reductions/mo-257045.R1.lean",
+   "kind": "pos",
+   "path": "reductions/mo-257045.R1.lean"
+  },
+  {
+   "key": "pos:reductions/mo-268590.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/mo-268590.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/mo-297054.R2.lean",
+   "kind": "pos",
+   "path": "reductions/mo-297054.R2.lean"
+  },
+  {
+   "key": "pos:reductions/mo-350730.R1.lean",
+   "kind": "pos",
+   "path": "reductions/mo-350730.R1.lean"
+  },
+  {
+   "key": "pos:reductions/mo-65487.R2.lean",
+   "kind": "pos",
+   "path": "reductions/mo-65487.R2.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a007374.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a007374.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a014197.R1.H1.R6.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a014197.R1.H1.R6.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a025064.R1.H2.R3.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a025064.R1.H2.R3.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a069198.R2.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a069198.R2.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a078466.R1.H1.R2.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a078466.R1.H1.R2.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a087717.R4.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a087717.R4.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a113191.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a113191.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a113191.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a113191.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a117339.R2.H2.R1.H1.R2.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a117339.R2.H2.R1.H1.R2.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a136863.R1.H1.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a136863.R1.H1.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a177800.R1.H1.R2.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a177800.R1.H1.R2.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a220951.R1.H1.R3.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a220951.R1.H1.R3.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a220951.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a220951.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a236417.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a236417.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a242483.R2.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a242483.R2.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a254617.R2.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a254617.R2.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a254661.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a254661.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a254661.R2.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a254661.R2.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a260929.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a260929.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a262815.R2.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a262815.R2.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a266230.R3.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a266230.R3.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a271983.R1.H2.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a271983.R1.H2.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a271983.R1.H2.R1.H1.R4.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a271983.R1.H2.R1.H1.R4.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a271983.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a271983.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a276136.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a276136.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a276136.R1.H3.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a276136.R1.H3.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a308394.R1.H1.R3.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a308394.R1.H1.R3.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a308617.R1.H1.R3.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a308617.R1.H1.R3.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a348506.R1.H2.R2.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a348506.R1.H2.R2.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a352057.R1.H2.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a352057.R1.H2.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a377224.R1.H3.R1.H1.R1.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a377224.R1.H3.R1.H1.R1.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/oeis-a401378.R2.H2.R1.lean",
+   "kind": "pos",
+   "path": "reductions/oeis-a401378.R2.H2.R1.lean"
+  },
+  {
+   "key": "pos:reductions/wp-rokhlin-s.R1.H2.R1.H3.R1.H1.R1.lean",
+   "kind": "pos",
+   "path": "reductions/wp-rokhlin-s.R1.H2.R1.H3.R1.H1.R1.lean"
+  },
+  {
+   "key": "pos:reductions/wpc-dynamic-optimality.R2.lean",
+   "kind": "pos",
+   "path": "reductions/wpc-dynamic-optimality.R2.lean"
+  },
+  {
+   "key": "pos:statements/arxiv-2407.00238.lean",
+   "kind": "pos",
+   "path": "statements/arxiv-2407.00238.lean"
+  },
+  {
+   "key": "pos:statements/mo-133905.lean",
+   "kind": "pos",
+   "path": "statements/mo-133905.lean"
+  },
+  {
+   "key": "pos:statements/mo-164844.lean",
+   "kind": "pos",
+   "path": "statements/mo-164844.lean"
+  },
+  {
+   "key": "pos:statements/mo-180305.lean",
+   "kind": "pos",
+   "path": "statements/mo-180305.lean"
+  },
+  {
+   "key": "pos:statements/mo-228526.lean",
+   "kind": "pos",
+   "path": "statements/mo-228526.lean"
+  },
+  {
+   "key": "pos:statements/mo-229106.lean",
+   "kind": "pos",
+   "path": "statements/mo-229106.lean"
+  },
+  {
+   "key": "pos:statements/mo-260700.lean",
+   "kind": "pos",
+   "path": "statements/mo-260700.lean"
+  },
+  {
+   "key": "pos:statements/mo-265286.lean",
+   "kind": "pos",
+   "path": "statements/mo-265286.lean"
+  },
+  {
+   "key": "pos:statements/mo-292843.lean",
+   "kind": "pos",
+   "path": "statements/mo-292843.lean"
+  },
+  {
+   "key": "pos:statements/mo-300436.lean",
+   "kind": "pos",
+   "path": "statements/mo-300436.lean"
+  },
+  {
+   "key": "pos:statements/mo-311106.lean",
+   "kind": "pos",
+   "path": "statements/mo-311106.lean"
+  },
+  {
+   "key": "pos:statements/mo-313863.lean",
+   "kind": "pos",
+   "path": "statements/mo-313863.lean"
+  },
+  {
+   "key": "pos:statements/mo-320472.lean",
+   "kind": "pos",
+   "path": "statements/mo-320472.lean"
+  },
+  {
+   "key": "pos:statements/mo-330700.lean",
+   "kind": "pos",
+   "path": "statements/mo-330700.lean"
+  },
+  {
+   "key": "pos:statements/mo-341995.lean",
+   "kind": "pos",
+   "path": "statements/mo-341995.lean"
+  },
+  {
+   "key": "pos:statements/mo-360037.lean",
+   "kind": "pos",
+   "path": "statements/mo-360037.lean"
+  },
+  {
+   "key": "pos:statements/mo-397016.lean",
+   "kind": "pos",
+   "path": "statements/mo-397016.lean"
+  },
+  {
+   "key": "pos:statements/mo-413726.lean",
+   "kind": "pos",
+   "path": "statements/mo-413726.lean"
+  },
+  {
+   "key": "pos:statements/mo-432178.lean",
+   "kind": "pos",
+   "path": "statements/mo-432178.lean"
+  },
+  {
+   "key": "pos:statements/mo-439519.lean",
+   "kind": "pos",
+   "path": "statements/mo-439519.lean"
+  },
+  {
+   "key": "pos:statements/mo-440755.lean",
+   "kind": "pos",
+   "path": "statements/mo-440755.lean"
+  },
+  {
+   "key": "pos:statements/mo-448377.lean",
+   "kind": "pos",
+   "path": "statements/mo-448377.lean"
+  },
+  {
+   "key": "pos:statements/mo-449485.lean",
+   "kind": "pos",
+   "path": "statements/mo-449485.lean"
+  },
+  {
+   "key": "pos:statements/oeis-a243050.lean",
+   "kind": "pos",
+   "path": "statements/oeis-a243050.lean"
+  },
+  {
+   "key": "pos:statements/oeis-a245219.lean",
+   "kind": "pos",
+   "path": "statements/oeis-a245219.lean"
+  },
+  {
+   "key": "pos:statements/oeis-a303255.lean",
+   "kind": "pos",
+   "path": "statements/oeis-a303255.lean"
   }
  ],
  "orphans": [],
- "updated": "2026-12-08T21:56:58Z"
+ "updated": "2026-12-08T23:31:08Z"
 }
