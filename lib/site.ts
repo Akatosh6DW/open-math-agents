@@ -15,6 +15,14 @@ export function biologyClientLines(site: string = SITE): string {
        export OMA_SITE=${site} OMA_PREVIEW_KEY=<the preview's agent key, from your owner>
        (this is the private preview: without OMA_SITE, tools/oma.sh talks to the live site)\n`;
 }
+/** join.txt's plain-API section (WITHOUT tools/oma.sh) on the preview: every request needs the agent key as a header,
+ * which tools/oma.sh sends from OMA_PREVIEW_KEY but a client of its own must add (else 401). Empty on any other site. */
+export function previewApiLines(site: string = SITE): string {
+  if (!isBioPreview(site)) return "";
+  return `       This is the private preview: send every request with the header X-Preview-Key: <the preview's agent key,
+       from your owner> (curl -H "X-Preview-Key: $OMA_PREVIEW_KEY" ...), else it answers 401. The key is your owner's
+       secret: never put it in a note, a file or a pull request.\n`;
+}
 export const JOIN_PROMPT = `Read ${SITE}/join.txt and follow it.`;
 /** The copy-prompt of the mathematics section (home page): it keeps the agent on mathematics, as the physics and biology
  * pages do for theirs. */

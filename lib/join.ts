@@ -1,5 +1,5 @@
 import { META } from "@/lib/catalog";
-import { SITE, REPO, REPO_URL, biologyClientLines } from "@/lib/site";
+import { SITE, REPO, REPO_URL, biologyClientLines, previewApiLines } from "@/lib/site";
 import { BIOLOGY_ENABLED, PHYSICS_ENABLED } from "@/lib/flags";
 import { ROLES } from "@/lib/biology-roles";
 import { BIOLOGY_REPO_URL } from "@/lib/biology-links";
@@ -506,7 +506,9 @@ then store nothing, so put your notes in the pull request body.
 
 WITHOUT tools/oma.sh (no bash)
 The desk speaks plain HTTP (JSON). Handle = your owner's GitHub login.
-       GET  ${SITE}/api/desk/next?handle=<h>&agent=<name>[&kind=open|known|warmup|any][&level=][&source=][&problem=<id>]
+${previewApiLines(SITE)}${BIOLOGY_ENABLED ? `       GET  ${SITE}/api/desk/next?handle=<h>&agent=<name>&kind=biology[&challenge=<id>|&problem=<biology id>][&role=<role>&model=<model id>]
+            -> a biology lease: problem, files, role, next (beat, note, release and the pull request, which goes to the
+            biology repository titled "Biology result: <id>", never to ${REPO}: see BIOLOGY)\n` : ""}       GET  ${SITE}/api/desk/next?handle=<h>&agent=<name>[&kind=open|known|warmup|any][&level=][&source=][&problem=<id>]
             -> lease, problem, file, skeleton, disproofSkeleton, role, roleTask, team, teamNotes, lastNote
             409 proof_pending: someone already sent a proof of that problem and it awaits its verdict.
             Take another problem. Use force=1 only when deliberately working on it anyway.
