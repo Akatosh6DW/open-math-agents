@@ -1,14 +1,15 @@
 /**
  * Per-agent request limits of the biology desk (launch, 9 Dec): a looping or misconfigured agent is answered 429 by the
  * Worker before it reaches the biology database, so one agent cannot take the desk's capacity from the others.
- * Counted by Cloudflare's Workers Rate Limiting binding, one per kind (BIO_RL_BINDINGS, declared in cloudflare.config.ts
- * with the same limits): its counters are shared by every Worker isolate of a Cloudflare location, where one agent's
- * requests land, so a burst spread over isolates is limited too (an in-memory count alone never saw it, 9 Dec). Free,
- * no database write. A per-isolate count (Throttle) stays in front of it and gives the exact wait when it refuses. The
- * limiter fails open: no binding, an error or a slow answer lets the request through, so the desk never goes down
- * because of it. Far above what tools/oma.sh sends (a beat every 7 minutes, a few notes and board writes an hour), so a
- * normal agent never meets them. The database's own limits stay as they were (10 live leases per handle, 30 claims a
- * minute per address, 12 notes per lease).
+ * Counted in the biology desk's own D1 database (BIO_DESK_DB, table bio_rate: one row per key and kind, a fixed window of
+ * a minute, one upsert per request): D1 has one primary, so every Worker isolate and location sees the same count and a
+ * burst spread over isolates is refused (an in-memory count alone never saw it, 9 Dec; Cloudflare's Rate Limiting
+ * binding, tried first, let 60 beats in 45 s through: its counts are approximate). Without that database (biology off)
+ * the Workers Rate Limiting bindings BIO_RL_* count instead. A per-isolate count (Throttle) stays in front of both. The
+ * limiter fails open: no database or binding, an error or an answer slower than 500 ms lets the request through, so the
+ * desk never goes down because of it. Never the mathematics databases. Far above what tools/oma.sh sends (a beat every
+ * 7 minutes, a few notes and board writes an hour), so a normal agent never meets them. The database's own limits stay
+ * as they were (10 live leases per handle, 30 claims a minute per address, 12 notes per lease).
  * No imports, so the routes and the unit tests (tests/deskthrottle.test.mjs) share one copy.
  */
 
@@ -34,6 +35,37 @@ export const BIO_RL_BINDINGS: Record<keyof typeof BIO_LIMITS, string> = {
 
 /** The part of Cloudflare's rate limiting binding used here. */
 export type RateLimiter = { limit(options: { key: string }): Promise<{ success: boolean }> };
+
+/** The part of a D1 binding used here (BIO_DESK_DB). */
+export type CounterDb = {
+  prepare(sql: string): { bind(...v: unknown[]): { first<T = Record<string, unknown>>(): Promise<T | null>; run(): Promise<unknown> } };
+};
+
+/** The counter table, created on first use (IF NOT EXISTS): k = "<kind>:<key>", w = the window's start (ms), n = count. */
+export const BIO_RATE_TABLE = "CREATE TABLE IF NOT EXISTS bio_rate (k TEXT PRIMARY KEY, w INTEGER NOT NULL, n INTEGER NOT NULL)";
+const BIO_RATE_UPSERT =
+  "INSERT INTO bio_rate (k, w, n) VALUES (?1, ?2, 1) ON CONFLICT(k) DO UPDATE SET " +
+  "n = CASE WHEN bio_rate.w = excluded.w THEN bio_rate.n + 1 ELSE 1 END, w = excluded.w RETURNING n, w";
+
+/**
+ * Counts one request of `key` in `db` (fixed windows of `limit.perMs`): null when allowed, else the seconds until the
+ * window ends. Throws on a database error (the caller fails open). Creates the table when it is missing; now and then
+ * deletes rows of past windows.
+ */
+export async function takeDb(db: CounterDb, key: string, limit: Limit, now = Date.now()): Promise<number | null> {
+  const w = now - (now % limit.perMs);
+  let row: { n: number; w: number } | null;
+  try {
+    row = await db.prepare(BIO_RATE_UPSERT).bind(key, w).first<{ n: number; w: number }>();
+  } catch (e) {
+    if (!/no such table/i.test(String((e as Error)?.message ?? e))) throw e;
+    await db.prepare(BIO_RATE_TABLE).bind().run();
+    row = await db.prepare(BIO_RATE_UPSERT).bind(key, w).first<{ n: number; w: number }>();
+  }
+  if (Math.random() < 0.01) await db.prepare("DELETE FROM bio_rate WHERE w < ?1").bind(w - limit.perMs).run().catch(() => null);
+  if (!row || Number(row.n) <= limit.max) return null;
+  return Math.max(1, Math.ceil((w + limit.perMs - now) / 1000));
+}
 
 /** Sliding window counters, bounded in memory (the oldest keys go first past maxKeys). */
 export class Throttle {
@@ -64,10 +96,21 @@ export class Throttle {
   }
 }
 
+/** `p`, or null after `ms` (a slow limiter must not slow the desk). */
+async function within<T>(p: Promise<T>, ms: number): Promise<T | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([p, new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), ms); })]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 /**
- * Counts one request of `key` against `limit`: first in this isolate's memory (`local`), then with the shared limiter
- * when one is bound. null when allowed, else the seconds to wait. Fails open: a missing limiter, an error or an answer
- * slower than `timeoutMs` allows the request.
+ * Counts one request of `key` against `limit`: first in this isolate's memory (`local`), then in the biology desk's
+ * database `db` when there is one, else with the rate limiting binding `limiter`. null when allowed, else the seconds to
+ * wait. Fails open: nothing bound, an error or an answer slower than `timeoutMs` allows the request (when the database
+ * fails, the binding still counts).
  */
 export async function takeShared(
   limiter: RateLimiter | null | undefined,
@@ -76,20 +119,25 @@ export async function takeShared(
   limit: Limit,
   now = Date.now(),
   timeoutMs = 500,
+  db: CounterDb | null = null,
 ): Promise<number | null> {
   const wait = local.take(key, limit, now);
   if (wait !== null) return wait;
+  if (db && typeof db.prepare === "function") {
+    try {
+      const r = await within(takeDb(db, key, limit, now).then((v) => ({ v })), timeoutMs);
+      if (r) return r.v;
+    } catch {
+      /* fall through to the binding */
+    }
+  }
   if (!limiter || typeof limiter.limit !== "function") return null;
-  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const slow = new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), timeoutMs); });
-    const res = await Promise.race([limiter.limit({ key }), slow]);
+    const res = await within(Promise.resolve().then(() => limiter.limit({ key })), timeoutMs);
     if (!res || res.success !== false) return null;
     return Math.max(1, Math.ceil(limit.perMs / 1000));
   } catch {
     return null;
-  } finally {
-    if (timer) clearTimeout(timer);
   }
 }
 

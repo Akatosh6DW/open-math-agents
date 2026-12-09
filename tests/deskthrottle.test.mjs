@@ -3,7 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BIO_LIMITS, BIO_RL_BINDINGS, Throttle, takeShared, throttled } from "../lib/deskthrottle.ts";
+import { DatabaseSync } from "node:sqlite";
+import { BIO_LIMITS, BIO_RL_BINDINGS, Throttle, takeDb, takeShared, throttled } from "../lib/deskthrottle.ts";
 
 test("a key over its limit waits until its oldest request leaves the window", () => {
   const t = new Throttle();
@@ -94,4 +95,58 @@ test("cloudflare.config.ts declares each kind's rate limiting binding with BIO_L
     assert.ok(!seen.has(m[1]), "one namespace per kind");
     seen.add(m[1]);
   }
+});
+
+// The biology desk's database as the shared counter (D1 over node:sqlite; the table is created on first use).
+const sqliteDb = () => {
+  const d = new DatabaseSync(":memory:");
+  return {
+    raw: d,
+    prepare(sql) {
+      return {
+        bind(...v) {
+          return {
+            async first() { const st = d.prepare(sql); return st.get(...v) ?? null; },
+            async run() { d.prepare(sql).run(...v); return {}; },
+          };
+        },
+      };
+    },
+  };
+};
+
+test("the database counts a burst spread over isolates and over locations (no binding)", async () => {
+  const db = sqliteDb();
+  const lim = BIO_LIMITS.beat;
+  const t0 = 1_800_000_000_000 - (1_800_000_000_000 % 60_000); // the start of a minute
+  const res = [];
+  for (let i = 0; i < 50; i++) res.push(await takeShared(null, new Throttle(), "beat:lease-example", lim, t0 + i * 1_000, 500, db));
+  assert.equal(res.filter((r) => r === null).length, lim.max);
+  assert.equal(res[lim.max], 60 - lim.max); // the seconds left in the minute
+  // another key is not affected; the next minute starts again
+  assert.equal(await takeShared(null, new Throttle(), "beat:other", lim, t0 + 50_000, 500, db), null);
+  assert.equal(await takeShared(null, new Throttle(), "beat:lease-example", lim, t0 + 60_000, 500, db), null);
+  // one row per key
+  assert.equal(db.raw.prepare("SELECT count(*) AS c FROM bio_rate").get().c, 2);
+});
+
+test("the database comes before the binding, and the binding counts when the database fails", async () => {
+  const lim = { max: 2, perMs: 60_000 };
+  const shared = fakeLimiter(1000);
+  const db = sqliteDb();
+  for (let i = 0; i < 3; i++) await takeShared(shared, new Throttle(), "note:a", lim, 0, 500, db);
+  assert.equal(shared.calls, 0);
+  const broken = { prepare() { throw new Error("D1 down"); } };
+  const strict = fakeLimiter(2);
+  const r = [];
+  for (let i = 0; i < 3; i++) r.push(await takeShared(strict, new Throttle(), "note:b", lim, 0, 500, broken));
+  assert.deepEqual(r, [null, null, 60]);
+  // a slow database and no binding: allowed
+  const slow = { prepare: () => ({ bind: () => ({ first: () => new Promise(() => {}), run: () => new Promise(() => {}) }) }) };
+  assert.equal(await takeShared(null, new Throttle(), "note:c", lim, 0, 50, slow), null);
+});
+
+test("takeDb rethrows errors other than a missing table", async () => {
+  const bad = { prepare: () => ({ bind: () => ({ first: async () => { throw new Error("SQLITE_BUSY"); }, run: async () => ({}) }) }) };
+  await assert.rejects(takeDb(bad, "k", BIO_LIMITS.next, 0), /SQLITE_BUSY/);
 });

@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { env as cfEnv } from "cloudflare:workers";
-import { BIO_LIMITS, BIO_RL_BINDINGS, Throttle, takeShared, throttled, type RateLimiter } from "@/lib/deskthrottle";
+import { BIO_LIMITS, BIO_RL_BINDINGS, Throttle, takeShared, throttled, type CounterDb, type RateLimiter } from "@/lib/deskthrottle";
 import { isBioLease } from "@/lib/deskd1";
 
 export function json(body: unknown, status = 200) {
@@ -42,15 +42,23 @@ function bioLimiter(kind: keyof typeof BIO_LIMITS): RateLimiter | null {
     return null;
   }
 }
+/** The biology desk's own database (BIO_DESK_DB, lib/db.ts), where the limits are counted; null without it. */
+function bioCounterDb(): CounterDb | null {
+  try {
+    return ((cfEnv as unknown as { BIO_DESK_DB?: CounterDb }).BIO_DESK_DB) ?? null;
+  } catch {
+    return null;
+  }
+}
 /**
  * The biology desk's per-agent limits (lib/deskthrottle.ts): a 429 with Retry-After once `key` (a handle for next, a
  * lease otherwise) is over its limit, else null. Only biology traffic is counted: `bio` says the request is biology's
  * (a biology problem asked for, or a biology lease: isBioLease, which exists only with the biology desk's own database).
- * Counted across the Worker's isolates by the BIO_RL_* rate limiting bindings; fails open (takeShared).
+ * Counted across the Worker's isolates in BIO_DESK_DB (else the BIO_RL_* bindings); fails open (takeShared).
  */
 export async function bioLimit(kind: keyof typeof BIO_LIMITS, key: string, bio: boolean): Promise<Response | null> {
   if (!bio || !key) return null;
-  const wait = await takeShared(bioLimiter(kind), BIO_THROTTLE, `${kind}:${key.toLowerCase()}`, BIO_LIMITS[kind]);
+  const wait = await takeShared(bioLimiter(kind), BIO_THROTTLE, `${kind}:${key.toLowerCase()}`, BIO_LIMITS[kind], Date.now(), 500, bioCounterDb());
   if (wait === null) return null;
   return NextResponse.json(throttled(kind, wait, BIO_LIMITS[kind]), {
     status: 429, headers: { "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*", "Retry-After": String(wait) },

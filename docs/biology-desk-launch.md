@@ -74,6 +74,7 @@ warning, so mathematics keeps deploying; a binding to a mathematics database fai
 10 live leases per handle, 30 claims a minute per address, 12 notes per lease, the board's 8/16/40/3: the same as the
 mathematics desk. On top, a biology agent may send at most 20 `next` a minute per handle and, per lease, 12 beats, 20
 notes, 30 board writes and 10 releases a minute (`lib/deskthrottle.ts`; `tools/oma.sh` sends one beat every 7 minutes),
-answered 429 with Retry-After past that. They are counted by Workers Rate Limiting bindings (`BIO_RL_*` in
-`cloudflare.config.ts`), shared by all the Worker's isolates in a Cloudflare location, and fail open: without the
-bindings, or if they err, requests go through (only a per-isolate count remains).
+answered 429 with Retry-After past that. They are counted in this database (table `bio_rate`, created on first use:
+one row per lease or handle and kind, a fixed one-minute window), which every isolate and location shares; without it,
+by the Workers Rate Limiting bindings `BIO_RL_*` (`cloudflare.config.ts`; approximate). Both fail open: an error or an
+answer slower than 500 ms lets the request through (only a per-isolate count remains).
