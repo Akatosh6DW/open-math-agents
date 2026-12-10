@@ -508,6 +508,11 @@ alone_mem() { local m=${CHECK_MEM_ALONE:-13G}
 # with whoever filed first. One pick in three takes the group with the freshest head (new submissions are answered in
 # minutes), one the freshest group among heads older than the census (those check-proof never answered), the third
 # the group with the oldest pull request (the backlog drains in filing order).
+# An earlier pull request this checker answered whose verdict the merger has not given yet (done.tsv, no
+# pr.<n>.<head> receipt in reviewed.tsv) keeps its file's turn: its later copies wait. A verdict lost on the way
+# (30 Nov - 1 Dec: about 3,950 open heads) otherwise dropped the first filing out of its group, and later copies of
+# the same proof were checked and merged first. The census lists such a head in recheck.tsv after 6 hours, and it is
+# then checked again in its place. Without a merger receipt snapshot (empty reviewed.tsv) nothing is held.
 
 # All 64 shards: until 30 Nov shards 32-63 still fetched every open pull request's merge ref by name (about 35,000,
 # 100 per fetch) before their first pick. That took 66-85 minutes of their 90 (shard 35 at 12:22: 79 minutes, one PR
@@ -901,7 +906,8 @@ def rows(name, k):
 meta = {r[0]: r for r in rows("meta.tsv", 4)}
 recheck = {tuple(r[:3]) for r in rows("recheck.tsv", 3)}
 recheck_heads = {tuple(r[:2]) for r in recheck}
-done = {(r[0], r[1]) for r in rows("done.tsv", 2) if tuple(r[:3]) not in recheck}
+answered = {(r[0], r[1]) for r in rows("done.tsv", 2) if tuple(r[:3]) not in recheck}
+done = set(answered)
 reviewed = {(r[0], r[1]) for r in rows("reviewed.tsv", 2)}
 done.update(reviewed)
 done.update((r[0], r[1]) for r in rows("rej.tsv", 2))
@@ -912,6 +918,7 @@ recent = {(p, h, path) for p, h, ts, path, *_ in rows("recent-accepts.tsv", 4)
           if len(ts) == 10 and ts.isascii() and ts.isdecimal() and 0 <= now - int(ts) < 600}
 groups = {}
 waiting = {}
+unreported = {}
 for p, h, m in rows("open.txt", 3):
     d = meta.get(m)
     if not d or d[1] != h or d[5] != "1":
@@ -921,6 +928,9 @@ for p, h, m in rows("open.txt", 3):
         if (p, h, key) in recent and (p, h) not in reviewed:
             pr = int(p)
             waiting[key] = min(pr, waiting.get(key, pr))
+        if reviewed and (p, h) in answered and (p, h) not in reviewed:
+            pr = int(p)
+            unreported[key] = min(pr, unreported.get(key, pr))
         continue
     if zlib.crc32(key.encode()) % shards != shard:
         continue
@@ -934,6 +944,8 @@ for key, items in groups.items():
     p, h, m, _ = items[0]
     if (str(p), h) in deferred:
         continue   # an uncertain first filing still holds its place
+    if key in unreported and unreported[key] < p:
+        continue   # an earlier filing answered here still waits for its verdict: it keeps its place
     cands.append((max(i[3] for i in items), p, h, m))
     if key in waiting and waiting[key] < p:
         sibling_wait.add(p)
