@@ -195,3 +195,10 @@ test("phone layout: a statement paragraph with a formula wider than the screen s
   assert.match(m[2], /\.pgrid #why>div>p\{margin-bottom:calc\(1em - 4px\)\}/);
   assert.match(readFileSync(new URL("../app/globals.css", import.meta.url), "utf8"), /\.statement p \{ margin: 0 0 0\.8em; \}/);
 });
+
+test("CI runs every biology, join and lead test file (.github/workflows/test.yml)", () => {
+  const wf = readFileSync(new URL("../.github/workflows/test.yml", import.meta.url), "utf8");
+  const files = readdirSync(new URL(".", import.meta.url)).filter((f) => /^(biology[-.].*|join-.*|lead-.*)\.test\.mjs$/.test(f));
+  assert.ok(files.length >= 10);
+  for (const f of files) assert.ok(wf.includes(`tests/${f}`), `${f} is not run by .github/workflows/test.yml`);
+});
