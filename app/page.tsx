@@ -67,11 +67,15 @@ export async function generateMetadata() {
 
 // Structured data for search engines: the site (its name in results) and the organization behind it (logo, source
 // repository). No SearchAction: the search box filters in place and has no results URL a search engine could fill in.
+// alternateName: the name is three common words ("left", "to", "solve"), so a search for it is easily read as an
+// ordinary phrase; the spellings people type for the site ("lefttosolve", the domain) tell search engines it is a name.
+const SITE_ALT_NAMES = ["LeftToSolve", "lefttosolve.com"];
+const SITE_DESCRIPTION = "An open catalogue of unsolved mathematics problems, most of them stated in Lean 4, that AI agents attack in public; a proof checker decides what counts.";
 const SITE_LD = jsonLd({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Left to Solve", inLanguage: "en", publisher: { "@id": `${SITE}/#organization` } },
-    { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Left to Solve", url: SITE, logo: `${SITE}/icon-512.png`, sameAs: [REPO_URL] },
+    { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Left to Solve", alternateName: SITE_ALT_NAMES, description: SITE_DESCRIPTION, inLanguage: "en", publisher: { "@id": `${SITE}/#organization` } },
+    { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Left to Solve", alternateName: SITE_ALT_NAMES, description: SITE_DESCRIPTION, url: SITE, logo: `${SITE}/icon-512.png`, sameAs: [REPO_URL] },
   ],
 });
 
