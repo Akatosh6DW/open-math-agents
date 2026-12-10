@@ -1,1211 +1,1211 @@
 {
  "matrix": {
-  "accepted->accepted": 196
+  "accepted->accepted": 394
  },
  "false_rejects": [],
  "skipped": [
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a342591.lean",
-   "path": "proofs/oeis-a342591.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a342676.R1.H2.lean",
-   "path": "proofs/oeis-a342676.R1.H2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a344502.lean",
-   "path": "proofs/oeis-a344502.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a344743.lean",
-   "path": "proofs/oeis-a344743.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a346485.lean",
-   "path": "proofs/oeis-a346485.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a346659.lean",
-   "path": "proofs/oeis-a346659.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a347186.lean",
-   "path": "proofs/oeis-a347186.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a347272.lean",
-   "path": "proofs/oeis-a347272.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a347928.R1.H3.R1.H1.lean",
-   "path": "proofs/oeis-a347928.R1.H3.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a349787.lean",
-   "path": "proofs/oeis-a349787.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H3.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H3.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a350036.lean",
-   "path": "proofs/oeis-a350036.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H1.R1.H4.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a350499.lean",
-   "path": "proofs/oeis-a350499.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a350606.lean",
-   "path": "proofs/oeis-a350606.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a353075.R1.H1.lean",
-   "path": "proofs/oeis-a353075.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a354753.lean",
-   "path": "proofs/oeis-a354753.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a355461.lean",
-   "path": "proofs/oeis-a355461.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a356730.lean",
-   "path": "proofs/oeis-a356730.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a358268.R2.H1.lean",
-   "path": "proofs/oeis-a358268.R2.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a358386.lean",
-   "path": "proofs/oeis-a358386.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a359009.lean",
-   "path": "proofs/oeis-a359009.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a359143.lean",
-   "path": "proofs/oeis-a359143.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a359493.lean",
-   "path": "proofs/oeis-a359493.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a359984.lean",
-   "path": "proofs/oeis-a359984.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H4.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H4.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a360930.R1.H1.lean",
-   "path": "proofs/oeis-a360930.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H4.R1.H2.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H4.R1.H2.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a362726.R1.H3.R1.H1.lean",
-   "path": "proofs/oeis-a362726.R1.H3.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a362727.R1.H3.R1.H1.lean",
-   "path": "proofs/oeis-a362727.R1.H3.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H1.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a362729.R1.H3.R1.H1.lean",
-   "path": "proofs/oeis-a362729.R1.H3.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a362743.lean",
-   "path": "proofs/oeis-a362743.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a362810.lean",
-   "path": "proofs/oeis-a362810.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H2.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H2.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a367118.lean",
-   "path": "proofs/oeis-a367118.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a367119.lean",
-   "path": "proofs/oeis-a367119.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.H3.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.H3.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a367175.lean",
-   "path": "proofs/oeis-a367175.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a370382.lean",
-   "path": "proofs/oeis-a370382.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a370574.lean",
-   "path": "proofs/oeis-a370574.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H2.R1.H3.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a371567.lean",
-   "path": "proofs/oeis-a371567.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H3.R1.H1.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H3.R1.H1.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a372078.R1.H1.lean",
-   "path": "proofs/oeis-a372078.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H3.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H3.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a373308.lean",
-   "path": "proofs/oeis-a373308.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a373698.lean",
-   "path": "proofs/oeis-a373698.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H4.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a374911.R1.H1.lean",
-   "path": "proofs/oeis-a374911.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a375265.lean",
-   "path": "proofs/oeis-a375265.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a376337.R1.H2.R2.H2.R1.H1.lean",
-   "path": "proofs/oeis-a376337.R1.H2.R2.H2.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a376499.lean",
-   "path": "proofs/oeis-a376499.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a376586.lean",
-   "path": "proofs/oeis-a376586.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a377178.R1.H1.lean",
-   "path": "proofs/oeis-a377178.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a377727.lean",
-   "path": "proofs/oeis-a377727.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a378259.lean",
-   "path": "proofs/oeis-a378259.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a379748.R1.H1.lean",
-   "path": "proofs/oeis-a379748.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a379748.R1.H2.lean",
-   "path": "proofs/oeis-a379748.R1.H2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H3.R2.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H3.R2.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.lean",
-   "path": "proofs/oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H3.R2.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H3.R2.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a382518.lean",
-   "path": "proofs/oeis-a382518.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H2.R1.H2.R1.H1.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a383245.lean",
-   "path": "proofs/oeis-a383245.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a383410.lean",
-   "path": "proofs/oeis-a383410.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a384955.R1.H1.R1.H2.lean",
-   "path": "proofs/oeis-a384955.R1.H1.R1.H2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H2.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a384955.R1.H1.R1.H3.lean",
-   "path": "proofs/oeis-a384955.R1.H1.R1.H3.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a386381.lean",
-   "path": "proofs/oeis-a386381.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a387098.lean",
-   "path": "proofs/oeis-a387098.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a387383.lean",
-   "path": "proofs/oeis-a387383.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a388062.lean",
-   "path": "proofs/oeis-a388062.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H3.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H3.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a389343.lean",
-   "path": "proofs/oeis-a389343.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a389880.lean",
-   "path": "proofs/oeis-a389880.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a389940.lean",
-   "path": "proofs/oeis-a389940.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H4.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H4.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a390118.R1.H2.R1.H1.lean",
-   "path": "proofs/oeis-a390118.R1.H2.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a390878.lean",
-   "path": "proofs/oeis-a390878.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a391959.lean",
-   "path": "proofs/oeis-a391959.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H3.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H3.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a393331.R1.H1.lean",
-   "path": "proofs/oeis-a393331.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a395721.lean",
-   "path": "proofs/oeis-a395721.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H3.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H3.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a395754.lean",
-   "path": "proofs/oeis-a395754.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H4.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H4.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a395835.lean",
-   "path": "proofs/oeis-a395835.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H1.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a396949.lean",
-   "path": "proofs/oeis-a396949.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a397434.lean",
-   "path": "proofs/oeis-a397434.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a398603.R1.H1.R2.H1.lean",
-   "path": "proofs/oeis-a398603.R1.H1.R2.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a399934.lean",
-   "path": "proofs/oeis-a399934.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a400888.lean",
-   "path": "proofs/oeis-a400888.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a401168.R2.H1.lean",
-   "path": "proofs/oeis-a401168.R2.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/oeis-a401377.lean",
-   "path": "proofs/oeis-a401377.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-3-edge-coloring-conjecture.R1.H2.R1.H1.lean",
-   "path": "proofs/opg-3-edge-coloring-conjecture.R1.H2.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-5-flow-conjecture.R2.H1.R1.H2.lean",
-   "path": "proofs/opg-5-flow-conjecture.R2.H1.R1.H2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H2.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H2.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-bouchets-6-flow-conjecture.R1.H2.R1.H1.lean",
-   "path": "proofs/opg-bouchets-6-flow-conjecture.R1.H2.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-chords-of-longest-cycles.R2.H2.R1.H1.R1.H1.lean",
-   "path": "proofs/opg-chords-of-longest-cycles.R2.H2.R1.H1.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-decomposing-k-arc-strong-tournament-into-k-spanning-strong-digraphs.R1.H1.lean",
-   "path": "proofs/opg-decomposing-k-arc-strong-tournament-into-k-spanning-strong-digraphs.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-monochromatic-reachability-vs-rainbow-triangles.R2.H1.lean",
-   "path": "proofs/opg-monochromatic-reachability-vs-rainbow-triangles.R2.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-monochromatoc-reachability-in-arc-colored-digraphs.R1.H2.R1.H1.lean",
-   "path": "proofs/opg-monochromatoc-reachability-in-arc-colored-digraphs.R1.H2.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-ptas-for-feedback-arc-set-in-tournaments.R1.H1.lean",
-   "path": "proofs/opg-ptas-for-feedback-arc-set-in-tournaments.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-ptas-for-feedback-arc-set-in-tournaments.R1.H2.lean",
-   "path": "proofs/opg-ptas-for-feedback-arc-set-in-tournaments.R1.H2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-quartic-rationally-derived-polynomials.R1.H1.lean",
-   "path": "proofs/opg-quartic-rationally-derived-polynomials.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.H3.lean",
-   "path": "proofs/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.H3.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.lean",
-   "path": "proofs/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H2.R1.H3.R1.H1.lean",
-   "path": "proofs/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H2.R1.H3.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-saturated-k-sperner-systems-of-minimum-size.R1.H1.lean",
-   "path": "proofs/opg-saturated-k-sperner-systems-of-minimum-size.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H3.R2.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H3.R2.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-strong-edge-colouring-conjecture.R2.H2.lean",
-   "path": "proofs/opg-strong-edge-colouring-conjecture.R2.H2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H4.R1.H1.R3.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H4.R1.H1.R3.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-subgroup-formed-by-elements-of-order-dividing-n.R1.H2.R2.H2.R1.H1.lean",
-   "path": "proofs/opg-subgroup-formed-by-elements-of-order-dividing-n.R1.H2.R2.H2.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H4.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H4.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/opg-switching-reconstruction-conjecture.R1.H2.R1.H1.lean",
-   "path": "proofs/opg-switching-reconstruction-conjecture.R1.H2.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/orientable-five-cycle-double-cover.lean",
-   "path": "proofs/orientable-five-cycle-double-cover.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/riemannZeta.simple_prop_lt.R2.H2.R1.H1.lean",
-   "path": "proofs/riemannZeta.simple_prop_lt.R2.H2.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H2.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wp-find-the-value-of-the-de-bruijn-newman-constant.R1.H3.lean",
-   "path": "proofs/wp-find-the-value-of-the-de-bruijn-newman-constant.R1.H3.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H1.R1.H4.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wp-goldberg-seymour-conjecture.R1.H1.lean",
-   "path": "proofs/wp-goldberg-seymour-conjecture.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H3.R2.H2.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H3.R2.H2.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wp-grothendieck-katz-p-curvature-conjecture.R1.H1.lean",
-   "path": "proofs/wp-grothendieck-katz-p-curvature-conjecture.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H1.R2.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H1.R2.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wp-in-meissner-body.R1.H1.lean",
-   "path": "proofs/wp-in-meissner-body.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H2.R2.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H2.R2.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wp-mcmullen-problem-on-projectively-transforming-sets-of-points-into-convex-positio.R2.H3.lean",
-   "path": "proofs/wp-mcmullen-problem-on-projectively-transforming-sets-of-points-into-convex-positio.R2.H3.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wp-rokhlin-s.R1.H2.R1.H2.lean",
-   "path": "proofs/wp-rokhlin-s.R1.H2.R1.H2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.H4.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wpc-frame-stewart-conjecture.R1.H1.lean",
-   "path": "proofs/wpc-frame-stewart-conjecture.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wpc-kalai-3d-conjecture.R1.H1.lean",
-   "path": "proofs/wpc-kalai-3d-conjecture.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H4.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wpc-local-langlands.lean",
-   "path": "proofs/wpc-local-langlands.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wpc-local-smoothing-conjecture.R1.H2.lean",
-   "path": "proofs/wpc-local-smoothing-conjecture.R1.H2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wpc-prouhet-tarry-escott.R1.H1.lean",
-   "path": "proofs/wpc-prouhet-tarry-escott.R1.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wpc-yang-mills-existence-and-mass-gap.R1.H2.R2.H1.lean",
-   "path": "proofs/wpc-yang-mills-existence-and-mass-gap.R1.H2.R2.H1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wpc-yang-mills-existence-and-mass-gap.R2.H1.R1.H2.lean",
-   "path": "proofs/wpc-yang-mills-existence-and-mass-gap.R2.H1.R1.H2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:proofs/wpc-yang-mills-existence-and-mass-gap.R2.H2.R1.H2.lean",
-   "path": "proofs/wpc-yang-mills-existence-and-mass-gap.R2.H2.R1.H2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
-   "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
-   "path": "reductions/Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H2.R1.lean",
-   "path": "reductions/Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/BealConjecture.beal_conjecture.R2.H3.R1.H1.R1.H2.R1.H1.R1.lean",
-   "path": "reductions/BealConjecture.beal_conjecture.R2.H3.R1.H1.R1.H2.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/BealConjecture.beal_conjecture.R2.H3.R1.H1.R1.H2.R1.H2.R1.lean",
-   "path": "reductions/BealConjecture.beal_conjecture.R2.H3.R1.H1.R1.H2.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/BealConjecture.beal_conjecture.R2.H3.R1.H1.R1.H2.R1.H3.R1.lean",
-   "path": "reductions/BealConjecture.beal_conjecture.R2.H3.R1.H1.R1.H2.R1.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/BealConjecture.beal_conjecture.R2.H3.R1.H1.R1.H3.R2.lean",
-   "path": "reductions/BealConjecture.beal_conjecture.R2.H3.R1.H1.R1.H3.R2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R2.H2.R1.lean",
-   "path": "reductions/CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R2.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H3.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/ComplexityTheory.P_eq_BPP.R3.lean",
-   "path": "reductions/ComplexityTheory.P_eq_BPP.R3.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/ComplexityTheory.P_ne_NP.R5.H3.R1.lean",
-   "path": "reductions/ComplexityTheory.P_ne_NP.R5.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.lean",
-   "path": "reductions/DeterminantalConjecture.determinantal_conjecture.R1.H2.R1.H1.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.lean",
-   "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H2.R1.H2.R4.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H2.R1.H2.R4.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H3.R1.H1.R1.lean",
-   "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H3.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H2.R1.H2.R4.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H2.R1.H2.R4.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R2.lean",
-   "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.R2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H1.R1.H3.R2.lean",
-   "path": "reductions/Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H1.R1.H3.R2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos1053.erdos_1053.variants.guy.R1.H3.R1.lean",
-   "path": "reductions/Erdos1053.erdos_1053.variants.guy.R1.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H4.R1.lean",
-   "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H4.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos114.erdos_114.R1.H2.R1.H3.R1.lean",
-   "path": "reductions/Erdos114.erdos_114.R1.H2.R1.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos1178.erdos_1178.R1.H3.R1.H2.R1.lean",
-   "path": "reductions/Erdos1178.erdos_1178.R1.H3.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R3.lean",
-   "path": "reductions/Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R3.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos208.erdos_208.parts.i.R1.H2.R1.H2.R1.lean",
-   "path": "reductions/Erdos208.erdos_208.parts.i.R1.H2.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos23.erdos_23.variants.n5.R2.H2.R3.H2.R1.H2.R2.H1.R1.lean",
-   "path": "reductions/Erdos23.erdos_23.variants.n5.R2.H2.R3.H2.R1.H2.R2.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos23.erdos_23.variants.n5.R3.H2.R1.H2.R1.H2.R1.H1.R1.lean",
-   "path": "reductions/Erdos23.erdos_23.variants.n5.R3.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos234.erdos_234.R1.H2.R1.lean",
-   "path": "reductions/Erdos234.erdos_234.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos241.erdos_241.R3.H4.R1.lean",
-   "path": "reductions/Erdos241.erdos_241.R3.H4.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos358.erdos_358.variants.prime_set_density_representation.R3.lean",
-   "path": "reductions/Erdos358.erdos_358.variants.prime_set_density_representation.R3.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos50.erdos_50.R3.lean",
-   "path": "reductions/Erdos50.erdos_50.R3.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos567.erdos_567.parts.ii.R1.H2.R1.lean",
-   "path": "reductions/Erdos567.erdos_567.parts.ii.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos617.erdos_617.R3.lean",
-   "path": "reductions/Erdos617.erdos_617.R3.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos686.erdos_686.variants.square.R2.H2.R1.H2.R1.lean",
-   "path": "reductions/Erdos686.erdos_686.variants.square.R2.H2.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos723.erdos_723.variants.eq_12.R1.H1.R1.H1.R1.H1.R2.H2.R1.lean",
-   "path": "reductions/Erdos723.erdos_723.variants.eq_12.R1.H1.R1.H1.R1.H1.R2.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
-   "path": "reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H2.R1.lean",
-   "path": "reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos86.erdos_86.R1.H2.R1.H2.R1.lean",
-   "path": "reductions/Erdos86.erdos_86.R1.H2.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Erdos950.erdos_950.parts.i.R1.H2.R1.lean",
-   "path": "reductions/Erdos950.erdos_950.parts.i.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/FermatCatalanConjecture.fermat_catalan.R1.H3.R1.H2.R1.H2.R1.lean",
-   "path": "reductions/FermatCatalanConjecture.fermat_catalan.R1.H3.R1.H2.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Green31.green_31.variants.zmod_p.R2.lean",
-   "path": "reductions/Green31.green_31.variants.zmod_p.R2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Green50.green_50.R1.H2.R1.lean",
-   "path": "reductions/Green50.green_50.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Green65.green_65.variants.prime_minus_one.R1.H2.R1.H2.R1.lean",
-   "path": "reductions/Green65.green_65.variants.prime_minus_one.R1.H2.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H1.R1.lean",
-   "path": "reductions/LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H4.R1.H3.R1.lean",
-   "path": "reductions/LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H4.R1.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H4.R2.H2.R1.lean",
-   "path": "reductions/LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H4.R2.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H2.R1.H3.R1.lean",
-   "path": "reductions/Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H2.R1.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/OeisA108301.conjecture.R1.lean",
-   "path": "reductions/OeisA108301.conjecture.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/OeisA11545.conjecture2.R2.H1.R1.lean",
-   "path": "reductions/OeisA11545.conjecture2.R2.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/OeisA159829.conjecture2.R1.H2.R1.lean",
-   "path": "reductions/OeisA159829.conjecture2.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/OeisA17666.conjecture.R1.H2.R3.H1.R1.lean",
-   "path": "reductions/OeisA17666.conjecture.R1.H2.R3.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H3.R1.H3.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/OeisA229969.conjecture_5b.R3.lean",
-   "path": "reductions/OeisA229969.conjecture_5b.R3.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/OeisA53000.conjecture.R1.H2.R2.lean",
-   "path": "reductions/OeisA53000.conjecture.R1.H2.R2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/Oppermann.oppermann_conjecture.parts.i.R1.H2.R1.H2.R1.lean",
-   "path": "reductions/Oppermann.oppermann_conjecture.parts.i.R1.H2.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/PolyTime.isPolyTime_squareRootSum.R1.lean",
-   "path": "reductions/PolyTime.isPolyTime_squareRootSum.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/PudlakFiniteDomain.sat_no_p_optimal_proof_system.R1.lean",
-   "path": "reductions/PudlakFiniteDomain.sat_no_p_optimal_proof_system.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/PudlakFiniteDomain.up_no_complete_language.R1.lean",
-   "path": "reductions/PudlakFiniteDomain.up_no_complete_language.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H4.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H3.R1.H4.R1.H2.R1.lean",
-   "path": "reductions/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H3.R1.H4.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H1.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.lean",
-   "path": "reductions/RiemannHypothesis.lagarias_criterion.R1.H1.R2.H4.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.H3.R1.lean",
-   "path": "reductions/RiemannHypothesis.lagarias_criterion_rhs.R1.H2.R1.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/RiemannHypothesis.robin_criterion.R1.H1.R2.H3.R1.lean",
-   "path": "reductions/RiemannHypothesis.robin_criterion.R1.H1.R2.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H3.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H3.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.lean",
-   "path": "reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/WieferichPrime.infinite_isWieferichPrimeBase.R2.lean",
-   "path": "reductions/WieferichPrime.infinite_isWieferichPrimeBase.R2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H4.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/arxiv-2008.00573.R1.H2.R1.H1.R1.H1.R1.lean",
-   "path": "reductions/arxiv-2008.00573.R1.H2.R1.H1.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
+   "path": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3.R1.H2.R1.H2.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/arxiv-2008.00573.R1.H2.R1.H1.R1.lean",
-   "path": "reductions/arxiv-2008.00573.R1.H2.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos478.erdos_478.R1.H2.R2.lean",
+   "path": "reductions/Erdos478.erdos_478.R1.H2.R2.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/arxiv-2008.00573.R1.H2.R1.H2.R1.lean",
-   "path": "reductions/arxiv-2008.00573.R1.H2.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos517.erdos_517.R5.lean",
+   "path": "reductions/Erdos517.erdos_517.R5.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/arxiv-2602.20390.R1.lean",
-   "path": "reductions/arxiv-2602.20390.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos52.erdos_52.R3.H2.R1.lean",
+   "path": "reductions/Erdos52.erdos_52.R3.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/arxiv-2604.17847.R1.H2.R1.H3.R1.H3.R1.lean",
-   "path": "reductions/arxiv-2604.17847.R1.H2.R1.H3.R1.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos554.erdos_554.variants.n_eq_two.R2.lean",
+   "path": "reductions/Erdos554.erdos_554.variants.n_eq_two.R2.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/arxiv-2607.15741.R1.H2.R1.lean",
-   "path": "reductions/arxiv-2607.15741.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos564.erdos_564.R2.H2.R1.H2.R2.lean",
+   "path": "reductions/Erdos564.erdos_564.R2.H2.R1.H2.R2.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/arxiv-2609.07551.R1.lean",
-   "path": "reductions/arxiv-2609.07551.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos583.erdos_583.R3.H2.R1.lean",
+   "path": "reductions/Erdos583.erdos_583.R3.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/arxiv-2609.08012.R1.H2.R1.lean",
-   "path": "reductions/arxiv-2609.08012.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos61.erdos_61.R1.H2.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos61.erdos_61.R1.H2.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/dales-zelazko-conjecture.R1.H1.R1.lean",
-   "path": "reductions/dales-zelazko-conjecture.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos611.erdos_611.parts.i.R2.lean",
+   "path": "reductions/Erdos611.erdos_611.parts.i.R2.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/dales-zelazko-conjecture.R1.H2.R1.lean",
-   "path": "reductions/dales-zelazko-conjecture.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos617.erdos_617.R2.H2.R1.lean",
+   "path": "reductions/Erdos617.erdos_617.R2.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/dales-zelazko-conjecture.R4.lean",
-   "path": "reductions/dales-zelazko-conjecture.R4.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos628.erdos_628.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos628.erdos_628.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3.R1.lean",
-   "path": "reductions/erdos-132.R1.H1.R2.H3.R1.H1.R1.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos685.erdos_685.parts.i.R2.lean",
+   "path": "reductions/Erdos685.erdos_685.parts.i.R2.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/erdos-132.R1.H1.R2.H3.R1.H2.R1.lean",
-   "path": "reductions/erdos-132.R1.H1.R2.H3.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos685.erdos_685.parts.i.R3.lean",
+   "path": "reductions/Erdos685.erdos_685.parts.i.R3.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/erdos-132.R3.H2.R1.H2.R1.lean",
-   "path": "reductions/erdos-132.R3.H2.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos686.erdos_686.variants.square.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos686.erdos_686.variants.square.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/erdos-796.R1.H3.R1.lean",
-   "path": "reductions/erdos-796.R1.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos686.erdos_686.variants.square.R1.H2.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos686.erdos_686.variants.square.R1.H2.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/erdos-796.R1.lean",
-   "path": "reductions/erdos-796.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+   "path": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-103755.R1.lean",
-   "path": "reductions/mo-103755.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos699.erdos_699.R1.H2.R1.H2.R2.lean",
+   "path": "reductions/Erdos699.erdos_699.R1.H2.R1.H2.R2.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-132037.R1.lean",
-   "path": "reductions/mo-132037.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos70.erdos_70.R3.lean",
+   "path": "reductions/Erdos70.erdos_70.R3.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-156324.R1.lean",
-   "path": "reductions/mo-156324.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.lean",
+   "path": "reductions/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-164129.R1.H1.R1.lean",
-   "path": "reductions/mo-164129.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-258842.R1.H1.R1.lean",
-   "path": "reductions/mo-258842.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean",
+   "path": "reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R1.H2.R2.H1.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-261700.R1.lean",
-   "path": "reductions/mo-261700.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-264127.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
-   "path": "reductions/mo-264127.R1.H2.R1.H4.R1.H2.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos770.erdos_770.variants.three.R3.lean",
+   "path": "reductions/Erdos770.erdos_770.variants.three.R3.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-264127.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean",
-   "path": "reductions/mo-264127.R1.H2.R1.H4.R1.H2.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos78.erdos_78.R1.H1.R1.lean",
+   "path": "reductions/Erdos78.erdos_78.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.lean",
-   "path": "reductions/mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos789.erdos_789.variants.sq_isBigO.R1.H2.R1.lean",
+   "path": "reductions/Erdos789.erdos_789.variants.sq_isBigO.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-26890.R1.H1.R1.lean",
-   "path": "reductions/mo-26890.R1.H1.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos820.erdos_820.variants.log_log_exponent.R1.H1.R1.H1.R1.lean",
+   "path": "reductions/Erdos820.erdos_820.variants.log_log_exponent.R1.H1.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-26890.R1.H2.R1.lean",
-   "path": "reductions/mo-26890.R1.H2.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos864.erdos_864.R3.lean",
+   "path": "reductions/Erdos864.erdos_864.R3.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-291122.R1.lean",
-   "path": "reductions/mo-291122.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos873.erdos_873.R4.lean",
+   "path": "reductions/Erdos873.erdos_873.R4.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-314229.R2.lean",
-   "path": "reductions/mo-314229.R2.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos913.erdos_913.variants.infinite_many_8p_sq_add_one_primes.R1.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos913.erdos_913.variants.infinite_many_8p_sq_add_one_primes.R1.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-364810.R1.lean",
-   "path": "reductions/mo-364810.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos936.erdos_936.variants.two_pow_add_one.R2.H1.R1.H2.R1.H1.R1.lean",
+   "path": "reductions/Erdos936.erdos_936.variants.two_pow_add_one.R2.H1.R1.H2.R1.H1.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-401855.R1.lean",
-   "path": "reductions/mo-401855.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos950.erdos_950.variants.sum_primes.R2.H2.R3.lean",
+   "path": "reductions/Erdos950.erdos_950.variants.sum_primes.R2.H2.R3.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-403839.R1.lean",
-   "path": "reductions/mo-403839.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos963.erdos_963.parts.ii.R2.H2.R1.H2.R1.lean",
+   "path": "reductions/Erdos963.erdos_963.parts.ii.R2.H2.R1.H2.R1.lean",
    "why": "backlog overflow"
   },
   {
-   "when": "2026-12-09T07:54:18Z",
-   "key": "pos:reductions/mo-417861.R1.lean",
-   "path": "reductions/mo-417861.R1.lean",
+   "when": "2026-12-09T23:23:30Z",
+   "key": "pos:reductions/Erdos963.erdos_963.parts.ii.R2.H2.R1.lean",
+   "path": "reductions/Erdos963.erdos_963.parts.ii.R2.H2.R1.lean",
    "why": "backlog overflow"
   }
  ],
- "skipped_total": 2553,
+ "skipped_total": 6704,
  "cursor_resets": [],
  "runs": [
   {
@@ -1283,6 +1283,17 @@
    "notes": [
     "server busy: 44 queued, 8 running, room 76"
    ]
+  },
+  {
+   "when": "2026-12-09T23:23:30Z",
+   "run": "48429888248",
+   "oma_commit": "679604ac18d66967a381c1e89c5b0d2c67712bf9",
+   "new": 4246,
+   "answered": 198,
+   "backlog": 4802,
+   "skipped": 4151,
+   "wall_s": 2400.3,
+   "notes": []
   }
  ],
  "since": "2026-12-07T16:29:40Z",
