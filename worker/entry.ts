@@ -38,6 +38,10 @@ const ROUTE_TTL: [RegExp, number][] = [
   [/^\/p\/[^/]+\/agent\.txt$/, 300], [/^\/p\/[^/]+$/, 180], [/^\/a\/[^/]+$/, 300],
   [/^\/(contributors|graveyard|prizes|programs|review)(\/[^/]+)?$/, 300], [/^\/calendar$/, 600],
   [/^\/(labs|live\/labs)$/, 300], [/^\/live\/countries$/, 600],
+  // Biology (launch): its pages read only the bundled catalogue and the biology repository's results (5 minutes,
+  // lib/biology.ts), so each isolate's first render is stored for the data centre too instead of re-rendered per
+  // isolate; the team panel is fetched by the browser (/api/desk/board), never part of the stored page.
+  [/^\/biology(\/challenges(\/[^/]+)?|\/verify|\/p\/[^/]+(\/agent\.txt)?)?$/, 300],
 ];
 const routeTtl = (path: string) => ROUTE_TTL.find(([re]) => re.test(path))?.[1] ?? 0;
 
@@ -59,7 +63,7 @@ function eligible(req: Request, url: URL): boolean {
 // Machine-readable answers that are not pages for search results: the JSON API and the plain-text briefs for agents
 // (/join.txt, /p/<id>/agent.txt: one per problem, a copy of its page). Kept out of the index with X-Robots-Tag, not
 // with a robots.txt Disallow: agent fetchers that honour robots.txt still read them, and so does Google's renderer.
-const NOINDEX = /^\/(api\/|join\.txt$|(physics\/)?p\/[^/]+\/agent\.txt$)/;
+const NOINDEX = /^\/(api\/|join\.txt$|((physics|biology)\/)?p\/[^/]+\/agent\.txt$)/;
 
 function secure(res: Response, path: string): Response {
   if (NOINDEX.test(path) && !res.headers.has("x-robots-tag")) {

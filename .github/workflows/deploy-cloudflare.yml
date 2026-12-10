@@ -32,7 +32,7 @@ env:
   # The biology section (/biology, its nav link, the third home card, sitemap entries, /api/biology, the desk's
   # kind=biology, the "Announced — unverified" note): the same way. Off: the owner's go sets "1" (with the BIO_DESK_DB
   # binding in cloudflare.config.ts, docs/biology-desk-launch.md); "0" turns it off again.
-  NEXT_PUBLIC_BIOLOGY: "0"
+  NEXT_PUBLIC_BIOLOGY: "1"
   SEED_D1_FULL: ${{ vars.SEED_D1_FULL }}
 jobs:
   deploy:
