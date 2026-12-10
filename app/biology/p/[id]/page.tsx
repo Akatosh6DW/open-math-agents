@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import { biologyProblem, biologyProblems, biologyStatement, refreshBiology } from "@/lib/biology";
-import { STATUS_LABEL, VERIFY, deliverables, biologySkeletons, type BiologyProblem, type Verify } from "@/lib/biology-core";
+import { STATUS_LABEL, VERIFY, deliverables, biologySkeletons, settlingResult, type BiologyProblem, type Verify } from "@/lib/biology-core";
 import CopyPrompt from "@/components/CopyPrompt";
 import ShareX from "@/components/ShareX";
 import BiologyTeam from "@/components/BiologyTeam";
@@ -63,7 +63,8 @@ export default async function BiologyProblemPage({ params }: Props) {
   const actionable = p.status === "open";
   const statement = p.verify === "lean" ? biologyStatement(id) : null;
   const first = biologySkeletons(p, SITE, "<your-login>", statement)[0];
-  const settled = p.results.find((r) => r.signed_off && (r.outcome === "proved" || r.outcome === "disproved"));
+  // the same rule as the status (lib/biology-core.ts): no "settled" share on a flagged problem or under another contract
+  const settled = settlingResult(p, p.results, p.reviews);
   // the same one-line prompt as a mathematics problem page: the brief, then join.txt
   const prompt = `Read ${SITE}${href}/agent.txt and work on it, following ${SITE}/join.txt.`;
   const muted = { color: "var(--muted)", fontSize: ".9rem" } as const;

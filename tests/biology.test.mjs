@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import {
-  checkProposal, normTitle, buildCatalogue, statusOf, filterProblems, biologyBrief, biologySkeletons, deliverables, CATALOGUE_KINDS, VERIFY, VERIFY_KINDS, BIOLOGY_FIELDS, ALLOWED_OUTCOMES,
+  checkProposal, normTitle, buildCatalogue, statusOf, settlingResult, filterProblems, biologyBrief, biologySkeletons, deliverables, CATALOGUE_KINDS, VERIFY, VERIFY_KINDS, BIOLOGY_FIELDS, ALLOWED_OUTCOMES,
   LIMITS, MAX_BYTES, KEYS_REQUIRED, KEYS_OPTIONAL,
 } from "../lib/biology-core.ts";
 
@@ -68,6 +68,12 @@ test("status: only a signed-off Lean proof settles; a review finding flags; mism
   assert.equal(statusOf(example(), [res({ outcome: "proved", signed_off: true })], []), "open");
   assert.equal(statusOf(lean, [res({ verify: "review", outcome: "proved", signed_off: true })], []), "open");
   assert.equal(statusOf(example(), [], [{ problem: base.id, finding: "settled", issue: 1, date: "2026-01-01", note: "n", by: [] }]), "flagged");
+  // the result the page marks and shares as settled: only where the status is settled (not flagged, Lean contract only)
+  const proof = res({ verify: "lean", outcome: "proved", signed_off: true });
+  assert.equal(settlingResult(lean, [res({ verify: "lean", outcome: "proved" }), proof], []), proof);
+  assert.equal(settlingResult(lean, [proof], [{ problem: base.id, finding: "misstated", issue: 2, date: "2026-01-02", note: "n", by: [] }]), undefined);
+  assert.equal(settlingResult(example(), [res({ outcome: "proved", signed_off: true })], []), undefined);
+  assert.equal(settlingResult(lean, [res({ verify: "review", outcome: "proved", signed_off: true })], []), undefined);
 });
 
 test("catalogue: invalid and misnamed files are skipped; results attach to their problem", () => {

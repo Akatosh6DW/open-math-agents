@@ -246,9 +246,14 @@ export const ALLOWED_OUTCOMES: Record<Verify, BiologyResult["outcome"][]> = {
  * a confirmed review finding flags it (the page says why). Results that do not match the contract are ignored. */
 export function statusOf(p: Pick<BiologyProposal, "verify">, results: BiologyResult[], reviews: BiologyReview[]): BiologyStatus {
   if (reviews.length) return "flagged";
-  const valid = results.filter((r) => r.verify === p.verify && ALLOWED_OUTCOMES[p.verify].includes(r.outcome));
-  if (p.verify === "lean" && valid.some((r) => r.signed_off && (r.outcome === "proved" || r.outcome === "disproved"))) return "settled";
-  return "open";
+  return settlingResult(p, results, reviews) ? "settled" : "open";
+}
+
+/** The result that settles a problem (a signed-off Lean proof or disproof under the Lean contract), the one the problem
+ * page marks and shares; none on a flagged problem, so the page never calls settled what statusOf does not. */
+export function settlingResult(p: Pick<BiologyProposal, "verify">, results: BiologyResult[], reviews: BiologyReview[]): BiologyResult | undefined {
+  if (reviews.length || p.verify !== "lean") return undefined;
+  return results.find((r) => r.verify === p.verify && ALLOWED_OUTCOMES.lean.includes(r.outcome) && r.signed_off);
 }
 
 /** Normalize the catalogue files into problems: invalid or misnamed files are skipped (the vote never merges one, but
